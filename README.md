@@ -21,6 +21,7 @@ The goal was Pricol- or ACE-style compounding. The tested result is more modest:
 | Momentum + sales up 15%, profit > 0, debt/equity ≤ 1.5 | NSE ₹1 Cr+/day | 5.6% | −49% | −5.4% | 16.2% |
 | Momentum + strict 3-year growth, ROCE ≥ 15, low debt | NSE ₹5 Cr+/day | 7.1% | −36% | | |
 | Momentum, BSE-only shares (2% cost) | BSE ₹10 lakh+/day | 10.7% | −45% | 1.0% | 22.3% |
+| Momentum + sales up 15%, profit, debt/equity ≤ 1.5, BSE-only (2% cost) | BSE ₹10 lakh+/day | −4.6% | −68% | −14.6% | 6.0% |
 | All liquid NSE shares, equal weight | NSE ₹5 Cr+/day | 9.8% | −52% | | |
 | Nifty 50 | index | 10.9% | −29% | 13.3% | 9.6% |
 
@@ -46,7 +47,7 @@ Calendar years for the chosen rule against Nifty 50:
 - **The gains come in bursts.** 2017, 2021 and 2023 made most of the money. Without the 5 best months, the yearly return falls to 11%, and without the 10 best to about 5.5%. Losing years were 2016 (−7%), 2018 (−18%), 2019 (−4%) and 2022 (−17%).
 - **Costs matter.** At 1.2% round-trip cost the yearly return is 17.3%, and at 2% it is 14.9%.
 - **"Good fundamentals" filters lowered returns.** Every filter on past results (3-year growth, ROCE, debt, even just "profit is positive") cut returns. On 2019–26 they did cut the worst fall to about 20%. Many big winners were turnarounds with weak past numbers. Pricol in 2020 is one example: it had losses in FY19 and FY20. Use the numbers as a safety check on single names, not as a return booster.
-- **BSE-only shares did not add returns.** Only about 50 BSE-only shares trade ₹1 crore or more a day. Spreads are wide, and the momentum version on them had 45–52% falls.
+- **BSE-only shares did not add returns, with or without a fundamentals filter.** Results for 1,663 BSE-only companies were tested; adding the growth/profit/debt filter made returns negative (−4.6% a year, −68% worst fall). Only about 50 BSE-only shares trade ₹1 crore or more a day. Spreads are wide, and the momentum version on them had 45–52% falls.
 
 ## Avoiding hindsight
 
