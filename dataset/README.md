@@ -1,0 +1,18 @@
+# Indian shares dataset, Jan 2015 to 27 Nov 2026
+
+Built from the NSE and BSE daily bhavcopy files and screener.in company pages. It covers every trading day from 1 Jan 2015 to 27 Nov 2026 (2,938 days).
+
+| File | What it holds |
+|---|---|
+| `nse_daily/YYYY.csv.gz` | Every NSE share in the EQ and BE series, each day: previous close, open, high, low, close, traded value (₹), and `adj_close` |
+| `bse_daily/YYYY.csv.gz` | Every BSE share (group A/B/T/X…), each day: ISIN, name, group, previous close, open, close, traded value (₹), `adj_close`, and `bse_only` (1 if not trading on NSE that day) |
+| `annual_results.csv` | Yearly results for about 4,000 companies (NSE symbol, or BSE code for BSE-only): sales, net profit, EPS, operating margin, ROCE, equity, borrowings. `public_from_est` is the earliest date a backtest should use the figure (about 95 days after year end) |
+| `quarterly_results.csv` | The last 13 quarters for each company: sales, operating profit, margin, net profit, EPS |
+| `companies.csv` | NSE symbols with ISINs, current symbol after renames, ETF flag, first and last trading date, and whether results exist |
+
+Notes:
+
+- `adj_close` corrects for splits, bonuses and demergers by chaining each day's close against the exchange's adjusted previous close. Use it for returns. Use `close` for the price actually traded.
+- Results are in ₹ crore, as screener.in shows them. Consolidated figures are used where available with long enough history, otherwise standalone (see the `basis` column).
+- Delisted shares stay in the price files up to their last trading day.
+- `scripts/dataset.py` rebuilds these files from the raw downloads (`scripts/pull.py`, `scripts/bsepull.py`, `scripts/fetch.py`).
