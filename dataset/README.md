@@ -8,6 +8,8 @@ Built from the NSE and BSE daily bhavcopy files and screener.in company pages. I
 | `bse_daily/YYYY.csv.gz` | Every BSE share (group A/B/T/X…), each day: ISIN, name, group, previous close, open, close, traded value (₹), `adj_close`, and `bse_only` (1 if not trading on NSE that day) |
 | `annual_results.csv` | Yearly results for about 4,000 companies (NSE symbol, or BSE code for BSE-only): sales, net profit, EPS, operating margin, ROCE, equity, borrowings. `public_from_est` is the earliest date a backtest should use the figure (about 95 days after year end) |
 | `quarterly_results.csv` | The last 13 quarters for each company: sales, operating profit, margin, net profit, EPS |
+| `cashflow_annual.csv` | Yearly cash flows: operating (CFO), investing, financing, net, free cash flow, and CFO as % of EBITDA |
+| `shareholding_quarterly.csv` | Last ~12 quarters of promoter, FII, DII, government and public holding %, and number of shareholders |
 | `companies.csv` | NSE symbols with ISINs, current symbol after renames, ETF flag, first and last trading date, and whether results exist |
 
 Notes:
