@@ -41,3 +41,14 @@ Same 564 retest entries, exit only on the stop (close < 0.93 x rim) or a trailin
 - Biggest wins (trail 30%): RVNL 2022 +391%, ABB 2021 +325%, PERSISTENT 2020 +299%, KIRLOSENG 2022 +275%.
 - About 15 of the worst losses (−40% to −85%, e.g. KIMS, HDFCAMC, VRLLOG, NMDC) look like bonus/split adjustment errors in the price file, so true results are a bit better (trail 30% without them: +11.2% avg).
 - Selling parts at targets changed little versus a pure trail; wider trails let the rare multibaggers run.
+
+## Update 30 Nov (2): STRICT rounding-bottom shape (Ansh: earlier picks were not rounding bottoms)
+detect3.py: base 6-18 months; weekly closes fit a U with R² ≥ 0.75; wiggle around the U ≤ 17% of depth; lowest week in the middle 30-70%; ≥ 15% of weeks in the bottom quarter (flat bottom); no 4-week move bigger than 60% of the depth (no V); last 10% of the base already near the rim; depth 18-55%. Visually checked (strict/ grids).
+- Only 111 breakouts in all NSE 2015-26 (vs 869 before). 89 gave a retest entry, 12 failed first.
+- No time limit, stop close < 0.93 x rim, trailing stop from highest close (trades with split errors dropped):
+  - Buy at breakout, trail 30%: 108 trades, 30% win, avg +21.0%, median −9%, ~6 months, Nifty +3.8%.
+  - Buy after retest, trail 30%: 87 trades, 31% win, avg +23.7%, median −10%.
+  - Trail 25%: +16.9% / +18.0%; trail 40%: +16.4% / +18.2%.
+  - Ever reached 2x: 19, 3x: 7, 5x: 3, 10x: 0. Best: WELCORP 2023 7.7x, ABB 2021 4.4x, BSE 2023 3.6x.
+  - By year: great in 2021 and 2023 (+56% avg, 58% win), losing in 2024-26 (45 trades, ~8-11% win).
+- Live (strict) list: live_strict_2026-11-27.csv and strict/*.png.
