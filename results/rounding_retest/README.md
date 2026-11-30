@@ -67,3 +67,10 @@ T1-T3 = the 3 nearest swing-high resistance zones above the rim from the prior 3
 - 1/3 at T1, 1/3 at T2, last 1/3 trails 30%: avg +5.9% / +8.6%.
 - Compare pure trailing stop (no targets): +15% to +23%. Nearby resistance targets cut the few big winners that make this setup pay.
 Live targets: strict/targets_T1_T3_2026-11-27.csv.
+
+## Update 30 Nov (5): split/bonus data fix + yearly chart (fixadj.py, yoy.py)
+Fixed 2,523 unadjusted split/bonus days (one-day moves beyond −30%/+45%, impossible under NSE price bands) and switched the Nifty comparison to the Nifty 50 index (NIFTYBEES had split errors). Daily-candle rounding bottoms, 57 breakouts:
+- Buy on breakout, 40% trail: 57 trades, 32% win, avg +28.0% vs Nifty +10.7% over same days.
+- Buy after retest, 30% trail: 43 trades, 30% win, avg +17.1% vs Nifty +9.9%.
+- Lost money in every buying year 2024-26 (all 0% win except one 2026 breakout trade still open).
+Chart: strict/yearly_bought_vs_nifty.png. Earlier sections used the unfixed data, so their averages are slightly understated.
