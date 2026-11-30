@@ -59,3 +59,11 @@ Same rules on daily closes (20-day moves for the no-V test), bases 3-18 months, 
 - Retest entry, trail 30%: 40 trades, 30% win, avg +15.0%.
 - Ever hit 2x: 12, 3x: 5, 5x: 1, 10x: 0.
 Live 27 Nov: NEULANDLAB, IIFL, COFORGE (retesting), SONACOMS (ran +38%, no retest). Forming: DLF (−5%), JKCEMENT (−5%), ACE (−8%), AARTIDRUGS (−10%). live_daily_2026-11-27.csv.
+
+## Update 30 Nov (4): exits at resistance zones T1/T2/T3 (tgt.py)
+T1-T3 = the 3 nearest swing-high resistance zones above the rim from the prior 3 years (filled with rim + 1/2/3x base depth when price is near all-time highs). Buy at breakout, sell 1/3 at each.
+- T1 → stop to cost, T2 → stop to T1: daily-shape 47 trades, 53% win, avg +1.9% (Nifty +1.3%); weekly-shape 96 trades, avg +2.4%. Hit T1 57-60%, T2 26-28%, T3 15-19%. Median T1 only +8-9% away.
+- Keep stop under rim until T2: avg +2.7% / +4.0%.
+- 1/3 at T1, 1/3 at T2, last 1/3 trails 30%: avg +5.9% / +8.6%.
+- Compare pure trailing stop (no targets): +15% to +23%. Nearby resistance targets cut the few big winners that make this setup pay.
+Live targets: strict/targets_T1_T3_2026-11-27.csv.
