@@ -24,3 +24,20 @@ Breakouts in the last 90 sessions: 30. Of these 11 already failed. Names now ret
 ALICON, IGPL, GMMPFAUDLR, JGCHEM, KRONOX; ISGEC is a fresh breakout (25 Nov) with weak delivery, watch only.
 
 Scripts: load.py, mto.py, detect.py, bt.py, an.py, base.py, live.py, report.py, chart_bt.py (in repo scripts/rounding_retest/).
+
+## Update 30 Nov: no time limit, trailing stop, targets 2x-10x (trail.py, scale.py)
+Same 564 retest entries, exit only on the stop (close < 0.93 x rim) or a trailing stop from the highest close; no time limit.
+
+| Rule | Win | Avg/trade | Median | Avg days | Nifty same days | Exits ≥2x | ≥3x | ≥5x |
+|---|---|---|---|---|---|---|---|---|
+| Trail 15% | 40% | +6.2% | −5% | 84 | +2.4% | 12 | 2 | 0 |
+| Trail 20% | 39% | +10.1% | −8% | 121 | +4.4% | 23 | 6 | 0 |
+| Trail 25% | 37% | +9.8% | −9% | 153 | +4.2% | 26 | 7 | 0 |
+| Trail 30% | 34% | +9.4% | −11% | 183 | +4.5% | 28 | 11 | 0 |
+| Trail 40% | 32% | +12.7% | −12% | 241 | +5.9% | 40 | 16 | 3 |
+| Sell 1/5 each at 2x,3x,5x,10x + trail 40% | 32% | +13.5% | −12% | | | | | |
+
+- Highest price ever reached after entry: 98 of 564 trades touched 2x, 31 touched 3x, 7 touched 5x, none touched 10x.
+- Biggest wins (trail 30%): RVNL 2022 +391%, ABB 2021 +325%, PERSISTENT 2020 +299%, KIRLOSENG 2022 +275%.
+- About 15 of the worst losses (−40% to −85%, e.g. KIMS, HDFCAMC, VRLLOG, NMDC) look like bonus/split adjustment errors in the price file, so true results are a bit better (trail 30% without them: +11.2% avg).
+- Selling parts at targets changed little versus a pure trail; wider trails let the rare multibaggers run.
