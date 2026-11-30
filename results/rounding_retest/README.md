@@ -1,0 +1,26 @@
+# Rounding bottom breakout + retest: backtest and live scan (data to 27 Nov 2026)
+
+## Setup tested
+- **Rounding bottom** (daily, adjusted prices): base of 120, 180 or 250 sessions. Rim = highest high in the first 20% of the base; lowest low sits in the middle half and is 15-50% below the rim; closes fit a U shape (quadratic, R² ≥ 0.6); nothing in the base trades more than 2% above the rim.
+- **Breakout**: first close ≥ 1% above the rim. Share must trade ≥ ₹1 Cr/day (60-day median).
+- **Retest**: within 60 sessions the share first runs ≥ 5% above the rim, then a low comes back to within 3% of the rim, then within 10 sessions a day closes above the prior day's high and above the rim. Buy next day's open.
+- **Fail**: any close more than 5% under the rim before the retest = failed breakout (no trade).
+- **Exit**: close more than 7% under the rim (sell next open), else hold up to 250 sessions (~1 year).
+- Universe: all 4,160 NSE shares 2015-26. BSE-only shares were left out because the BSE file has no high/low or delivery data.
+
+## Results (2015 to Nov 2026)
+- 869 rounding-bottom breakouts. 564 (65%) gave a retest entry, 223 (26%) failed first, the rest never came back.
+- Hold up to 1 year with stop: 531 closed trades, **36% win, average +14.8% per trade, median −11%**, avg 131 days held. Nifty over the same days: +6.6%. Edge +8 pts per trade, but it comes from a few big winners (top 5% of trades are +119% or more; without them the average is +5.8%).
+- Exit on reaching the measured move (rim + depth): 50% win, avg +4.3%, 58 days.
+- Trail 20% from peak: 37% win, avg +8.9%.
+- **Heavy delivery volume on the breakout did not help.** Delivery ≥ 3x the 50-day average: avg +15.7% (hold), +4.0% (target). Delivery < 1.5x: +12.0% / +4.2%. No real difference.
+- **Waiting for the retest did not beat buying the breakout itself.** Buying the day after the breakout with the same stop: 736 trades, 35% win, avg +15.7%.
+- Nifty above its 200 DMA at entry helped a little: avg +16.6% vs +14.8%.
+- **Very regime dependent**: good years 2016-17, 2020, 2022-23 (+35-39% avg); bad years 2018-19, 2024 (−11 to −12%). 2025 +3%, 2026 −1.5% so far (40 stopped out, 29 still open at +15%). See backtest_by_year.png.
+
+## Live scan, 27 Nov 2026
+See live_retest_2026-11-27.csv and the PNG chart per share (3 supports green, 3 resistances purple, rim red, stop dotted).
+Breakouts in the last 90 sessions: 30. Of these 11 already failed. Names now retesting (no close > 7% under rim since breakout, ran ≥ 5% above it, back within 5% of it in the last 10 sessions, close −5% to +10% from rim):
+ALICON, IGPL, GMMPFAUDLR, JGCHEM, KRONOX; ISGEC is a fresh breakout (25 Nov) with weak delivery, watch only.
+
+Scripts: load.py, mto.py, detect.py, bt.py, an.py, base.py, live.py, report.py, chart_bt.py (in repo scripts/rounding_retest/).
