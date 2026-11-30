@@ -52,3 +52,10 @@ detect3.py: base 6-18 months; weekly closes fit a U with R² ≥ 0.75; wiggle ar
   - Ever reached 2x: 19, 3x: 7, 5x: 3, 10x: 0. Best: WELCORP 2023 7.7x, ABB 2021 4.4x, BSE 2023 3.6x.
   - By year: great in 2021 and 2023 (+56% avg, 58% win), losing in 2024-26 (45 trades, ~8-11% win).
 - Live (strict) list: live_strict_2026-11-27.csv and strict/*.png.
+
+## Update 30 Nov (3): shape tested on DAILY candles (Ansh's ask), detect_d.py
+Same rules on daily closes (20-day moves for the no-V test), bases 3-18 months, fit R² ≥ 0.70. 55 breakouts 2015-26.
+- Breakout entry, trail 40%: 53 trades, 28% win, avg +23.3%, Nifty +2.1%. Trail 30%: 32% win, +14.9%.
+- Retest entry, trail 30%: 40 trades, 30% win, avg +15.0%.
+- Ever hit 2x: 12, 3x: 5, 5x: 1, 10x: 0.
+Live 27 Nov: NEULANDLAB, IIFL, COFORGE (retesting), SONACOMS (ran +38%, no retest). Forming: DLF (−5%), JKCEMENT (−5%), ACE (−8%), AARTIDRUGS (−10%). live_daily_2026-11-27.csv.
