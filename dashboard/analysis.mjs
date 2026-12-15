@@ -8,6 +8,12 @@ const sd = x => Math.sqrt(cov(x,x))
 const ratio = (x,y) => Math.abs(y)>1e-12 ? x/y : null
 const compound = x => Math.expm1(mean(x.map(Math.log1p))*12)
 const sorted = x => [...x].sort((a,b)=>a-b)
+// Rows must have the same support. A NaN covariance can look like zero risk.
+function requirePanel(rows,minColumns){
+  const columns=rows[0]?.length
+  if(!columns||columns<minColumns||rows.some(row=>row.length!==columns||!row.every(Number.isFinite)))
+    throw RangeError('Use finite observations with equal row lengths')
+}
 export function tail(x,alpha=.05){
   const losses=sorted(x.map(v=>-v)).reverse()
   const n=Math.ceil(alpha*x.length)
@@ -33,6 +39,10 @@ export function rolling(a,b,size){
 }
 // Matched circular blocks preserve contemporaneous stock/index dependence.
 export function uncertainty(x,y,block=6,reps=2000){
+  requirePanel([x,y],2)
+  if(!Number.isInteger(block)||block<1||block>x.length||!Number.isInteger(reps)||reps<1)
+    throw RangeError('Use a positive draw count and a block that fits the sample')
+  if([x,y].some(series=>series.some(r=>r<=-1)))throw RangeError('Log returns require positive growth factors')
   let seed=1729
   const n=x.length,logs=[x,y].map(s=>s.map(Math.log1p))
   const spreads=sorted(Array.from({length:reps},()=>{
@@ -69,11 +79,13 @@ export function episodes(rows){
 }
 export function basket(data,symbols,days,weighting){
   if(!symbols.length)throw Error('Select a share')
+  if(new Set(symbols).size!==symbols.length)throw RangeError('Select each share once')
+  const validClose=p=>Number.isFinite(p)&&p>0
   const observations=[]
   for(let i=Math.max(1,data.dates.length-days);i<data.dates.length;i++){
     const row=symbols.map(s=>{
       const p=data.records[s].closes
-      return p[i]&&p[i-1]?p[i]/p[i-1]-1:null
+      return validClose(p[i])&&validClose(p[i-1])?p[i]/p[i-1]-1:null
     })
     if(row.every(Number.isFinite))observations.push({date:data.dates[i],row})
   }
@@ -122,11 +134,14 @@ function project(v,cap){
 }
 export function minimumVariance(series,cap,shrink=.25){
   const n=series.length
-  if(!n||n*cap<1-1e-12||cap>1||shrink<0||shrink>1)throw RangeError('Infeasible constraints')
+  requirePanel(series,2)
+  if(!Number.isFinite(cap)||!Number.isFinite(shrink)||n*cap<1-1e-12||cap>1||shrink<0||shrink>1)
+    throw RangeError('Infeasible constraints')
   const matrix=series.map((x,i)=>series.map((y,j)=>cov(x,y)*(i===j?1:1-shrink)))
   const bound=Math.max(...matrix.map(row=>sum(row.map(Math.abs))))
   let w=series.map(()=>1/n)
-  if(!bound)return w
+  if(!Number.isFinite(bound))throw RangeError('Invalid covariance matrix')
+  if(bound===0)return w
   for(let i=0;i<3000;i++){
     const next=project(matrix.map((row,k)=>w[k]-sum(row.map((v,j)=>v*w[j]))/bound),cap)
     if(Math.max(...w.map((v,j)=>Math.abs(next[j]-v)))<1e-10)return next
@@ -135,6 +150,8 @@ export function minimumVariance(series,cap,shrink=.25){
   throw Error('Variance search did not converge')
 }
 export function holdout(observations,shrink=.25){
+  if(observations.length<4)throw RangeError('Need at least two training and two test returns')
+  requirePanel(observations.map(o=>o.row),1)
   const cut=Math.floor(observations.length*2/3)
   const train=observations.slice(0,cut),test=observations.slice(cut)
   const series=train[0].row.map((_,i)=>train.map(o=>o.row[i]))

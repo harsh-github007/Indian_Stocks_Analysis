@@ -60,9 +60,34 @@ test('rolling windows and deepest loss',()=>{
  near(rolling(a,b,129)[0].spread,a.annual-b.annual)
  near(episodes(a.rows)[0].depth,a.worst)
 })
-test('missing close excludes adjacent returns',()=>{
- const d={dates:[1,2,3,4,5],records:{test:{closes:[2,3,null,3,4]}}}
- assert.deepEqual(basket(d,['test'],4,'equal').observations.map(o=>o.date),[2,5])
+test('a bad close removes both adjacent sessions for every share',()=>{
+ for(const bad of [null,0,-5,Infinity,NaN,'12']){
+  const d={dates:[1,2,3,4,5],records:{test:{closes:[2,3,bad,3,4]},other:{closes:[9,7,8,6,5]}}}
+  const result=basket(d,['test','other'],4,'equal')
+  assert.deepEqual(result.observations.map(o=>o.date),[2,5])
+  assert.throws(()=>basket(d,['test','test'],4,'equal'),RangeError)
+ }
+})
+test('paired resampling rejects a stalled loop and inconsistent observations',()=>{
+ for(const block of [0,-1,1.5,x.length+1])assert.throws(()=>uncertainty(x,y,block),RangeError)
+ assert.throws(()=>uncertainty(x,y,3,0),RangeError)
+ assert.throws(()=>uncertainty(x,y.slice(1)),RangeError)
+ assert.throws(()=>uncertainty([0,-1],[.1,0],1),RangeError)
+})
+test('missing covariance inputs cannot trigger an equal-weight fallback',()=>{
+ for(const matrix of [[[1],[2]],[[1,2],[2,3,4]],[[1,NaN],[2,3]]])
+  assert.throws(()=>minimumVariance(matrix,1),RangeError)
+ assert.throws(()=>minimumVariance([[1,2]],NaN),RangeError)
+ assert.throws(()=>minimumVariance([[1,2]],1,NaN),RangeError)
+ assert.deepEqual(minimumVariance([[0,0],[0,0]],1),[.5,.5])
+})
+test('both samples need two complete return observations',()=>{
+ const rows=[.01,-.02,.03,-.04].map(r=>({row:[r]}))
+ assert.throws(()=>holdout(rows.slice(0,3)),RangeError)
+ assert.throws(()=>holdout([...rows,{row:[.1,.2]}]),RangeError)
+ const {train,test,models}=holdout(rows)
+ assert.equal(train.length,2);assert.equal(test.length,2)
+ assert.ok(models.every(m=>Number.isFinite(m.observed)))
 })
 test('basket variance contribution sums to one',()=>{
  for(const method of ['equal','inverse']){
