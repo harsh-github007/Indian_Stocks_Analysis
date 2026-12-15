@@ -153,11 +153,13 @@ Each share has a capital weight of 20%. STLTECH contributes 28.37% of the portfo
 
 The file `weights-YYYY-MM-DD.csv` contains one row per share. The date is the last session of the training period.
 
-The dashboard uses adjusted closes from the [NSE daily files](dataset/nse_daily/). Each daily return needs two consecutive prices for each share. The model omits a session if any of these prices are absent. The display gives the number of usable sessions.
+The dashboard uses adjusted closes from the [NSE daily files](dataset/nse_daily/). Each daily return needs two consecutive positive, finite prices for every share. A missing or invalid price excludes both adjacent returns from the full basket. The display gives the number of usable sessions.
 
 The first table uses all selected sessions. Each variance contribution equals the portfolio weight times covariance with the basket divided by portfolio variance. The daily risk estimates use constant weights.
 
 The next table uses the first two thirds of aligned sessions to calculate weights. The model tests those weights on the last third. The minimum-variance model prohibits short positions. Its maximum weight is the greater of 35% and one divided by the number of shares.
+
+For a separate calculation with [analysis.mjs](dashboard/analysis.mjs), supply at least four complete sessions to `holdout`. Each session must contain one return for each share in the same order. For `uncertainty`, use paired monthly returns and a block length from one month to the sample length.
 
 ```text
 Minimize     wᵀ Σ* w
