@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSE Momentum · Indian equities</title><link rel="stylesheet" href="style.css">
+<header><strong><svg width="34" height="32" viewBox="0 0 34 32" fill="none" stroke="var(--a)" stroke-width="2"><path d="M2 27L12 11L18 18L30 3M2 30L13 19L19 25L31 12M21 4L31 2L30 11"/></svg>NSE Momentum</strong>
+<nav><a href="#performance">Performance</a><a href="#stress">Stress test</a><a href="#ranks">Rankings</a><a href="#method">Method</a></nav><button id="export" disabled>Export CSV ↓</button></header>
+<div id="controls"><span>India · Monthly backtest · Feb 2016 – Oct 2026</span>
+<select id="strategy" aria-label="Strategy"><option value="A">Momentum · top 20</option><option value="B">Momentum + fundamentals</option><option value="EW">Liquid shares · equal weight</option></select>
+<select id="period" aria-label="Period"><option>Full period</option><option>2016–2020</option><option>2021–2026</option><option>Last 36 months</option><option>Last 12 months</option></select></div>
+<p id="status" role="status">Loading historical results…</p>
+<main hidden>
+<section id="performance"><h1>Did momentum beat the Nifty 50?</h1><p id="story"></p>
+<div class="spread"><article><div class="row"><h2 id="title">Growth of ₹1 lakh</h2><button id="mode">Show drawdown</button></div>
+<div class="legend"><span id="label"></span><span>Nifty 50</span></div>
+<div id="plot"></div>
+<label class="inspect">Inspect month <input type="range" id="month" min="0" value="0"></label></article>
+<aside><h2 id="date"></h2><div class="statline" id="detail"></div><p id="difference"></p></aside></div>
+<div class="statline" id="metrics"></div>
+<div class="row"><h2>Calendar returns</h2><a href="#stress">Remove the best months ↗</a></div><small>Each row includes only the months in the selected period.</small>
+<div id="years" class="scroll"></div></section>
+<section id="stress" hidden><h1>How much did the best months matter?</h1><p id="stressText"></p>
+<div class="spread"><article><h2>Annualized return</h2><div id="bars"></div></article>
+<aside><label>Best months set to zero <output id="count"></output><input id="skip" type="range" min="0" max="10" value="5"></label>
+<div id="impact" class="statline"></div></aside></div>
+<h2>Months removed from the strategy</h2><p>The benchmark stays unchanged. All months count toward elapsed time. The test uses hindsight and does not simulate a trading rule.</p><div id="excluded" class="scroll"></div></section>
+<section id="ranks" hidden><h1>Momentum rankings</h1><p>27 November 2026 · Historical screen of 40 NSE shares. These ranks do not identify actual portfolio holdings.</p>
+<div class="row"><input type="search" id="search" placeholder="Search symbol" aria-label="Search symbol"><select id="sort" aria-label="Rank order"><option value="rank">Original rank</option><option value="vol">Lowest volatility</option><option value="turnover_cr">Highest turnover</option><option value="off_high">Closest to high</option></select><span id="found"></span></div>
+<div class="scroll" id="list"></div><small>Momentum excludes the latest 21 sessions. Turnover is the 60-session median in ₹ crore. Volatility is annualized.</small></section>
+<section id="method" hidden><h1>Inside the backtest</h1>
+<h2>Selection and exits</h2><p>The main screen excludes ETFs. It requires a price of at least ₹20 and median daily turnover of at least ₹5 crore over 60 sessions. The model divides the return from 252 to 21 sessions ago by annualized volatility.</p>
+<p>The model retains positions in the top 40 and fills vacancies from the highest ranks. It targets 20 equal positions. When Nifty closes below its 200-session average, the model holds cash.</p>
+<h2>Comparisons</h2><p>The fundamentals variant uses a ₹1 crore threshold, sales growth of at least 15%, positive profit and debt to equity at or below 1.5. The equal-weight series has no trend filter or trading cost. Both momentum series deduct 0.6% of portfolio turnover.</p>
+<h2>What the curves measure</h2><p>The strategy uses next-session prices. Nifty uses month-end closes. The same monthly labels apply to both. Entry and exit dates can differ. Drawdown uses monthly observations and can miss deeper losses within the month.</p>
+<p>All charts use the stored historical curves. The first return starts from one unit. The dashboard resets wealth and its peak at the start of each period. Annualized growth uses 12 periods per year.</p>
+<p>The November rankings are a separate snapshot. Restated company results can introduce hindsight. There is no live data feed or order execution.</p></section></main>
+<script type="module" src="app.mjs"></script></html>
