@@ -1,82 +1,202 @@
-# Indian Stocks Analysis: swing momentum model
+# Indian Stocks Analysis — NSE momentum
 
-A model for holding NSE shares for a few months, tested on daily prices from January 2015 to November 2026, with company results from screener.in.
+The dashboard compares three portfolios with the Nifty 50 index. The study contains 129 monthly returns from February 2016 through October 2026. The stock rankings use a separate snapshot from 27 November 2026.
 
-The goal was Pricol- or ACE-style compounding. The tested result is more modest: about 19% a year against about 11% for Nifty 50. Falls along the way were large.
+![Performance chart for the momentum portfolio and the Nifty 50 index](docs/performance.png)
 
-## The rule (chosen version)
+## Quick start
 
-1. At each month-end, take NSE equity shares (no ETFs). Each must average at least ₹5 crore a day of turnover over 60 days, be priced at ₹20 or more, and have a year of price history.
-2. Score each share by its 12-month rise, skipping the latest month, divided by its yearly volatility.
-3. If Nifty 50 closes below its 200-day average, sell everything and hold cash.
-4. Otherwise hold 20 shares in equal amounts. Keep a share while it ranks in the top 40, and fill empty places with the best-ranked shares you don't already hold.
-5. Trade on the first trading day after month-end. The average holding time is about 3.3 months.
+1. Install Python 3.8 or a later version.
+2. Open a terminal in the root directory of the repository.
+3. Use this command to start the server.
 
-## Results (0.6% round-trip cost on every trade)
+```sh
+python3 -m http.server 8182 --bind 127.0.0.1 --directory dashboard
+```
 
-| Version | Shares | A year 2016–26 | Worst fall | 2016–20 | 2021–26 |
-|---|---|---|---|---|---|
-| **Momentum, top 20, keep while top 40 (chosen)** | NSE ₹5 Cr+/day | **19.2%** | −32% | 12.9% | 24.7% |
-| Momentum, top 20, sell when out of top 20 | NSE ₹5 Cr+/day | 16.1% | −36% | 9.6% | 22.1% |
-| Momentum + sales up 15%, profit > 0, debt/equity ≤ 1.5 | NSE ₹1 Cr+/day | 5.6% | −49% | −5.4% | 16.2% |
-| Momentum + strict 3-year growth, ROCE ≥ 15, low debt | NSE ₹5 Cr+/day | 7.1% | −36% | | |
-| Momentum, BSE-only shares (2% cost) | BSE ₹10 lakh+/day | 10.7% | −45% | 1.0% | 22.3% |
-| Momentum + sales up 15%, profit, debt/equity ≤ 1.5, BSE-only (2% cost) | BSE ₹10 lakh+/day | −4.6% | −68% | −14.6% | 6.0% |
-| All liquid NSE shares, equal weight | NSE ₹5 Cr+/day | 9.8% | −52% | | |
-| Nifty 50 | index | 10.9% | −29% | 13.3% | 9.6% |
+4. Open [NSE Momentum](http://127.0.0.1:8182/).
+5. Select **Performance**.
+6. Select a strategy.
+7. Select a period.
+8. Move **Inspect month** to compare the strategy with the index.
+9. Select **Show drawdown** to see the loss from each previous peak.
 
-Calendar years for the chosen rule against Nifty 50:
+## Dashboard views and CSV files
 
-| Year | Rule | Nifty |
-|---|---|---|
-| 2016 | -7% | +8% |
-| 2017 | +93% | +29% |
-| 2018 | -18% | +3% |
-| 2019 | -4% | +12% |
-| 2020 | +35% | +15% |
-| 2021 | +95% | +24% |
-| 2022 | -17% | +4% |
-| 2023 | +51% | +20% |
-| 2024 | +27% | +9% |
-| 2025 | +14% | +11% |
-| 2026 (to Oct) | -2% | -12% |
+Start the local server before you open the links in the table. Select **Export CSV** to get the data for the active view.
 
-## What the tests say
+| View | Use | CSV file |
+| --- | --- | --- |
+| [Performance](http://127.0.0.1:8182/#performance) | Compare growth and drawdown by month. | `nse-performance.csv` |
+| [Risk](http://127.0.0.1:8182/#risk) | Compare annualized returns over successive windows. | `nse-risk.csv` |
+| [Stress test](http://127.0.0.1:8182/#stress) | Set the best monthly returns to zero. | `nse-stress.csv` |
+| [Rankings](http://127.0.0.1:8182/#ranks) | Check the price history and financial results for a share. | `nse-ranks.csv` |
+| [Basket](http://127.0.0.1:8182/#basket) | Compare daily returns for the basket and its shares. | `nse-basket.csv` |
+| [Method](http://127.0.0.1:8182/#method) | Check the formulas, assumptions and data limits. | None |
 
-- **Price strength is the tested edge.** The rule beat Nifty in both halves (2016–20 and 2021–26). Choosing a random half of each month's picks still made 12.4% a year or more in 95% of 200 runs (median 18.8%). Shares ranked 21–40 did worse than ranks 1–20, so the ranking itself carries information.
-- **The gains come in bursts.** 2017, 2021 and 2023 made most of the money. Without the 5 best months, the yearly return falls to 11%, and without the 10 best to about 5.5%. Losing years were 2016 (−7%), 2018 (−18%), 2019 (−4%) and 2022 (−17%).
-- **Costs matter.** At 1.2% round-trip cost the yearly return is 17.3%, and at 2% it is 14.9%.
-- **"Good fundamentals" filters lowered returns.** Every filter on past results (3-year growth, ROCE, debt, even just "profit is positive") cut returns. On 2019–26 they did cut the worst fall to about 20%. Many big winners were turnarounds with weak past numbers. Pricol in 2020 is one example: it had losses in FY19 and FY20. Use the numbers as a safety check on single names, not as a return booster.
-- **BSE-only shares did not add returns, with or without a fundamentals filter.** Results for 1,663 BSE-only companies were tested; adding the growth/profit/debt filter made returns negative (−4.6% a year, −68% worst fall). Only about 50 BSE-only shares trade ₹1 crore or more a day. Spreads are wide, and the momentum version on them had 45–52% falls.
+The CSV files use decimal returns. For example, `0.05` means 5%. The **Risk** file contains one row per window. The **Basket** file gives the weight of each share in its column heading.
 
-## Avoiding hindsight
+## Historical results
 
-- Prices are split- and bonus-adjusted by chaining each day's close against NSE's adjusted previous close.
-- Each month uses only shares that were listed and liquid then. Delisted shares stay in the data.
-- A yearly result enters the test only about 95 days after the financial year ends. The legal deadline is 60 days.
-- Screener shows restated history. Restatements are usually small, but the fundamentals tests carry this mild hindsight.
-- 3-year growth figures exist only from mid-2018, because screener's history starts with FY2015.
-- 176 ETFs were excluded by ISIN (INF…). 179 renamed companies were matched to their current symbol by ISIN.
+The table shows the compound annual growth rate (CAGR) from the [saved monthly curves](results/curves.json). Each period starts with one unit of capital.
 
-## Today's shortlist
+| Period | Momentum | Nifty 50 | Months |
+| --- | ---: | ---: | ---: |
+| Feb 2016 to Dec 2020 | 14.13% | 13.31% | 59 |
+| Jan 2021 to Oct 2026 | 23.63% | 8.95% | 70 |
+| Full period | 19.19% | 10.92% | 129 |
 
-`results/shortlist.json` holds the top 40 by score at the 27 Nov 2026 close, with the latest yearly results. Before buying any name, check its business, its industry position and the management's guidance from the latest results call. Those checks are done by hand because they have no testable history.
+An initial ₹1 lakh grew to ₹6,60,270 for momentum and ₹3,04,790 for Nifty. The largest monthly drawdowns were 31.75% and 29.34%, respectively. Losses within a month can exceed these values.
 
-## Files
+The [original test table](results/tests.json) gives 12.9% for momentum in the first period. The dashboard uses the calendar dates in the exported curves. The original backtest selects periods by signal year. The original inputs are incomplete, so the cause of the full difference remains unconfirmed.
 
-- `scripts/pull.py`, `scripts/build.py`: download NSE daily bhavcopies (2015 onwards) and build the adjusted price panel.
-- `scripts/prep.py`, `scripts/univ.py`: turn the panel into arrays and list the liquid universe.
-- `scripts/fetch.py`, `fetch_lib.py`, `fixshort.py`, `fund.py`, `alias.py`, `nseisin.py`: download yearly results from screener.in, parse them, map renamed symbols and ETFs.
-- `scripts/bt.py` … `bt7.py`, `buf.py`, `stress.py`: the backtests. `buf.py` is the chosen rule.
-- `scripts/bsepull.py`, `bsebuild.py`, `bseuniv.py`, `bsebt.py`: the BSE-only test.
-- `scripts/shortlist.py`, `export.py`: the current shortlist and the chart data.
-- `data/nse_month_end.csv.gz`: month-end close, adjusted close and 60-day median turnover for every NSE share, 2015–26.
-- `data/fundamentals/*.json`: yearly P&L, balance sheet and ratio tables from screener.in, one file per NSE symbol or BSE code.
-- `data/EQUITY_L.csv`, `etf.csv`, `sym2isin.json`, `isin2sym.json`, `alias.json`, `univ.txt`, `bseuniv.txt`: index and mapping data.
-- `results/`: the shortlist, growth curves, the test table and yearly returns.
+## Risk and statistical tests
 
-The raw daily files (NSE about 330 MB, BSE about 740 MB) are not in the repo. `pull.py` and `bsepull.py` rebuild them. The scripts use `/tmp/claude-0/swing` as their working folder; change that path to run them somewhere else.
+1. Select [Risk](http://127.0.0.1:8182/#risk).
+2. Select **Momentum · top 20**.
+3. Select **Full period**.
+4. Set the window to 12 months.
+5. Move **Inspect window** to compare annualized returns.
+6. Set the annual cash rate to zero.
+7. Open **Compare all lag assumptions**.
 
-Not investment advice. A backtest shows what a rule would have done, not what it will do.
+The strategy beat Nifty in 77 of 118 windows. Adjacent windows share 11 months. The observations are dependent.
 
-Nifty 50 daily closes (for the 200-day filter) are not included; the scripts read them from a local `nifty_daily.json` of [date, open, high, low, close, ...] rows.
+The market regression uses monthly returns in excess of the cash rate. The intercept is monthly alpha. The slope is market beta. The model uses Newey–West standard errors with Bartlett weights.
+
+| Measure | Result |
+| --- | ---: |
+| Annualized volatility | 21.30% |
+| Sharpe ratio at zero cash rate | 0.93 |
+| Beta | 0.410 |
+| Monthly alpha | 1.257% |
+| R² | 9.81% |
+| Historical monthly value at risk (95%) | 9.14% |
+| Historical monthly expected shortfall (95%) | 11.59% |
+
+The approximate 95% interval for alpha excludes zero at three lags. It includes zero at six and twelve lags. The regression uses one market factor. The result depends on the lag assumption.
+
+The bootstrap uses 2,000 samples of paired monthly returns. Each block starts at a random month. The first month follows the last month when a block crosses the end of the sample.
+
+With six-month blocks, the central 95% range of the annualized return difference is −6.94 to +27.40 percentage points. The range includes zero. The bootstrap cannot remove the effect of strategy selection.
+
+The historical loss estimates use the worst 5% of observations. The calculation rounds the observation count up. Value at risk is the smallest loss in this group. Expected shortfall is the mean loss in the group.
+
+## Stress test
+
+1. Select **Momentum · top 20**.
+2. Select **Full period**.
+3. Select **Stress test**.
+4. Set **Best months set to zero** to 10.
+5. Check the annualized return of 5.55%.
+6. Select **Export CSV** to inspect the monthly results.
+
+The test replaces the largest positive returns with zero. The benchmark and the number of months stay the same. The test uses hindsight. The CSV file gives the original return and a flag for each change.
+
+## Portfolio rules
+
+The [main model](scripts/buf.py) excludes exchange-traded funds. Each share must have at least 240 observations in 252 sessions. The minimum price is ₹20. The minimum median daily turnover over 60 sessions is ₹5 crore.
+
+The score is the price return from 252 sessions ago to 21 sessions ago divided by annualized volatility. The model retains shares in the top 40. It fills vacancies in rank order up to 20 equal positions.
+
+The model holds cash when Nifty closes below its 200-session average. The portfolio uses next-session prices after each signal. The index uses month-end closes. The dates of the individual trades can differ from the benchmark dates.
+
+The two momentum models apply a 0.6% round-trip cost to turnover. The second model uses a ₹1 crore turnover limit and three additional conditions.
+
+- Sales growth of at least 15%
+- Positive profit
+- Debt-to-equity ratio of 1.5 or less
+
+The equal-weight portfolio has no market trend filter or transaction cost. The [original comparison](results/tests.json) also includes BSE shares and alternative exit rules.
+
+## Stock rankings
+
+1. Select **Rankings**.
+2. Type a symbol in the search field.
+3. Select a sort order.
+4. Select **Export CSV** to get the visible rows.
+
+Each small chart shows adjusted prices over 252 sessions. Each chart has its own price scale. A gap indicates a missing price.
+
+The [snapshot](results/shortlist.json) contains 40 shares. The rank is independent of the selected period. The actual portfolio can contain different shares because the exit rule retains earlier positions.
+
+## Stock analysis and portfolio risk
+
+1. Select **Rankings**.
+2. Select a symbol.
+3. Open **Financial history and ownership**.
+4. Select **Add to basket** for a share outside the basket.
+5. Select **View basket**.
+6. Select a symbol in the risk table to highlight its part of the chart.
+7. Select **Capital weight** to see the share of capital.
+8. Select **Variance share** to see the contribution to risk.
+
+The basket can contain up to ten shares. Each color identifies one share in the chart and the table. If a variance contribution is negative or unavailable, the chart shows capital weights. The table retains the individual results.
+
+![Basket with five equal weights and different contributions to portfolio variance](docs/basket.png)
+
+### Example with equal weights
+
+1. Select **Reset basket** to restore the first five shares.
+2. Select **Variance share**.
+3. Select **STLTECH** in the table.
+4. Compare its variance share with the variance share of **SBC**.
+
+Each share has a capital weight of 20%. STLTECH contributes 28.37% of the portfolio variance. SBC contributes 6.57%. The example uses 252 sessions through 27 November 2026.
+
+### Compare portfolio weights
+
+1. Compare the test volatility for the three methods.
+2. Change **Covariance shrinkage** to check the effect on the minimum-variance portfolio.
+3. Open **Inspect weights and export the comparison**.
+4. Select **Export weights**.
+
+The file `weights-YYYY-MM-DD.csv` contains one row per share. The date is the last session of the training period.
+
+The dashboard uses adjusted closes from the [NSE daily files](dataset/nse_daily/). Each daily return needs two consecutive prices for each share. The model omits a session if any of these prices are absent. The display gives the number of usable sessions.
+
+The first table uses all selected sessions. Each variance contribution equals the portfolio weight times covariance with the basket divided by portfolio variance. The daily risk estimates use constant weights.
+
+The next table uses the first two thirds of aligned sessions to calculate weights. The model tests those weights on the last third. The minimum-variance model prohibits short positions. Its maximum weight is the greater of 35% and one divided by the number of shares.
+
+```text
+Minimize     wᵀ Σ* w
+Subject to   Σ wᵢ = 1     and     0 ≤ wᵢ ≤ max(0.35, 1/N)
+Σ* = (1 − λ) Σ + λ diag(Σ)
+Effective holdings = 1 / Σ wᵢ²
+```
+
+The solver uses projected gradient descent. The initial shrinkage parameter λ is 25%. The model uses 252 sessions per year to annualize volatility.
+
+| Initial five shares | Training volatility (168 sessions) | Test volatility (84 sessions) |
+| --- | ---: | ---: |
+| Equal weight | 33.67% | 34.80% |
+| Inverse volatility | 29.31% | 31.26% |
+| Minimum variance | 28.96% | 31.77% |
+
+The minimum-variance portfolio had the lowest training volatility. The inverse-volatility portfolio had the lowest test volatility. The ranking date follows most of these observations. The comparison contains hindsight in share selection. It excludes transaction costs and taxes.
+
+## Data and limits
+
+- [Price data](data/nse_month_end.csv.gz) contain monthly prices and turnover. The adjustment uses the previous close from NSE.
+- [Company results](data/fundamentals/) can include later revisions. These changes can introduce hindsight.
+- [Additional data](dataset/README.md) include company and financial tables.
+- [Other studies](results/) include the rounding pattern and price pullback tests.
+
+The dashboard uses historical results. It has no live prices. The repository lacks the original Nifty daily file and some intermediate files. The [research scripts](scripts/) also use machine-specific paths. A complete new backtest needs these inputs and path changes.
+
+The dashboard calculates monthly returns from successive wealth values. The first return uses an initial value of one.
+
+```text
+CAGR = (final wealth / initial wealth) ^ (12 / months) − 1
+Drawdown = current wealth / highest wealth to date − 1
+```
+
+## Verification
+
+1. Push **Ctrl+C** to stop the local server.
+2. Install Node.js 20 or a later version.
+3. Use `python3 build.py` to rebuild the three dashboard data files.
+4. Use `node --test test.mjs` to check the results.
+
+The tests compare the saved curves and rankings with the research files. They check returns, drawdowns, regression estimates and loss measures. They also check missing prices, portfolio constraints and the separation of training and test data. Historical performance does not predict future results.
