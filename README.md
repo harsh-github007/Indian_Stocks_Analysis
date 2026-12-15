@@ -2,6 +2,8 @@
 
 The dashboard compares three portfolios with the Nifty 50 index. The study contains 129 monthly returns from February 2016 through October 2026. The stock rankings use a separate snapshot from 27 November 2026.
 
+![Performance chart for the momentum portfolio and the Nifty 50 index](docs/performance.png)
+
 ## Quick start
 
 1. Install Python 3.8 or a later version.
@@ -13,10 +15,26 @@ python3 -m http.server 8182 --bind 127.0.0.1 --directory dashboard
 ```
 
 4. Open [NSE Momentum](http://127.0.0.1:8182/).
-5. Select a strategy.
-6. Select a period.
-7. Move the **Inspect month** control to compare the two portfolios.
-8. Select **Show drawdown** to see the loss from each previous peak.
+5. Select **Performance**.
+6. Select a strategy.
+7. Select a period.
+8. Move **Inspect month** to compare the strategy with the index.
+9. Select **Show drawdown** to see the loss from each previous peak.
+
+## Dashboard views and CSV files
+
+Start the local server before you open the links in the table. Select **Export CSV** to get the data for the active view.
+
+| View | Use | CSV file |
+| --- | --- | --- |
+| [Performance](http://127.0.0.1:8182/#performance) | Compare growth and drawdown by month. | `nse-performance.csv` |
+| [Risk](http://127.0.0.1:8182/#risk) | Compare annualized returns over successive windows. | `nse-risk.csv` |
+| [Stress test](http://127.0.0.1:8182/#stress) | Set the best monthly returns to zero. | `nse-stress.csv` |
+| [Rankings](http://127.0.0.1:8182/#ranks) | Check the price history and financial results for a share. | `nse-ranks.csv` |
+| [Basket](http://127.0.0.1:8182/#basket) | Compare daily returns for the basket and its shares. | `nse-basket.csv` |
+| [Method](http://127.0.0.1:8182/#method) | Check the formulas, assumptions and data limits. | None |
+
+The CSV files use decimal returns. For example, `0.05` means 5%. The **Risk** file contains one row per window. The **Basket** file gives the weight of each share in its column heading.
 
 ## Historical results
 
@@ -98,6 +116,8 @@ The equal-weight portfolio has no market trend filter or transaction cost. The [
 3. Select a sort order.
 4. Select **Export CSV** to get the visible rows.
 
+Each small chart shows adjusted prices over 252 sessions. Each chart has its own price scale. A gap indicates a missing price.
+
 The [snapshot](results/shortlist.json) contains 40 shares. The rank is independent of the selected period. The actual portfolio can contain different shares because the exit rule retains earlier positions.
 
 ## Stock analysis and portfolio risk
@@ -106,10 +126,32 @@ The [snapshot](results/shortlist.json) contains 40 shares. The rank is independe
 2. Select a symbol.
 3. Open **Financial history and ownership**.
 4. Select **Add to basket** for a share outside the basket.
-5. Open [Basket](http://127.0.0.1:8182/#basket).
-6. Select **Reset basket** to use the first five shares.
-7. Compare the test volatility for the three methods.
-8. Change the covariance shrinkage to check the sensitivity of the result.
+5. Select **View basket**.
+6. Select a symbol in the risk table to highlight its part of the chart.
+7. Select **Capital weight** to see the share of capital.
+8. Select **Variance share** to see the contribution to risk.
+
+The basket can contain up to ten shares. Each color identifies one share in the chart and the table. If a variance contribution is negative or unavailable, the chart shows capital weights. The table retains the individual results.
+
+![Basket with five equal weights and different contributions to portfolio variance](docs/basket.png)
+
+### Example with equal weights
+
+1. Select **Reset basket** to restore the first five shares.
+2. Select **Variance share**.
+3. Select **STLTECH** in the table.
+4. Compare its variance share with the variance share of **SBC**.
+
+Each share has a capital weight of 20%. STLTECH contributes 28.37% of the portfolio variance. SBC contributes 6.57%. The example uses 252 sessions through 27 November 2026.
+
+### Compare portfolio weights
+
+1. Compare the test volatility for the three methods.
+2. Change **Covariance shrinkage** to check the effect on the minimum-variance portfolio.
+3. Open **Inspect weights and export the comparison**.
+4. Select **Export weights**.
+
+The file `weights-YYYY-MM-DD.csv` contains one row per share. The date is the last session of the training period.
 
 The dashboard uses adjusted closes from the [NSE daily files](dataset/nse_daily/). Each daily return needs two consecutive prices for each share. The model omits a session if any of these prices are absent. The display gives the number of usable sessions.
 
@@ -157,4 +199,4 @@ Drawdown = current wealth / highest wealth to date − 1
 3. Use `python3 build.py` to rebuild the three dashboard data files.
 4. Use `node --test test.mjs` to check the results.
 
-The tests compare the dashboard data with the research files. They also check period boundaries, annual returns, drawdowns and the stress test. Historical performance does not predict future results.
+The tests compare the saved curves and rankings with the research files. They check returns, drawdowns, regression estimates and loss measures. They also check missing prices, portfolio constraints and the separation of training and test data. Historical performance does not predict future results.
