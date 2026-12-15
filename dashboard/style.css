@@ -96,3 +96,13 @@ select{max-width:100%}
 #bars .selected{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
 #export:disabled{visibility:hidden}
 @media(max-width:600px){#controls select{width:100%}.statline b{font-size:23px}}
+nav{gap:20px}
+#rolling svg{display:block;width:100%;cursor:crosshair;font:12px Arial;fill:#575666}
+#rf{width:82px}
+#holdings{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+#holdings button{border:1px solid var(--rule);padding:6px 10px;text-decoration:none}
+button:disabled{color:#62666b;cursor:default;text-decoration:none}
+#matrix td:first-child{position:sticky;left:0;background:var(--paper)}
+#company{border-top:1px solid var(--rule)}
+@media(max-width:970px){header{flex-wrap:wrap}nav{order:3;width:100%;gap:12px;flex-wrap:wrap;justify-content:start}}
+@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav a{padding:7px 0;text-align:center}#controls select{width:100%}}

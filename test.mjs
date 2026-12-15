@@ -30,3 +30,59 @@ test('first month can set the worst loss',()=>{
  const r=replay({labels:['a','b'],A:[.7,.8]},'A','','z')
  near(r.worst,-.3)
 })
+
+import {marketModel,diagnostics,tail,episodes,rolling,uncertainty,basket,holdout,minimumVariance} from './dashboard/analysis.mjs'
+const research=JSON.parse(readFileSync('dashboard/research.json'))
+const selected=Object.keys(research.records).slice(0,5)
+const [a,b]=['A','NIFTY'].map(k=>replay(data,k,'','z'))
+const [x,y]=[a,b].map(s=>s.rows.map(r=>r.ret))
+test('Newey–West estimates match independent matrix calculation',()=>{
+ for(const [lag,se] of [[0,.00541505161],[3,.00639635802],[6,.00672586728],[12,.00648774430]]){
+  const r=marketModel(x,y,0,lag)
+  near(r.beta,.4095807);near(r.alpha,.01257027)
+  assert.ok(Math.abs(r.se-se)<1e-10)
+ }
+ assert.ok(marketModel(x,y,0,3).low>0 && marketModel(x,y,0,6).low<0)
+ assert.equal(marketModel(x,y.map(()=>0)),null)
+})
+test('historical tail and sample volatility',()=>{
+ const r=diagnostics(x,y,0)
+ near(r.risk,.21302243);near(r.es,.11593892)
+ assert.equal(r.n,7)
+ assert.deepEqual(tail([-.2,-.1,0,.1],.5),{n:2,var:.1,es:.15000000000000002})
+})
+test('paired blocks preserve identical series and seed',()=>{
+ assert.deepEqual(uncertainty(x,x),[0,0,0])
+ assert.deepEqual(uncertainty(x,y),uncertainty(x,y))
+})
+test('rolling windows and deepest loss',()=>{
+ assert.equal(rolling(a,b,12).length,118)
+ near(rolling(a,b,129)[0].spread,a.annual-b.annual)
+ near(episodes(a.rows)[0].depth,a.worst)
+})
+test('missing close excludes adjacent returns',()=>{
+ const d={dates:[1,2,3,4,5],records:{test:{closes:[2,3,null,3,4]}}}
+ assert.deepEqual(basket(d,['test'],4,'equal').observations.map(o=>o.date),[2,5])
+})
+test('basket variance contribution sums to one',()=>{
+ for(const method of ['equal','inverse']){
+  const o=basket(research,selected,252,method)
+  near(o.assets.reduce((s,r)=>s+r.contribution,0),1)
+  near(o.assets.reduce((s,r)=>s+r.weight,0),1)
+ }
+})
+test('capped solution and infeasible constraints',()=>{
+ const sample=[[1,-1,1,-1],[2,2,-2,-2]]
+ near(minimumVariance(sample,1,0)[0],.8)
+ near(minimumVariance(sample,.6,0)[0],.6)
+ assert.throws(()=>minimumVariance(sample,.2))
+})
+test('future observations cannot affect training weights',()=>{
+ const o=basket(research,selected,252,'equal')
+ const first=holdout(o.observations)
+ o.observations.at(-1).row[0]=.9
+ const second=holdout(o.observations)
+ assert.deepEqual(first.models.map(m=>m.w),second.models.map(m=>m.w))
+ near(first.models[2].observed,.31765885)
+ assert.ok(Math.max(...first.models[2].w)<=.35000001)
+})

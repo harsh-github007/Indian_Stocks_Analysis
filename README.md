@@ -32,6 +32,38 @@ An initial ₹1 lakh grew to ₹6,60,270 for momentum and ₹3,04,790 for Nifty.
 
 The [original test table](results/tests.json) gives 12.9% for momentum in the first period. The dashboard uses the calendar dates in the exported curves. The original backtest selects periods by signal year. The original inputs are incomplete, so the cause of the full difference remains unconfirmed.
 
+## Risk and statistical tests
+
+1. Select [Risk](http://127.0.0.1:8182/#risk).
+2. Select **Momentum · top 20**.
+3. Select **Full period**.
+4. Set the window to 12 months.
+5. Move **Inspect window** to compare annualized returns.
+6. Set the annual cash rate to zero.
+7. Open **Compare all lag assumptions**.
+
+The strategy beat Nifty in 77 of 118 windows. Adjacent windows share 11 months. The observations are dependent.
+
+The market regression uses monthly returns in excess of the cash rate. The intercept is monthly alpha. The slope is market beta. The model uses Newey–West standard errors with Bartlett weights.
+
+| Measure | Result |
+| --- | ---: |
+| Annualized volatility | 21.30% |
+| Sharpe ratio at zero cash rate | 0.93 |
+| Beta | 0.410 |
+| Monthly alpha | 1.257% |
+| R² | 9.81% |
+| Historical monthly value at risk (95%) | 9.14% |
+| Historical monthly expected shortfall (95%) | 11.59% |
+
+The approximate 95% interval for alpha excludes zero at three lags. It includes zero at six and twelve lags. The regression uses one market factor. The result depends on the lag assumption.
+
+The bootstrap uses 2,000 samples of paired monthly returns. Each block starts at a random month. The first month follows the last month when a block crosses the end of the sample.
+
+With six-month blocks, the central 95% range of the annualized return difference is −6.94 to +27.40 percentage points. The range includes zero. The bootstrap cannot remove the effect of strategy selection.
+
+The historical loss estimates use the worst 5% of observations. The calculation rounds the observation count up. Value at risk is the smallest loss in this group. Expected shortfall is the mean loss in the group.
+
 ## Stress test
 
 1. Select **Momentum · top 20**.
@@ -68,6 +100,40 @@ The equal-weight portfolio has no market trend filter or transaction cost. The [
 
 The [snapshot](results/shortlist.json) contains 40 shares. The rank is independent of the selected period. The actual portfolio can contain different shares because the exit rule retains earlier positions.
 
+## Stock analysis and portfolio risk
+
+1. Select **Rankings**.
+2. Select a symbol.
+3. Open **Financial history and ownership**.
+4. Select **Add to basket** for a share outside the basket.
+5. Open [Basket](http://127.0.0.1:8182/#basket).
+6. Select **Reset basket** to use the first five shares.
+7. Compare the test volatility for the three methods.
+8. Change the covariance shrinkage to check the sensitivity of the result.
+
+The dashboard uses adjusted closes from the [NSE daily files](dataset/nse_daily/). Each daily return needs two consecutive prices for each share. The model omits a session if any of these prices are absent. The display gives the number of usable sessions.
+
+The first table uses all selected sessions. Each variance contribution equals the portfolio weight times covariance with the basket divided by portfolio variance. The daily risk estimates use constant weights.
+
+The next table uses the first two thirds of aligned sessions to calculate weights. The model tests those weights on the last third. The minimum-variance model prohibits short positions. Its maximum weight is the greater of 35% and one divided by the number of shares.
+
+```text
+Minimize     wᵀ Σ* w
+Subject to   Σ wᵢ = 1     and     0 ≤ wᵢ ≤ max(0.35, 1/N)
+Σ* = (1 − λ) Σ + λ diag(Σ)
+Effective holdings = 1 / Σ wᵢ²
+```
+
+The solver uses projected gradient descent. The initial shrinkage parameter λ is 25%. The model uses 252 sessions per year to annualize volatility.
+
+| Initial five shares | Training volatility (168 sessions) | Test volatility (84 sessions) |
+| --- | ---: | ---: |
+| Equal weight | 33.67% | 34.80% |
+| Inverse volatility | 29.31% | 31.26% |
+| Minimum variance | 28.96% | 31.77% |
+
+The minimum-variance portfolio had the lowest training volatility. The inverse-volatility portfolio had the lowest test volatility. The ranking date follows most of these observations. The comparison contains hindsight in share selection. It excludes transaction costs and taxes.
+
 ## Data and limits
 
 - [Price data](data/nse_month_end.csv.gz) contain monthly prices and turnover. The adjustment uses the previous close from NSE.
@@ -88,7 +154,7 @@ Drawdown = current wealth / highest wealth to date − 1
 
 1. Push **Ctrl+C** to stop the local server.
 2. Install Node.js 20 or a later version.
-3. If the source results change, use `python3 build.py` to copy both files into `dashboard/`.
+3. Use `python3 build.py` to rebuild the three dashboard data files.
 4. Use `node --test test.mjs` to check the results.
 
 The tests compare the dashboard data with the research files. They also check period boundaries, annual returns, drawdowns and the stress test. Historical performance does not predict future results.

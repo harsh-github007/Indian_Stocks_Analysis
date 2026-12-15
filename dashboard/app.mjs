@@ -1,3 +1,5 @@
+import {panels} from './panels.mjs'
+let research,tools
 import {replay,yearly} from './model.mjs'
 const el=id=>document.getElementById(id)
 const pct=x=>(100*x).toFixed(2)+'%'
@@ -51,16 +53,24 @@ function screen(){
   const field=el('sort').value
   const rows=stocks.list.filter(r=>r.sym.includes(el('search').value.trim().toUpperCase())).sort((l,r)=>(l[field]-r[field])*(['vol','rank'].includes(field)?1:-1))
   el('found').textContent=rows.length+' of '+stocks.list.length
-  table('list',['Rank','Symbol','Price','Momentum','Volatility','From high','Turnover (₹ cr)'],rows.map(r=>[r.rank,r.sym,'₹'+r.price.toFixed(2),pct(r.m12),pct(r.vol),pct(r.off_high),r.turnover_cr.toFixed(1)]))
+  table('list',['Rank','Symbol','Price','Momentum','Volatility','From high','Turnover (₹ cr)'],rows.map(r=>[r.rank,'<button>'+r.sym+'</button>','₹'+r.price.toFixed(2),pct(r.m12),pct(r.vol),pct(r.off_high),r.turnover_cr.toFixed(1)]))
+  el('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    tools.company(b.textContent)
+    el('company').scrollIntoView({block:'nearest'})
+  })
+  el('company').hidden=!rows.length
+  if(rows.length)tools.company(rows[0].sym)
   const fields=['rank','sym','price','m12','vol','off_high','turnover_cr']
   download=[fields,...rows.map(r=>fields.map(f=>r[f]))]
 }
 function render(){
+  if(page==='basket')return tools.portfolio()
   if(page==='ranks')return screen()
   if(page==='method')return
   const dates=data.labels,key=strategy.value
   const [start,end]=[['','z'],['','2021'],['2021','z'],[dates.at(-36),'z'],[dates.at(-12),'z']][el('period').selectedIndex]
   a=replay(data,key,start,end);b=replay(data,'NIFTY',start,end)
+  if(page==='risk')return tools.risk(a,b)
   const s=page==='stress'?replay(data,key,start,end,+skip.value):a
   download=[['date','series','return','set_to_zero','growth','drawdown','nifty_growth','nifty_drawdown'],...s.rows.map((r,i)=>[r.date,key,r.ret,r.excluded,r.wealth,r.drawdown,b.rows[i].wealth,b.rows[i].drawdown])]
   if(page==='stress'){
@@ -89,12 +99,14 @@ function route(){
   page=pages.find(p=>'#'+p.id===location.hash)?.id||'performance'
   pages.forEach(p=>p.hidden=p.id!==page)
   document.querySelectorAll('nav a').forEach(x=>x.setAttribute('aria-current',x.hash==='#'+page?'page':'false'))
-  el('controls').hidden=['method','ranks'].includes(page)
+  el('controls').hidden=['method','ranks','basket'].includes(page)
   el('export').disabled=page==='method'
   render();window.scrollTo(0,0)
 }
 try{
-  [data,stocks]=await Promise.all(['curves','shortlist'].map(async name=>(await fetch(name+'.json')).json()))
+  [data,stocks,research]=await Promise.all(['curves','shortlist','research'].map(async name=>(await fetch(name+'.json')).json()))
+  tools=panels({stocks,research,table,stats,save:rows=>download=rows})
+  el('window').onchange=render
   document.querySelector('main').hidden=false
   el('status').hidden=true
   strategy.onchange=el('period').onchange=skip.oninput=render
@@ -102,7 +114,7 @@ try{
   slider.oninput=inspect
   el('mode').onclick=()=>{draw=!draw;render()}
   window.onhashchange=route
-  window.onresize=()=>{if(page==='performance')plot(false)}
+  window.onresize=()=>{if(page==='performance')plot(false);if(page==='risk')render()}
   el('export').onclick=()=>{
     const link=document.createElement('a')
     link.download='nse-'+page+'.csv'
@@ -111,6 +123,6 @@ try{
   }
   route()
 }catch(error){
-  el('status').hidden=false;el('status').textContent='Cannot load results. Check the two JSON files and reload.'
+  el('status').hidden=false;el('status').textContent='Cannot load results. Check the three JSON files and reload.'
   console.error(error)
 }
