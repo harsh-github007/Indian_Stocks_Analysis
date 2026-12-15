@@ -1,3 +1,4 @@
+import {allocation} from './graphics.mjs'
 import {diagnostics,rolling,uncertainty,episodes,basket,mean,marketModel,holdout} from './analysis.mjs'
 const el=id=>document.getElementById(id)
 const pct=v=>v==null?'—':(v*100).toFixed(2)+'%'
@@ -104,6 +105,7 @@ export function panels({stocks,research,table,stats,save}){
     stats('portfolio',[['Annual volatility',pct(o.volatility)],['Daily VaR · 95%',pct(o.var)],['Daily ES · 95%',pct(o.es)],['Aligned sessions',o.returns.length+' / '+days]])
     el('sample').textContent='Returns from '+o.observations[0].date+' to '+o.observations.at(-1).date+'. '+(days-o.returns.length)+' sessions excluded for missing prices. Tail estimates use '+o.n+' sessions.'
     table('drivers',['Share','Weight','Annual volatility','Variance share'],o.assets.map(r=>[r.symbol,pct(r.weight),pct(r.vol),pct(r.contribution)]))
+    allocation(o.assets)
     function validate(){
       const {train,test,cap,models}=holdout(o.observations,+el('shrink').value)
       el('training').textContent='Weights use '+train.length+' sessions ending '+train.at(-1).date+'. The test covers the next '+test.length+' sessions. Minimum variance limits each position to '+pct(cap)+'.'
@@ -123,7 +125,7 @@ export function panels({stocks,research,table,stats,save}){
     el('shrink').onchange=validate;validate()
     table('matrix',['Share',...selected],o.assets.map(r=>[r.symbol,...r.correlations.map(num)]))
     el('matrix').querySelectorAll('tbody tr').forEach((tr,i)=>o.assets[i].correlations.forEach((r,j)=>{
-      tr.cells[j+1].style.backgroundColor='rgba('+(r>=0?'19,100,82':'170,72,25')+','+Math.abs(r)*.32+')'
+      tr.cells[j+1].style.backgroundColor='rgba('+(r>=0?'50,188,164':'240,110,70')+','+Math.abs(r)*.45+')'
     }))
     const losses=o.observations.map((r,i)=>[r.date,o.returns[i]]).sort((l,r)=>l[1]-r[1]).slice(0,5)
     table('losses',['Session','Basket return'],losses.map(([d,r])=>[d,pct(r)]))

@@ -1,3 +1,5 @@
+import {masthead,spark} from './graphics.mjs'
+masthead()
 import {panels} from './panels.mjs'
 let research,tools
 import {replay,yearly} from './model.mjs'
@@ -38,6 +40,8 @@ function plot(animate){
     const j=Math.round((a.rows.length-1)*i/ticks)
     s+='<text x="'+x(j+1)+'" text-anchor="middle" y="'+(h-9)+'">'+month(a.rows[j].date)+'</text>'
   }
+  s+='<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff945c" stop-opacity=".23"/><stop offset="1" stop-color="#ff945c" stop-opacity="0"/></linearGradient></defs>'
+  s+='<path fill="url(#wash)" d="M'+series[0].map((v,i)=>x(i)+','+y(v)).join(' L')+'L'+x(a.rows.length)+','+y(0)+'L55,'+y(0)+'Z"/>'
   series.forEach((arr,k)=>{
     s+='<path class="curve '+(animate?'draw':'')+'" pathLength="1" stroke="var(--'+(k?'b':'a')+')" d="M'+arr.map((v,i)=>x(i)+','+y(v)).join(' L')+'"/>'
   })
@@ -53,7 +57,7 @@ function screen(){
   const field=el('sort').value
   const rows=stocks.list.filter(r=>r.sym.includes(el('search').value.trim().toUpperCase())).sort((l,r)=>(l[field]-r[field])*(['vol','rank'].includes(field)?1:-1))
   el('found').textContent=rows.length+' of '+stocks.list.length
-  table('list',['Rank','Symbol','Price','Momentum','Volatility','From high','Turnover (₹ cr)'],rows.map(r=>[r.rank,'<button>'+r.sym+'</button>','₹'+r.price.toFixed(2),pct(r.m12),pct(r.vol),pct(r.off_high),r.turnover_cr.toFixed(1)]))
+  table('list',['Rank','Symbol','252 sessions','Price','Momentum','Volatility','From high','Turnover (₹ cr)'],rows.map(r=>[r.rank,'<button>'+r.sym+'</button>',spark(research.records[r.sym].closes),'₹'+r.price.toFixed(2),pct(r.m12),pct(r.vol),pct(r.off_high),r.turnover_cr.toFixed(1)]))
   el('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     tools.company(b.textContent)
     el('company').scrollIntoView({block:'nearest'})
@@ -87,8 +91,8 @@ function render(){
   el('label').textContent=['Momentum','With fundamentals','Equal weight'][strategy.selectedIndex]
   el('title').textContent=draw?'Loss from prior peak':'Growth of ₹1 lakh'
   el('mode').textContent=draw?'Show growth':'Show drawdown'
-  el('story').textContent=month(a.rows[0].date)+' – '+month(a.rows.at(-1).date)+' · The strategy returned '+pct(a.annual)+' annualized versus '+pct(b.annual)+' for Nifty 50. The largest month-end decline from a peak was '+pct(a.worst)+'.'
-  el('performance').querySelector('h1').textContent=key==='A'?'Did momentum beat the Nifty 50?':'How did the alternative compare?'
+  el('story').textContent=month(a.rows[0].date)+' – '+month(a.rows.at(-1).date)+' · '+a.rows.length+' monthly returns · ₹1 lakh starting capital'
+  el('performance').querySelector('h1').textContent=key==='A'?'Momentum vs. Nifty 50':'Strategy comparison'
   stats('metrics',[['Strategy CAGR',pct(a.annual)],['Nifty CAGR',pct(b.annual)],['Annualized difference',pp(a.annual-b.annual)],['Worst drawdown',pct(a.worst)]])
   const u=yearly(a.rows),v=yearly(b.rows)
   table('years',['Year','Strategy','Nifty 50','Difference'],Object.keys(u).map(k=>[k,pct(u[k]-1),pct(v[k]-1),pp(u[k]-v[k])]))

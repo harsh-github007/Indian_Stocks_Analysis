@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NSE Momentum · Indian equities</title><link rel="stylesheet" href="style.css">
-<header><strong><svg width="34" height="32" viewBox="0 0 34 32" fill="none" stroke="var(--a)" stroke-width="2"><path d="M2 27L12 11L18 18L30 3M2 30L13 19L19 25L31 12M21 4L31 2L30 11"/></svg>NSE Momentum</strong>
-<nav><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stress">Stress test</a><a href="#ranks">Rankings</a><a href="#basket">Basket</a><a href="#method">Method</a></nav><button id="export" disabled>Export CSV ↓</button></header>
+<header><strong><svg width="35" height="34" viewBox="0 0 35 34" fill="currentColor"><path d="M0 28L11 6H18L7 28ZM10 28L21 6H28L17 28ZM20 28L30 8L34 16L28 28Z"/></svg>NSE <em>Momentum</em></strong>
+<nav><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stress">Stress test</a><a href="#ranks">Rankings</a><a href="#basket">Basket</a><a href="#method">Method</a></nav><button id="export" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg> Export CSV</button></header>
 <div id="controls"><span>India · Monthly backtest · Feb 2016 – Oct 2026</span>
 <select id="strategy" aria-label="Strategy"><option value="A">Momentum · top 20</option><option value="B">Momentum + fundamentals</option><option value="EW">Liquid shares · equal weight</option></select>
 <select id="period" aria-label="Period"><option>Full period</option><option>2016–2020</option><option>2021–2026</option><option>Last 36 months</option><option>Last 12 months</option></select></div>
 <p id="status" role="status">Loading historical results…</p>
 <main hidden>
-<section id="performance"><h1>Did momentum beat the Nifty 50?</h1><p id="story"></p>
+<section id="performance"><h1>Did momentum beat the Nifty 50?</h1><p id="story"></p><div class="statline" id="metrics"></div>
 <div class="spread"><article><div class="row"><h2 id="title">Growth of ₹1 lakh</h2><button id="mode">Show drawdown</button></div>
 <div class="legend"><span id="label"></span><span>Nifty 50</span></div>
 <div id="plot"></div>
 <label class="inspect">Inspect month <input type="range" id="month" min="0" value="0"></label></article>
 <aside><h2 id="date"></h2><div class="statline" id="detail"></div><p id="difference"></p></aside></div>
-<div class="statline" id="metrics"></div>
+
 <div class="row"><h2>Calendar returns</h2><a href="#risk">Risk</a><a href="#stress">Remove the best months ↗</a></div><small>Each row includes only the months in the selected period.</small>
 <div id="years" class="scroll"></div></section>
-<section id="risk" hidden><h1>How often did the strategy lead?</h1>
+<section id="risk" hidden><h1>Risk &amp; consistency</h1>
 <p id="riskStory"></p>
 <div class="spread"><article><div class="row"><h2>Rolling performance vs. Nifty</h2><select id="window" aria-label="Rolling period"><option value="6">6 months</option><option selected value="12">12 months</option><option value="36">36 months</option><option value="60">60 months</option></select></div>
-<div id="rolling"></div><small>Annualized difference in percentage points. Green shows outperformance. Rust shows underperformance.</small>
+<div id="rolling"></div><small>Annualized difference in percentage points. Orange shows outperformance. Blue shows underperformance.</small>
 <label class="inspect">Inspect window <input id="windowEnd" type="range" min="0"></label><p id="readout"></p></article>
 <aside><h2>Window results</h2><div id="ranges" class="statline"></div></aside></div>
 <div class="row"><h2>Risk-adjusted returns</h2><label>Annual cash rate (%) <input id="rf" type="number" min="0" max="25" step=".25" value="0"></label></div>
@@ -30,19 +30,22 @@
 <div class="row"><h2>Sampling uncertainty</h2><select id="block" aria-label="Bootstrap block"><option value="1">Single months</option><option value="3">3-month blocks</option><option selected value="6">6-month blocks</option><option value="12">12-month blocks</option></select></div>
 <div id="interval" class="statline"></div><p id="confidence"></p>
 <h2>Deepest declines</h2><div class="scroll" id="declines"></div></section>
-<section id="basket" hidden><h1>Which holdings drive the risk?</h1>
-<p>Historical risk snapshot through 27 November 2026. Select up to ten shares from the rankings. The initial selection uses the first five ranks.</p>
-<div class="row"><select id="add" aria-label="Add share"></select><select id="weight" aria-label="Weighting"><option value="equal">Equal weight</option><option value="inverse">Inverse volatility</option></select>
-<select id="horizon" aria-label="Risk horizon"><option>252</option><option>126</option><option>63</option></select> sessions <button id="restore">Reset basket</button></div>
-<div id="holdings"></div><div class="statline" id="portfolio"></div><p id="sample"></p>
-<h2>Contribution to portfolio variance</h2><div class="scroll" id="drivers"></div>
+<section id="basket" hidden><h1>Basket analytics</h1>
+<p>27 Nov 2026 · Historical risk for up to ten shares.</p>
+<div class="desk"><div class="row"><select id="add" aria-label="Add share"></select><select id="weight" aria-label="Weighting"><option value="equal">Equal weight</option><option value="inverse">Inverse volatility</option></select>
+<select id="horizon" aria-label="Risk horizon"><option value="252">252 sessions</option><option value="126">126 sessions</option><option value="63">63 sessions</option></select> <button id="restore">Reset basket</button></div>
+<div id="holdings"></div></div><div class="statline" id="portfolio"></div><div class="allocationBox">
+<div class="row"><h2>Risk contribution</h2><select id="lens" aria-label="Chart measure"><option value="weight">Capital weight</option><option selected value="contribution">Variance share</option></select></div>
+<div class="allocationBody"><div id="allocation"></div><div class="scroll" id="drivers"></div></div>
+<small id="signed" hidden>The chart shows capital weights because a variance share is negative or unavailable.</small>
+<p id="sample"></p></div>
 <div class="row"><h2>Do the weights hold up?</h2><label>Covariance shrinkage <select id="shrink"><option value="0">0%</option><option value=".25" selected>25%</option><option value=".5">50%</option><option value="1">100%</option></select></label></div>
 <p id="training"></p><div class="scroll" id="validation"></div><details><summary>Inspect weights and export the comparison</summary><div id="weights" class="scroll"></div><button id="weightCSV">Export weights ↓</button></details>
 <p id="validationNote"></p>
 <h2>Daily return correlations</h2><div class="scroll" id="matrix"></div>
 <h2>Worst observed sessions</h2><div class="scroll" id="losses"></div>
 <p>Weights use the same sample as the risk estimates. This is a retrospective comparison of the selected names. It does not model past investable performance.</p></section>
-<section id="stress" hidden><h1>How much did the best months matter?</h1><p id="stressText"></p>
+<section id="stress" hidden><h1>Return sensitivity</h1><p id="stressText"></p>
 <div class="spread"><article><h2>Annualized return</h2><div id="bars"></div></article>
 <aside><label>Best months set to zero <output id="count"></output><input id="skip" type="range" min="0" max="10" value="5"></label>
 <div id="impact" class="statline"></div></aside></div>
@@ -50,7 +53,7 @@
 <section id="ranks" hidden><h1>Momentum rankings</h1><p>27 November 2026 · Historical screen of 40 NSE shares. These ranks do not identify actual portfolio holdings.</p>
 <div class="row"><input type="search" id="search" placeholder="Search symbol" aria-label="Search symbol"><select id="sort" aria-label="Rank order"><option value="rank">Original rank</option><option value="vol">Lowest volatility</option><option value="turnover_cr">Highest turnover</option><option value="off_high">Closest to high</option></select><span id="found"></span></div>
 <div id="company"></div><div class="scroll" id="list"></div><small>Momentum excludes the latest 21 sessions. Turnover is the 60-session median in ₹ crore. Volatility is annualized.</small></section>
-<section id="method" hidden><h1>Inside the backtest</h1>
+<section id="method" hidden><h1>Research method</h1>
 <h2>Selection and exits</h2><p>The main screen excludes ETFs. It requires a price of at least ₹20 and median daily turnover of at least ₹5 crore over 60 sessions. The model divides the return from 252 to 21 sessions ago by annualized volatility.</p>
 <p>The model retains positions in the top 40 and fills vacancies from the highest ranks. It targets 20 equal positions. When Nifty closes below its 200-session average, the model holds cash.</p>
 <h2>Comparisons</h2><p>The fundamentals variant uses a ₹1 crore threshold, sales growth of at least 15%, positive profit and debt to equity at or below 1.5. The equal-weight series has no trend filter or trading cost. Both momentum series deduct 0.6% of portfolio turnover.</p>
