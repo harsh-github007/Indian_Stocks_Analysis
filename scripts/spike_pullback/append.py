@@ -1,10 +1,11 @@
 import pandas as pd,numpy as np,glob
+import workdir
 px=pd.read_pickle('px.pkl'); dv=pd.read_pickle('deliv.pkl')
 last=px.sort_values('date').groupby('symbol').tail(1).set_index('symbol')
 fac={s:r.adj_close/r.close for s,r in last.iterrows()}; lastc={s:r.close for s,r in last.iterrows()}
 newp=[];newd=[]
 for d in ['30112026','01122026','02122026','03122026']:
-    x=pd.read_csv(f'/tmp/claude-0/rb/bhav/sec_{d}.csv'); x.columns=[c.strip() for c in x.columns]
+    x=pd.read_csv(f'bhav/sec_{d}.csv'); x.columns=[c.strip() for c in x.columns]
     for c in x.columns:
         if not pd.api.types.is_numeric_dtype(x[c]): x[c]=x[c].astype(str).str.strip()
     x=x[x.SERIES.isin(['EQ','BE','BZ','SM','ST'])]

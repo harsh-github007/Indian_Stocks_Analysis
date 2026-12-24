@@ -1,4 +1,3 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 from bt import *
 # add vol-adjusted momentum and stock-level 200dma
 lr=np.log(Pf[1:]/Pf[:-1]);lr=np.vstack([np.zeros((1,N)),lr])

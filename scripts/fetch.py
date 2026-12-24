@@ -1,4 +1,6 @@
 import re,html,json,os,subprocess,time,sys
+from paths import find
+from fetch_lib import fund_out
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 def table(h,sid):
     if 'id="%s"'%sid not in h: return None
@@ -15,10 +17,11 @@ def get(url):
         if code=='404': return None
         time.sleep(10*(k+1))
     return None
-syms=open(os.environ.get("UNIV","/tmp/claude-0/swing/univ.txt")).read().split()
+syms=open(os.environ.get("UNIV",find("univ.txt"))).read().split()
 if len(sys.argv)>1: syms=syms[int(sys.argv[1])::int(sys.argv[2])]
+FUND=fund_out()
 for s in syms:
-    f='/tmp/claude-0/swing/fund/%s.json'%s
+    f=FUND+'/%s.json'%s
     if os.path.exists(f):
         try: json.load(open(f)); continue
         except Exception: pass

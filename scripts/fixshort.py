@@ -1,11 +1,11 @@
 import json,os,sys,time
-sys.path.insert(0,'/tmp/claude-0/swing/bt')
-from fetch_lib import get,table
+from paths import find
+from fetch_lib import fund_out,get,table
 
-univ=open('/tmp/claude-0/swing/univ.txt').read().split()
-n=0
+univ=open(find('univ.txt')).read().split()
+n=0;FUND=fund_out()
 for s in univ:
-    f='/tmp/claude-0/swing/fund/%s.json'%s
+    f=FUND+'/%s.json'%s
     if not os.path.exists(f): continue
     d=json.load(open(f))
     if not d or d.get('kind')!='cons' or len(d['pl'][0])>=11: continue

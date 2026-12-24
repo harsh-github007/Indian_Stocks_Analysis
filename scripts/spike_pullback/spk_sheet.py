@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np,matplotlib,sys; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import workdir
 px=pd.read_pickle('px.pkl'); dv=pd.read_pickle('deliv.pkl')
 X=pd.read_pickle('spk_all.pkl'); W=pd.read_pickle('spk_watch.pkl')
 def sheet(items,title,out):
@@ -22,9 +23,9 @@ sig=['LTFOODS','BALRAMCHIN','KITEX','LIBERTSHOE','FOSECOIND','ANDHRSUGAR','TINNA
 it=[]
 for s in sig:
     r=X[(X.sym==s)].sort_values('sig_date').iloc[-1]; it.append((s,r.spike,r.low_date,r.sig_date))
-sheet(it,'RALLY STARTED (signal 19 Nov - 3 Dec): blue v = volume spike, black ^ = pullback low, red ^ = signal day. Orange 50 DMA, blue 200 DMA, grey = volume','/mnt/project-files/trading-journal/swing/rounding_retest/spike_signals_2026-12-03.png')
+sheet(it,'RALLY STARTED (signal 19 Nov - 3 Dec): blue v = volume spike, black ^ = pullback low, red ^ = signal day. Orange 50 DMA, blue 200 DMA, grey = volume','charts/spike_signals_2026-12-03.png')
 wl=['NEULANDLAB','PINELABS','DIFFNKG','NPST','ARTEMISMED','RAYMONDREL','VTL','NRBBEARING','ELGIEQUIP','AEROFLEX','PURVA','BALAMINES']
 it=[]
 for s in wl:
     r=W[W.sym==s].iloc[-1]; it.append((s,r.spike,r.low_date,None))
-sheet(it,'WATCH (spike + quiet pullback done, near 50 DMA, waiting for a volume rally day): blue v = spike, black ^ = pullback low','/mnt/project-files/trading-journal/swing/rounding_retest/spike_watch_2026-12-03.png')
+sheet(it,'WATCH (spike + quiet pullback done, near 50 DMA, waiting for a volume rally day): blue v = spike, black ^ = pullback low','charts/spike_watch_2026-12-03.png')

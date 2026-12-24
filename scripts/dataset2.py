@@ -1,9 +1,10 @@
-import json,glob,os,csv,sys
-sys.path.insert(0,'/tmp/claude-0/swing/bt');import fund as FM
-OUT='/home/user/indian_stocks_analysis/dataset'
+import json,glob,os,csv
+import fund as FM
+from paths import need,outdir
+OUT=outdir('dataset')
 cw=csv.writer(open(OUT+'/cashflow_annual.csv','w',newline=''));cw.writerow(['id','exchange','basis','period','cfo_cr','cfi_cr','cff_cr','net_cash_flow_cr','free_cash_flow_cr','cfo_to_ebitda_pct'])
 sw=csv.writer(open(OUT+'/shareholding_quarterly.csv','w',newline=''));sw.writerow(['id','exchange','quarter','promoters_pct','fii_pct','dii_pct','government_pct','public_pct','shareholders'])
-for fn in sorted(glob.glob('/tmp/claude-0/swing/fund2/*.json')):
+for fn in sorted(glob.glob(need('fund2',made_by='python3 scripts/fetch2.py')+'/*.json')):
     s=os.path.basename(fn)[:-5];d=json.load(open(fn));ex='BSE' if s.isdigit() else 'NSE'
     cf=d.get('cf')
     if cf:

@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np
+import workdir
 px=pd.read_pickle('px.pkl'); X=pd.read_pickle('events.pkl'); br=pd.read_pickle('breakouts.pkl')
 dv=pd.read_pickle('deliv.pkl'); px=px.merge(dv,on=['date','symbol'],how='left')
 last=px.date.max(); dates=sorted(px.date.unique()); cut=dates[-91]

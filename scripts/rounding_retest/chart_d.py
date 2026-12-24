@@ -1,5 +1,6 @@
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-OUT='/mnt/project-files/trading-journal/swing/rounding_retest/strict/'
+import workdir
+OUT='charts/strict/'
 import os; os.makedirs(OUT,exist_ok=True)
 px=pd.read_pickle('px.pkl'); dv=pd.read_pickle('deliv.pkl'); px=px.merge(dv,on=['date','symbol'],how='left')
 B=pd.read_pickle('breakouts_d.pkl'); F=pd.read_pickle('forming_d.pkl')

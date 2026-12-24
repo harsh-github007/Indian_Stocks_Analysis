@@ -1,6 +1,7 @@
 import glob,os,io,zipfile,csv,subprocess,json
+from paths import need,out
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-dates=[os.path.basename(f)[:10] for f in sorted(glob.glob('/tmp/claude-0/swing/days/*.json'))]
+dates=[os.path.basename(f)[:10] for f in sorted(glob.glob(need('days',made_by='python3 scripts/pull.py')+'/*.json'))]
 pick=[];seen=set()
 for d in dates:
     k=d[:7]
@@ -17,4 +18,5 @@ for d in pick:
     for r in csv.DictReader(io.StringIO(t)):
         s=(r.get('SYMBOL') or r.get('TckrSymb') or '').strip();i=(r.get('ISIN') or '').strip()
         if s and i: M[i]=s; SI.setdefault(s,set()).add(i)
-json.dump(M,open('/tmp/claude-0/swing/nselist/isin2sym.json','w'));json.dump({k:sorted(v) for k,v in SI.items()},open('/tmp/claude-0/swing/nselist/sym2isin.json','w'));print(len(M),len(SI))
+if not M: raise SystemExit('Nothing downloaded, so the existing ISIN lists stay in use')
+json.dump(M,open(out('isin2sym.json'),'w'));json.dump({k:sorted(v) for k,v in SI.items()},open(out('sym2isin.json'),'w'));print(len(M),len(SI))

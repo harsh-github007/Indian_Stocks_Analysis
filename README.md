@@ -48,7 +48,42 @@ The table shows the compound annual growth rate (CAGR) from the [saved monthly c
 
 An initial ₹1 lakh grew to ₹6,60,270 for momentum and ₹3,04,790 for Nifty. The largest monthly drawdowns were 31.75% and 29.34%, respectively. Losses within a month can exceed these values.
 
-The [original test table](results/tests.json) gives 12.9% for momentum in the first period. The dashboard uses the calendar dates in the exported curves. The original backtest selects periods by signal year. The original inputs are incomplete, so the cause of the full difference remains unconfirmed.
+The [original test table](results/tests.json) gives 12.9% for momentum in the first period. That test selects 60 months by signal date, so its last return falls in January 2021. The table above ends in December 2020 and has 59 months. Both figures come from the same monthly returns.
+
+**These results use uncorrected prices.** Read the next section before you quote them.
+
+## Price correction
+
+The NSE daily files do not adjust the previous close for stock splits and bonus issues. The `adj_close` column therefore shows a 1-for-10 split as a 90% loss. Bajaj Finance fell from ₹11,393.30 to ₹1,162.80 on 8 September 2016 for this reason, and the model held the share.
+
+The [correction](scripts/splits.py) applies 834 ratios from [official notices](data/splits_bonuses.csv) and joins 256 [renamed symbols](data/renames.csv). A rename otherwise removes a share from the ranking for about a year.
+
+| Momentum · top 20 | Published prices | Splits corrected | Splits and renames corrected |
+| --- | ---: | ---: | ---: |
+| Feb 2016 to Dec 2020 | 14.13% | 15.29% | 16.16% |
+| Jan 2021 to Oct 2026 | 23.63% | 34.57% | 35.55% |
+| Full period | 19.19% | 25.38% | 26.31% |
+| Largest monthly drawdown | 31.75% | 26.75% | 25.92% |
+| Ten best months set to zero | 5.55% | 10.65% | 11.48% |
+
+The equal-weight portfolio also rises, from 9.84% to 13.73%. The Nifty 50 figure stays at 10.92%. The dashboard, the statistical tests and the stock rankings still use the published prices. The [corrected curves](results/corrected/curves.json) and [corrected rankings](results/corrected/shortlist.json) are separate files.
+
+A second implementation, written from the rules above, gives the same split-corrected returns within 0.01 percentage points in every month. The strategy still depends on a few strong months. With the ten best set to zero, it returns 11.48%, close to the index.
+
+The correction excludes demergers. For example, the model records a 54% one-day fall in STAR on 6 December 2024. The BSE files have the same defect, and the notices cover NSE shares only. The BSE results remain uncorrected.
+
+### Shares that stopped trading
+
+The model values a share that stops trading at its last price. This affects 12 of 1,900 monthly positions. Eight shares changed symbol and four merged into another company. None was an insolvency.
+
+| Loss applied to every affected position | Published prices | Corrected prices |
+| ---: | ---: | ---: |
+| None | 19.19% | 26.31% |
+| 20% | 17.87% | 25.96% |
+| 50% | 15.88% | 25.44% |
+| 100% | 12.55% | 24.56% |
+
+Three affected positions remain after the renames are joined. The [test](scripts/delisting.py) is a stress case. Holders of the merged companies received shares in the new company.
 
 ## Risk and statistical tests
 
@@ -185,7 +220,7 @@ The minimum-variance portfolio had the lowest training volatility. The inverse-v
 - [Additional data](dataset/README.md) include company and financial tables.
 - [Other studies](results/) include the rounding pattern and price pullback tests.
 
-The dashboard uses historical results. It has no live prices. The repository lacks the original Nifty daily file and some intermediate files. The [research scripts](scripts/) also use machine-specific paths. A complete new backtest needs these inputs and path changes.
+The dashboard uses historical results. It has no live prices. To repeat the backtest, supply a daily Nifty 50 file and follow the [script guide](scripts/README.md). The repository contains the other inputs for the momentum model.
 
 The dashboard calculates monthly returns from successive wealth values. The first return uses an initial value of one.
 

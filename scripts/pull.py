@@ -1,6 +1,7 @@
 import csv,io,zipfile,subprocess,datetime as dt,json,concurrent.futures as cf,os
+from paths import outdir
 M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']
-OUT='/tmp/claude-0/swing/days'; os.makedirs(OUT,exist_ok=True)
+OUT=outdir('days')
 def get(u):
     b=subprocess.run(['curl','-s','-m','60','-A','Mozilla/5.0',u],capture_output=True).stdout
     try: z=zipfile.ZipFile(io.BytesIO(b)); return list(csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]))))

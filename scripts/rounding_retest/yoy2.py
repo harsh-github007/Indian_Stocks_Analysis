@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import workdir
 X=pd.read_pickle('trades_daily.pkl')
 fig,axs=plt.subplots(2,1,figsize=(12,10))
 for ax,(en,tr,title) in zip(axs,[('breakout',.40,'Buy on breakout, 40% trailing stop'),('retest',.30,'Buy after retest, 30% trailing stop')]):
@@ -28,4 +29,4 @@ for ax,(en,tr,title) in zip(axs,[('breakout',.40,'Buy on breakout, 40% trailing 
     h1,l1=ax.get_legend_handles_labels(); h2,l2=a2.get_legend_handles_labels(); a2.legend(h1+h2,l1+l2,fontsize=8,loc='upper left',ncol=2)
     ax.set_xticks(list(yrs))
 fig.suptitle('Rounding bottom on daily candles, all NSE shares, by year of purchase. Trades still open are valued at 27 Nov 2026 close',fontsize=10)
-plt.tight_layout(); plt.savefig('/mnt/project-files/trading-journal/swing/rounding_retest/strict/yearly_bought_vs_nifty.png',dpi=130)
+plt.tight_layout(); plt.savefig('charts/strict/yearly_bought_vs_nifty.png',dpi=130)

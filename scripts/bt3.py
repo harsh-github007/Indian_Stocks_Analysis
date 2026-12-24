@@ -1,12 +1,12 @@
-import sys,pickle;sys.path.insert(0,'/tmp/claude-0/swing/bt')
+import pickle
 from bt import *
 import fund as FM,glob,json,os
 FD={}
-for f in glob.glob('/tmp/claude-0/swing/fund/*.json'):
+for f in glob.glob(paths.fund_dir()+'/*.json'):
     s=os.path.basename(f)[:-5]
     try: FD[s]=FM.parse(json.load(open(f)))
     except Exception as e: FD[s]=[]
-AL=json.load(open('/tmp/claude-0/swing/alias.json'))['alias']
+AL=json.load(open(paths.find('alias.json')))['alias']
 for s,c in AL.items():
     if not FD.get(s) and FD.get(c): FD[s]=FD[c]
 has=np.array([bool(FD.get(s)) for s in S])
@@ -31,5 +31,5 @@ for t in ME:
         if a['roce'] is not None and b['roce'] is not None: f['droce'][j]=a['roce']-b['roce']
         if a['opm'] is not None and b['opm'] is not None: f['dopm'][j]=a['opm']-b['opm']
         if a['eps'] and b['eps'] and b['eps']>0: f['epsg'][j]=a['eps']/b['eps']-1
-pickle.dump({t:{k:F[t][k] for k in KEYS+['vol','m12r']} for t in ME},open('/tmp/claude-0/swing/ffeat.pkl','wb'))
+pickle.dump({t:{k:F[t][k] for k in KEYS+['vol','m12r']} for t in ME},open(paths.out('ffeat.pkl'),'wb'))
 print('done; stocks with fundamentals',has.sum())

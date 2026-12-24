@@ -1,7 +1,8 @@
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import workdir
 px=pd.read_pickle('px.pkl'); B=pd.read_pickle('dbl.pkl').sort_values('date').reset_index(drop=True)
 X=pd.Series(dtype=float)
-OUT='/mnt/project-files/trading-journal/swing/rounding_retest/strict/'
+OUT='charts/strict/'
 per=20
 for p in range(0,len(B),per):
     sub=B.iloc[p:p+per]; fig,axs=plt.subplots(5,4,figsize=(18,17)); axs=axs.ravel()

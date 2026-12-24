@@ -1,4 +1,4 @@
-import sys,json;sys.path.insert(0,'/tmp/claude-0/swing/bt')
+import json
 from buf import run3,ALL,NP,G,L
 from bt4 import *
 A=run3(ALL,keep=40,minto=5e7,start='2016')
@@ -22,5 +22,5 @@ for y in yrs:
 out=dict(labels=lab,A=curve(A),B=curve(B),EW=curve(ew),NIFTY=nc,
  years={y:[round(v[0]-1,4),round(v[1]-1,4),round(v[2]-1,4)] for y,v in sorted(yrs.items())},
  stats=dict(A=[A['cagr'],A['dd'],A['avg_hold']],B=[B['cagr'],B['dd'],B['avg_hold']],EW=[ew['cagr'],ew['dd']]))
-json.dump(out,open('/tmp/claude-0/swing/curves.json','w'),default=float)
+json.dump(out,open(paths.out('curves.json'),'w'),default=float)
 print(out['stats'],list(out['years'].items())[-3:],out['NIFTY'][-1],out['A'][-1])

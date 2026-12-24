@@ -1,4 +1,3 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 from bt4 import *
 NP=lambda f: np.nan_to_num(f['npos'])>0
 SG=lambda f,a,b,c,d: G(f,'sg3',a)&G(f,'pg3',b)&G(f,'roce',c)&L(f,'de',d)&NP(f)
