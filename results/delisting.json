@@ -1,0 +1,42 @@
+{
+ "positions": 1900,
+ "months": 129,
+ "vanished": [
+  {
+   "signal": "2016-11-30",
+   "symbol": "PRICOL",
+   "last_trade": "2016-12-02",
+   "return_to_last_trade": 0.0111
+  },
+  {
+   "signal": "2017-02-28",
+   "symbol": "UPERGANGES",
+   "last_trade": "2017-03-22",
+   "return_to_last_trade": 0.0771
+  },
+  {
+   "signal": "2025-09-30",
+   "symbol": "MANGCHEFER",
+   "last_trade": "2025-10-30",
+   "return_to_last_trade": -0.0575
+  }
+ ],
+ "haircut": {
+  "0%": {
+   "cagr": 0.2631,
+   "worst_fall": -0.2592
+  },
+  "20%": {
+   "cagr": 0.2596,
+   "worst_fall": -0.2592
+  },
+  "50%": {
+   "cagr": 0.2544,
+   "worst_fall": -0.2592
+  },
+  "100%": {
+   "cagr": 0.2456,
+   "worst_fall": -0.2592
+  }
+ }
+}

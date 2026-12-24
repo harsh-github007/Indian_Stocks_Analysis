@@ -10,24 +10,17 @@ You need one file that is not in the repository: daily Nifty 50 levels. Save it 
 
 ```sh
 export NIFTY_DAILY=/path/to/nifty_daily.json
-python3 scripts/from_dataset.py   # price arrays from dataset/nse_daily
-python3 scripts/bt3.py            # company results known at each month end
-python3 scripts/export.py         # work/curves.json
-```
-
-Compare `work/curves.json` with `results/curves.json`. The momentum and Nifty curves match in all 129 months. The other two curves differ by less than 0.01%, because `dataset/` stores adjusted prices to four decimals.
-
-## Run it on corrected prices
-
-`adj_close` does not adjust for stock splits and bonus issues. See [the correction](../README.md#price-correction).
-
-```sh
-export NSE_WORK=work/both
 python3 scripts/from_dataset.py --fix-splits --join-renames
-python3 scripts/bt3.py
-python3 scripts/export.py
+python3 scripts/bt3.py            # company results known at each month end
+python3 scripts/export.py         # curves.json
+python3 scripts/tables.py         # tests.json and years.json
+python3 scripts/shortlist.py      # shortlist.json
 python3 scripts/delisting.py      # shares that stopped trading while held
 ```
+
+The files in `work/` match `results/`. Copy them there and run `python3 build.py` to update the dashboard.
+
+To get the figures in `results/original/`, run `from_dataset.py` without options and repeat the other steps. The momentum and Nifty curves match in all 129 months. The other two curves differ by less than 0.01%, because `dataset/` stores adjusted prices to four decimals.
 
 | Script | Purpose |
 | --- | --- |
@@ -37,6 +30,7 @@ python3 scripts/delisting.py      # shares that stopped trading while held
 | `splits.py` | Matches `data/splits_bonuses.csv` to the prices |
 | `renames.py` | Builds `data/renames.csv` |
 | `buf.py` | The main momentum model |
+| `tables.py` | Strategy comparison and calendar years |
 | `delisting.py` | Loss applied to shares that stopped trading |
 
 ## Known data problems
