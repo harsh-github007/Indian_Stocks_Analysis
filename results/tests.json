@@ -2,37 +2,37 @@
  {
   "strategy": "Momentum, top 20, keep while top 40 (chosen)",
   "universe": "NSE ₹5 Cr+/day",
-  "cagr_2016_26": 0.263,
+  "cagr_2016_26": 0.264,
   "worst_fall": -0.26,
-  "cagr_2016_20": 0.149,
-  "cagr_2021_26": 0.366,
+  "cagr_2016_20": 0.171,
+  "cagr_2021_26": 0.36,
   "split_corrected": true
  },
  {
   "strategy": "Momentum, top 20, sell when out of top 20",
   "universe": "NSE ₹5 Cr+/day",
-  "cagr_2016_26": 0.27,
-  "worst_fall": -0.27,
-  "cagr_2016_20": 0.172,
-  "cagr_2021_26": 0.361,
+  "cagr_2016_26": 0.279,
+  "worst_fall": -0.28,
+  "cagr_2016_20": 0.186,
+  "cagr_2021_26": 0.365,
   "split_corrected": true
  },
  {
   "strategy": "Momentum + sales up 15%, profit, debt/equity ≤ 1.5 (keep top 40)",
   "universe": "NSE ₹1 Cr+/day",
-  "cagr_2016_26": 0.124,
+  "cagr_2016_26": 0.132,
   "worst_fall": -0.41,
-  "cagr_2016_20": 0.004,
-  "cagr_2021_26": 0.245,
+  "cagr_2016_20": 0.009,
+  "cagr_2021_26": 0.256,
   "split_corrected": true
  },
  {
   "strategy": "Momentum + strict 3-year growth, ROCE 15, low debt",
   "universe": "NSE ₹5 Cr+/day",
-  "cagr_2016_26": 0.122,
+  "cagr_2016_26": 0.111,
   "worst_fall": -0.36,
-  "cagr_2016_20": 0.0,
-  "cagr_2021_26": 0.24,
+  "cagr_2016_20": -0.005,
+  "cagr_2021_26": 0.222,
   "split_corrected": true
  },
  {
@@ -47,10 +47,10 @@
  {
   "strategy": "All liquid NSE shares, equal weight",
   "universe": "NSE ₹5 Cr+/day",
-  "cagr_2016_26": 0.137,
+  "cagr_2016_26": 0.144,
   "worst_fall": -0.5,
-  "cagr_2016_20": 0.09,
-  "cagr_2021_26": 0.18,
+  "cagr_2016_20": 0.095,
+  "cagr_2021_26": 0.188,
   "split_corrected": true
  },
  {

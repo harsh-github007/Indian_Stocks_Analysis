@@ -27,10 +27,12 @@ def daily():
                     yield row
 
 
-# Correct splits and bonus issues, then join each share to its earlier symbols.
-for row, close in splits.correct(daily(), splits.load(), []):
+# Apply the corrections of scripts/from_dataset.py, then join each share to its earlier symbols.
+rows = splits.correct(daily(), splits.load(), [])
+for date, symbol, close, *_ in splits.complete(rows, splits.weekend_sessions(), splits.other_events()):
+    dates.add(date)
     if close > 0:
-        series.setdefault(row['symbol'], {})[row['date']] = close
+        series.setdefault(symbol, {})[date] = close
 name, scale = splits.join({s: list(v.values())[-1] for s, v in series.items()})
 prices = {r['sym']: {} for r in snapshot['list']}
 for symbol, values in series.items():

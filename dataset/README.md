@@ -1,6 +1,6 @@
 # Indian shares dataset, Jan 2015 to 27 Nov 2026
 
-Built from the NSE and BSE daily bhavcopy files and screener.in company pages. It covers every trading day from 1 Jan 2015 to 27 Nov 2026 (2,938 days).
+Built from the NSE and BSE daily bhavcopy files and screener.in company pages. It covers 2,938 trading days from 1 Jan 2015 to 27 Nov 2026. Twelve weekend sessions are missing (see [`data/weekend_sessions.csv`](../data/weekend_sessions.csv)).
 
 | File | What it holds |
 |---|---|
@@ -14,7 +14,7 @@ Built from the NSE and BSE daily bhavcopy files and screener.in company pages. I
 
 Notes:
 
-- **`adj_close` does not correct for splits and bonus issues.** It chains each day's close against the exchange's previous close, which the exchange files leave unadjusted on almost every ex-date. Build corrected NSE prices with `python3 scripts/from_dataset.py --fix-splits`. Use `close` for the price actually traded.
+- **`adj_close` does not correct for splits and bonus issues.** It chains each day's close against the exchange's previous close, which the exchange files leave unadjusted on almost every ex-date. It also ignores demergers. Build corrected NSE prices with [`scripts/from_dataset.py`](../scripts/README.md#reproduce-the-momentum-result). Use `close` for the price actually traded.
 - Results are in ₹ crore, as screener.in shows them. Consolidated figures are used where available with long enough history, otherwise standalone (see the `basis` column).
 - Delisted shares stay in the price files up to their last trading day.
 - `scripts/dataset.py` rebuilds these files from the raw downloads (`scripts/pull.py`, `scripts/bsepull.py`, `scripts/fetch.py`).

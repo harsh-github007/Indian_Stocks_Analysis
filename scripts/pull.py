@@ -1,5 +1,5 @@
 import csv,io,zipfile,subprocess,datetime as dt,json,concurrent.futures as cf,os
-from paths import outdir
+from paths import DATA,outdir
 M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']
 OUT=outdir('days')
 def get(u):
@@ -27,6 +27,8 @@ def one(d):
                 except: pass
     json.dump(res,open(f,'w'));return 1
 days=[dt.date(2015,1,1)+dt.timedelta(i) for i in range((dt.date(2026,11,27)-dt.date(2015,1,1)).days+1)]
-days=[d for d in days if d.weekday()<5]
+# NSE opens on a few weekends, for example for the Union Budget and for Diwali.
+WEEKEND={r['date'] for r in csv.DictReader(open(DATA/'weekend_sessions.csv'))}
+days=[d for d in days if d.weekday()<5 or d.isoformat() in WEEKEND]
 with cf.ThreadPoolExecutor(10) as ex: n=sum(ex.map(one,days))
 print('trading days saved',n)

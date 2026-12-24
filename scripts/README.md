@@ -6,11 +6,11 @@ Scripts read committed inputs from `data/` and `dataset/`. They write to `work/`
 
 ## Reproduce the momentum result
 
-You need one file that is not in the repository: daily Nifty 50 levels. Save it as `work/nifty_daily.json` or set `NIFTY_DAILY`. The format is a JSON list of `[date, open, high, low, close, ...]`, and the file must cover January 2015 to October 2026.
+You need one file that is not in the repository: daily Nifty 50 levels. Save it as `work/nifty_daily.json` or set `NIFTY_DAILY`. The format is a JSON list of `[date, open, high, low, close, ...]`, and the file must cover January 2015 to October 2026, including the weekend sessions in `data/weekend_sessions.csv`.
 
 ```sh
 export NIFTY_DAILY=/path/to/nifty_daily.json
-python3 scripts/from_dataset.py --fix-splits --join-renames
+python3 scripts/from_dataset.py --fix-splits --join-renames --add-weekends --fix-demergers
 python3 scripts/bt3.py            # company results known at each month end
 python3 scripts/export.py         # curves.json
 python3 scripts/tables.py         # tests.json and years.json
@@ -26,8 +26,8 @@ To get the figures in `results/original/`, run `from_dataset.py` without options
 | --- | --- |
 | `paths.py` | File locations. No other script contains a machine path |
 | `nifty.py` | Loads the Nifty file |
-| `from_dataset.py` | Builds the price arrays, with the two optional corrections |
-| `splits.py` | Matches `data/splits_bonuses.csv` to the prices |
+| `from_dataset.py` | Builds the price arrays, with the four optional corrections |
+| `splits.py` | The corrections: splits, renamed shares, weekend sessions and demergers |
 | `renames.py` | Builds `data/renames.csv` |
 | `buf.py` | The main momentum model |
 | `tables.py` | Strategy comparison and calendar years |
@@ -39,10 +39,10 @@ To get the figures in `results/original/`, run `from_dataset.py` without options
 | --- | --- |
 | `adj_close` ignores splits and bonus issues on both exchanges | NSE has a correction. BSE-only shares need another source of notices |
 | `bse_only` marks some NSE shares as BSE-only before a change of symbol | The BSE study includes shares it should exclude |
-| Twelve special weekend sessions are missing | Their one-day returns are lost |
+| Twelve weekend sessions are missing from `dataset/` | `--add-weekends` restores the NSE closes. The other values stay unknown. `pull.py` now downloads these sessions |
 | 564 of 4,374 company result files are empty | A failed download and a company without results look the same |
 | `spike_pullback/spk2.py` finds the pullback low with prices from up to 80 sessions after the spike, then can enter before that window ends | The published spike results use future prices. Treat them as invalid until the test is rewritten |
-| Demergers are not adjusted | The value of the separated company appears as a loss |
+| `adj_close` ignores demergers, rights issues and special dividends | `--fix-demergers` corrects 89 events on NSE. Smaller events and BSE-only shares are not corrected |
 
 ## Inputs that are not in the repository
 
