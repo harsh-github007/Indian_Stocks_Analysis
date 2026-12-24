@@ -1,8 +1,11 @@
-"""Match official NSE splits and bonus issues to the daily price files.
+"""Correct the daily NSE prices for events that the exchange files leave unadjusted.
 
-The exchange file's previous close is not adjusted for these events, so the
-adj_close column in dataset/ shows a 1-for-10 split as a 90% loss. data/splits_bonuses.csv
-holds the ratio from each NSE corporate action notice.
+correct()   Splits and bonus issues. The file's previous close ignores them, so the
+            adj_close column in dataset/ shows a 1-for-10 split as a 90% loss.
+            data/splits_bonuses.csv holds the ratio from each NSE notice.
+complete()  Weekend sessions that the download skipped, and demergers, rights issues
+            and special dividends. See data/weekend_sessions.csv and data/other_events.csv.
+join()      Renamed shares.
 """
 import csv
 import json
@@ -66,6 +69,47 @@ def correct(rows, events, log):
             log.append((r['date'], s, f, status, closes[s], float(r['open'])))
         closes[s] = close
         yield r, float(r['adj_close']) * multiple.get(s, 1.0)
+
+
+def weekend_sessions():
+    """Weekend sessions that dataset/ does not contain, by the date of the next session."""
+    with open(paths.DATA / 'weekend_sessions.csv') as source:
+        return {r['next_session']: r['date'] for r in csv.DictReader(source)}
+
+
+def other_events():
+    """Ex-dates of demergers, rights issues and special dividends."""
+    with open(paths.DATA / 'other_events.csv') as source:
+        return {(r['symbol'], r['ex_date']) for r in csv.DictReader(source)}
+
+
+def complete(rows, weekends, others):
+    """Yield (date, symbol, corrected close, close, turnover) from the output of correct().
+
+    A skipped session closed at the previous close that NSE printed on the next session.
+    Its turnover is unknown, so the value of the day before is repeated.
+
+    On an ex-date in others, the return starts from the opening price. The fall from the
+    previous close to the open is the value that left the share, not a loss.
+    """
+    last, level, today, previous = {}, {}, '', ''
+    for r, adjusted in rows:
+        s, d, close, turnover = r['symbol'], r['date'], float(r['close']), float(r['turnover_rs'])
+        prev_close = float(r['prev_close'])
+        if d != today:
+            previous, today = today, d
+        scale = level.get(s, 1.0)
+        skipped = weekends.get(d, '')
+        if previous < skipped and prev_close > 0 and s in last and last[s][0] == previous:
+            _, old_close, old_adjusted, old_turnover = last[s]
+            move = prev_close / old_close
+            yield skipped, s, old_adjusted * scale * move, prev_close, old_turnover
+            scale *= move
+        if (s, d) in others:
+            scale *= prev_close / float(r['open'])
+        level[s] = scale
+        last[s] = d, close, adjusted, turnover
+        yield d, s, adjusted * scale, close, turnover
 
 
 def join(end):

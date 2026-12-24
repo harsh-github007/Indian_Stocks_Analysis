@@ -23,20 +23,20 @@
  ],
  "haircut": {
   "0%": {
-   "cagr": 0.2631,
-   "worst_fall": -0.2592
+   "cagr": 0.2639,
+   "worst_fall": -0.2635
   },
   "20%": {
-   "cagr": 0.2596,
-   "worst_fall": -0.2592
+   "cagr": 0.2604,
+   "worst_fall": -0.2635
   },
   "50%": {
-   "cagr": 0.2544,
-   "worst_fall": -0.2592
+   "cagr": 0.2552,
+   "worst_fall": -0.2635
   },
   "100%": {
-   "cagr": 0.2456,
-   "worst_fall": -0.2592
+   "cagr": 0.2463,
+   "worst_fall": -0.2635
   }
  }
 }
