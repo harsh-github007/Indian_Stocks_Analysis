@@ -1,5 +1,7 @@
 import pandas as pd,numpy as np
-exec(open('rulebt.py').read().split('for f,o,lab')[0])
+import workdir
+from pathlib import Path
+exec(Path(__file__).with_name('rulebt.py').read_text().split('for f,o,lab')[0])
 dv=pd.read_pickle('deliv.pkl')
 for f,o,lab in [('breakouts_d_all.pkl','rule_single_all.pkl','Single'),('dbl_all.pkl','rule_double_all.pkl','Double')]:
     X=run(f,o); B=pd.read_pickle(f); m=[]

@@ -1,5 +1,6 @@
 import json,os,glob,pickle
-F=sorted(glob.glob('/tmp/claude-0/swing/days/*.json'));dates=[os.path.basename(f)[:10] for f in F]
+from paths import need,out
+F=sorted(glob.glob(need('days',made_by='python3 scripts/pull.py')+'/*.json'));dates=[os.path.basename(f)[:10] for f in F]
 adj={};to={};last={};raw={}
 for i,f in enumerate(F):
     d=json.load(open(f))
@@ -11,7 +12,7 @@ for i,f in enumerate(F):
             a=(prev*c/pc) if prev else c
             # guard: if gap in trading (stock suspended), prevclose still adjusted
         adj[s][i]=a;to[s][i]=tv;raw[s][i]=c;last[s]=a
-pickle.dump((dates,adj,to,raw),open('/tmp/claude-0/swing/panel.pkl','wb'))
+pickle.dump((dates,adj,to,raw),open(out('panel.pkl'),'wb'))
 print(len(dates),len(adj))
 # sanity: PRICOLLTD and ACE
 for s in ('PRICOLLTD','ACE','RELIANCE'):

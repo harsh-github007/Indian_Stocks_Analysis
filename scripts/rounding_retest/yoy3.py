@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import workdir
 fig,axs=plt.subplots(2,1,figsize=(12,10))
 for ax,(f,title) in zip(axs,[('rule_single.pkl','Single rounding bottom'),('rule_double.pkl','Double rounding bottom')]):
     k=pd.read_pickle(f); k['yr']=k.edate.str[:4].astype(int); yrs=range(2016,2027); y=pd.DataFrame(index=yrs)
@@ -17,4 +18,4 @@ for ax,(f,title) in zip(axs,[('rule_single.pkl','Single rounding bottom'),('rule
     ax.set_title(f'{title}: {len(k)} bought, {(k.ret>0).sum()} made money, {len(l)} failed (avg loss {l.ret.mean()*100:.0f}%). Avg {k.ret.mean()*100:+.1f}% vs Nifty {k.nifty.mean()*100:+.1f}%',fontsize=10)
     h1,l1=ax.get_legend_handles_labels(); h2,l2=a2.get_legend_handles_labels(); a2.legend(h1+h2,l1+l2,fontsize=8,loc='upper left',ncol=2); ax.set_xticks(list(yrs))
 fig.suptitle('Daily candles, all NSE. Rules: buy on breakout close >1% over rim; stop close <7% under rim; stop to cost at +20%; 40% trailing stop. Open trades valued 27 Nov 2026',fontsize=9)
-plt.tight_layout(); plt.savefig('/mnt/project-files/trading-journal/swing/rounding_retest/strict/single_vs_double_by_year.png',dpi=130)
+plt.tight_layout(); plt.savefig('charts/strict/single_vs_double_by_year.png',dpi=130)

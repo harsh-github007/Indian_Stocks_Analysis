@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np
+import workdir
 px=pd.read_pickle('px.pkl'); T=pd.read_pickle('trades3.pkl')
 G={s:px[px.symbol==s].sort_values('date').reset_index(drop=True) for s in T.sym.unique()}
 def sim(r,trail,targets):

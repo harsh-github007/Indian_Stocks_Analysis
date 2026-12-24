@@ -1,7 +1,7 @@
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-OUT='/mnt/project-files/trading-journal/swing/rounding_retest/'
+import workdir
+OUT='charts/'
 px=pd.read_pickle('px.pkl'); dv=pd.read_pickle('deliv.pkl'); px=px.merge(dv,on=['date','symbol'],how='left')
-L=pd.read_pickle('live.pkl'); I=pd.read_pickle('idx.pkl')
 SECT={'KRONOX':('Specialty chemicals','Nifty Chemicals'),'IGPL':('Commodity chemicals','Nifty Chemicals'),'JGCHEM':('Commodity chemicals','Nifty Chemicals'),
 'GMMPFAUDLR':('Industrial products','Nifty Capital Goods'),'ALICON':('Auto components','Nifty Auto'),'ANTHEM':('Pharma CRDMO','Nifty Pharma'),
 'UFLEX':('Packaging films','Nifty Smallcap 250'),'ISGEC':('Heavy engineering','Nifty Capital Goods'),'GLAXO':('Pharma','Nifty Pharma'),'INDGN':('Healthcare services','Nifty Healthcare Index')}
@@ -25,6 +25,7 @@ def levels(g,price,rim):
     res=sorted([x for x in lv if x>price*1.005])[:3]
     return sup,res
 if __name__=="__main__":
+    L=pd.read_pickle('live.pkl'); I=pd.read_pickle('idx.pkl')
     sel=L[(L.minclose>=-0.07)&(L.peak_pct>=0.05)&(L.dist.between(-0.05,0.10))&(L.low10<=0.05)].copy()
     watch=L[(L.sym=='ISGEC')]
     rows=[]

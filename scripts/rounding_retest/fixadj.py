@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np
+import workdir
 px=pd.read_pickle('px.pkl').sort_values(['symbol','date']).reset_index(drop=True)
 r=px.adj_close/px.groupby('symbol').adj_close.shift(1)
 art=(r<0.70)|(r>1.45)

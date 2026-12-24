@@ -1,7 +1,6 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 from bt4 import *
 NP=lambda f: np.nan_to_num(f['npos'])>0
-def run3(mask,top=20,keep=60,minto=5e7,cost=0.006,start='2016',end='2027',regime=True,stop=None):
+def run3(mask,top=20,keep=60,minto=5e7,cost=0.006,start='2016',end='2027',regime=True,stop=None,haircut=0):
     eq=1;curve=[];hold=[];rets=[];hm=[]
     idx=[k for k in range(len(ME)-1) if start<=D[ME[k]][:4]<end];held={}
     for k in idx:
@@ -19,7 +18,9 @@ def run3(mask,top=20,keep=60,minto=5e7,cost=0.006,start='2016',end='2027',regime
         for j in new: held[j]=held.get(j,0)+1
         for j in set(hold)-set(new): hm.append(held.pop(j,0))
         hold=new
-        pr=np.nanmean(Pf[min(u+1,T-1),hold]/Pf[t+1,hold]-1) if hold else 0
+        x=min(u+1,T-1);r=Pf[x,hold]/Pf[t+1,hold]-1 if hold else np.zeros(1)
+        if hold and haircut: r=np.where(np.isnan(P[x:,hold]).all(0),(1+r)*(1-haircut)-1,r)   # no trade from the exit date on
+        pr=np.nanmean(r) if hold else 0
         pr-=turn*cost;eq*=1+pr;curve.append(eq);rets.append((D[t],pr,list(hold)))
     c=np.array(curve);return dict(cagr=eq**(12/len(c))-1,dd=(c/np.maximum.accumulate(c)-1).min(),avg_hold=np.mean(hm) if hm else 0,rets=rets)
 if __name__=='__main__':

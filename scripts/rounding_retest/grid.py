@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np,sys,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import workdir
 px=pd.read_pickle('px.pkl'); B=pd.read_pickle(sys.argv[1]); out=sys.argv[2]; sel=B.sample(min(12,len(B)),random_state=int(sys.argv[3])) if len(sys.argv)>3 else B.tail(12)
 fig,axs=plt.subplots(3,4,figsize=(16,9)); axs=axs.ravel()
 for a,r in zip(axs,sel.itertuples()):

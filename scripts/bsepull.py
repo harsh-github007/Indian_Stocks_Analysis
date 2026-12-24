@@ -1,7 +1,8 @@
 import os,glob,csv,io,zipfile,json,subprocess,time,datetime as dt
+from paths import need,outdir
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-OUT='/tmp/claude-0/swing/bse/days'
-dates=[os.path.basename(f)[:10] for f in sorted(glob.glob('/tmp/claude-0/swing/days/*.json'))]
+OUT=outdir('bse','days')
+dates=[os.path.basename(f)[:10] for f in sorted(glob.glob(need('days',made_by='python3 scripts/pull.py')+'/*.json'))]
 def get(url):
     for k in range(3):
         r=subprocess.run(['curl','-s','-m','60','-A',UA,'-H','Referer: https://www.bseindia.com/','-w','\n%{http_code}',url],capture_output=True)

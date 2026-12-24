@@ -1,4 +1,3 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 import bt4
 from bt4 import *
 P3=[('2019','2027'),('2019','2023'),('2023','2027')]

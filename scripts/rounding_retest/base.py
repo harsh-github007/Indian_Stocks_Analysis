@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np
+import workdir
 px=pd.read_pickle('px.pkl'); br=pd.read_pickle('breakouts.pkl')
 nb=px[px.symbol=='NIFTYBEES'].set_index('date').adj_close.sort_index(); nb.index=pd.to_datetime(nb.index)
 G={s:g.sort_values('date').reset_index(drop=True) for s,g in px.groupby('symbol')}

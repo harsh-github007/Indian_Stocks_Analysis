@@ -1,4 +1,3 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 from bt4 import *
 import random
 NP=lambda f: np.nan_to_num(f['npos'])>0

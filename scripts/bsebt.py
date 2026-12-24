@@ -1,11 +1,12 @@
-import numpy as np,json,warnings;warnings.filterwarnings('ignore')
-z=np.load('/tmp/claude-0/swing/bt/bse.npz');P,R,V,ONLY,codes=z['P'],z['R'],z['V'],z['ONLY'],z['codes']
-a=np.load('/tmp/claude-0/swing/bt/arr.npz');D=list(a['dates']);T,N=P.shape
+import numpy as np,warnings;warnings.filterwarnings('ignore')
+from paths import ARR,BSE,need
+from nifty import load as load_nifty
+z=np.load(need(*BSE,made_by='python3 scripts/bse_from_dataset.py'));P,R,V,ONLY,codes=z['P'],z['R'],z['V'],z['ONLY'],z['codes']
+a=np.load(need(*ARR,made_by='python3 scripts/from_dataset.py'));D=list(a['dates']);T,N=P.shape
 Pf=P.copy()
 for t in range(1,T):
     m=np.isnan(Pf[t]);Pf[t,m]=Pf[t-1,m]
-nf=json.load(open('/mnt/project-files/trading-journal/data/nifty_daily.json'));nd={r[0][:10]:r[4] for r in nf}
-NI=np.array([nd.get(d,np.nan) for d in D],float)
+NI=load_nifty(D)
 for t in range(1,T):
     if np.isnan(NI[t]): NI[t]=NI[t-1]
 ma200=np.array([np.nanmean(NI[max(0,t-199):t+1]) for t in range(T)])

@@ -1,4 +1,5 @@
 import json,glob,os,re,datetime as dt,pickle
+from paths import fund_dir,out
 MON={m:i for i,m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(),1)}
 def num(x):
     x=x.replace(',','').replace('%','').strip()
@@ -44,7 +45,7 @@ def parse(d):
     return out
 if __name__=='__main__':
     F={}
-    for f in glob.glob('/tmp/claude-0/swing/fund/*.json'):
+    for f in glob.glob(fund_dir()+'/*.json'):
         d=json.load(open(f));F[os.path.basename(f)[:-5]]=parse(d)
-    pickle.dump(F,open('/tmp/claude-0/swing/fund.pkl','wb'))
+    pickle.dump(F,open(out('fund.pkl'),'wb'))
     print(len(F),sum(1 for v in F.values() if v));print(F.get('PRICOLLTD',[])[-3:] if 'PRICOLLTD' in F else F[sorted(F)[3]][-2:])

@@ -1,8 +1,9 @@
-import sys,json,os;sys.path.insert(0,'/tmp/claude-0/swing/bt')
+import json,os
+from paths import fund_dir
 import bsebt as B, fund as FM, numpy as np
-codes=list(B.codes);FD={}
+codes=list(B.codes);FD={};FUND=fund_dir()
 for j,c in enumerate(codes):
-    f='/tmp/claude-0/swing/fund/%s.json'%c
+    f=FUND+'/%s.json'%c
     if os.path.exists(f):
         try: FD[j]=FM.parse(json.load(open(f)))
         except Exception: pass

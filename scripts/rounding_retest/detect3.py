@@ -1,6 +1,7 @@
 import pandas as pd,numpy as np
+from workdir import DATA
 px=pd.read_pickle('px.pkl')
-etf=set(pd.read_csv('/home/user/indian_stocks_analysis/data/etf.csv').iloc[:,0].astype(str))
+etf=set(pd.read_csv(DATA/'etf.csv').iloc[:,0].astype(str))
 out=[]
 LS=[130,190,250,320,380]
 for sym,g in px.groupby('symbol',sort=False):

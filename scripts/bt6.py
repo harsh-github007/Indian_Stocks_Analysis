@@ -1,4 +1,3 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/swing/bt')
 from bt5 import rep,G,L,mom,ALL,FUND,HAS,N,np,nifty,P3,run2
 NP=lambda f: np.nan_to_num(f['npos'])>0
 masks={

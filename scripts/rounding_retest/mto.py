@@ -1,6 +1,7 @@
 import glob,os,pandas as pd
+import workdir
 rows=[]
-for f in sorted(glob.glob('/tmp/claude-0/rb/mto/*.dat')):
+for f in sorted(glob.glob('mto/*.dat')):
     d=os.path.basename(f)[:10]
     for ln in open(f,errors='ignore'):
         p=ln.strip().split(',')

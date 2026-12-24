@@ -1,6 +1,7 @@
-import pandas as pd,numpy as np,json,sys
+import pandas as pd,numpy as np,sys
+import workdir
 px=pd.read_pickle('px.pkl')
-_n=json.load(open('/mnt/project-files/trading-journal/data/nifty_daily.json')); nb=pd.Series([x[4] for x in _n],index=pd.to_datetime([x[0][:10] for x in _n]))
+from nifty import series; _d,_c=series(); nb=pd.Series(_c,index=pd.to_datetime(_d))
 def run(bfile,out):
     B=pd.read_pickle(bfile); rows=[]
     for r in B.itertuples():

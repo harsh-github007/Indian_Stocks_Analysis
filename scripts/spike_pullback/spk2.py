@@ -1,7 +1,8 @@
-import pandas as pd,numpy as np,json
+import pandas as pd,numpy as np
+from workdir import DATA
 px=pd.read_pickle('px.pkl'); dv=pd.read_pickle('deliv.pkl')
-etf=set(pd.read_csv('/home/user/indian_stocks_analysis/data/etf.csv').iloc[:,0].astype(str))
-_n=json.load(open('/mnt/project-files/trading-journal/data/nifty_daily.json')); nb=pd.Series([x[4] for x in _n],index=pd.to_datetime([x[0][:10] for x in _n]))
+etf=set(pd.read_csv(DATA/'etf.csv').iloc[:,0].astype(str))
+from nifty import series; _d,_c=series(); nb=pd.Series(_c,index=pd.to_datetime(_d))
 px=px.merge(dv,on=['date','symbol'],how='left')
 rows=[];watch=[]
 def trade(c,o,e,LOW):

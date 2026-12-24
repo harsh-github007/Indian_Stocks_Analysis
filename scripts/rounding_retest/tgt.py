@@ -1,4 +1,5 @@
 import pandas as pd,numpy as np,sys
+import workdir
 px=pd.read_pickle('px.pkl')
 nb=px[px.symbol=='NIFTYBEES'].set_index('date').adj_close.sort_index(); nb.index=pd.to_datetime(nb.index)
 def targets(h,t,R,bot):

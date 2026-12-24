@@ -1,5 +1,15 @@
-import re,html,json,os,subprocess,time,sys
+import re,html,json,os,shutil,subprocess,time,sys
+from paths import DATA,WORK,outdir
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
+def fund_out():
+    # Readers use work/fund instead of data/fundamentals as soon as it exists, so it starts as a full copy.
+    # Companies in the copy count as downloaded. To download them all again, create an empty work/fund first.
+    d=WORK/'fund'
+    if not d.is_dir():
+        t=outdir('fund.%d'%os.getpid());shutil.copytree(DATA/'fundamentals',t,dirs_exist_ok=True)
+        try: os.rename(t,d)
+        except OSError: shutil.rmtree(t)  # another worker made it first
+    return str(d)
 def table(h,sid):
   try:
     return _table(h,sid)

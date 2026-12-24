@@ -1,13 +1,13 @@
 import numpy as np,json,sys,warnings;warnings.filterwarnings('ignore')
-z=np.load('/tmp/claude-0/swing/bt/arr.npz');P,R,V,D,S=z['P'],z['R'],z['V'],list(z['dates']),z['S']
+import paths
+from nifty import load as load_nifty
+z=np.load(paths.need(*paths.ARR,made_by='python3 scripts/from_dataset.py'));P,R,V,D,S=z['P'],z['R'],z['V'],list(z['dates']),z['S']
 T,N=P.shape
 # forward-fill prices for holding (suspension); delisted -> last price
 Pf=P.copy()
 for t in range(1,T):
     m=np.isnan(Pf[t]);Pf[t,m]=Pf[t-1,m]
-nf=json.load(open('/mnt/project-files/trading-journal/data/nifty_daily.json'))
-nd={r[0][:10]:r[4] for r in nf}
-NI=np.array([nd.get(d,np.nan) for d in D],dtype=float)
+NI=load_nifty(D)
 for t in range(1,T):
     if np.isnan(NI[t]): NI[t]=NI[t-1]
 ma200=np.array([np.nanmean(NI[max(0,t-199):t+1]) for t in range(T)])

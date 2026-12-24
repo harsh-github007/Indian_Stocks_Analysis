@@ -1,7 +1,8 @@
 import pandas as pd,numpy as np
+import workdir
 px=pd.read_pickle('px.pkl'); br=pd.read_pickle('breakouts3.pkl'); dv=pd.read_pickle('deliv.pkl')
 px=px.merge(dv,on=['date','symbol'],how='left')
-import json; _n=json.load(open('/mnt/project-files/trading-journal/data/nifty_daily.json')); nb=pd.Series([x[4] for x in _n],index=pd.to_datetime([x[0][:10] for x in _n]))
+from nifty import series; _d,_c=series(); nb=pd.Series(_c,index=pd.to_datetime(_d))
 G={s:px[px.symbol==s].sort_values('date').reset_index(drop=True) for s in br.sym.unique()}
 def retest(g,t,R):
     c=g.adj_close.values;h=g.ahigh.values;l=g.alow.values;n=len(g);ranup=False;touch=None

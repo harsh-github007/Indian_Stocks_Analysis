@@ -1,7 +1,7 @@
-import sys,pickle;sys.path.insert(0,'/tmp/claude-0/swing/bt')
+import pickle
 from bt import *
-FF=pickle.load(open('/tmp/claude-0/swing/ffeat.pkl','rb'))
-ETF=np.isin(S,json.load(open('/tmp/claude-0/swing/alias.json'))['etf'])
+FF=pickle.load(open(paths.need('ffeat.pkl',made_by='python3 scripts/bt3.py'),'rb'))
+ETF=np.isin(S,json.load(open(paths.find('alias.json')))['etf'])
 for t in ME: F[t].update(FF[t]); F[t]['ok']=F[t]['ok']&~ETF
 def run2(score,mask,top=20,minto=5e7,regime=True,cost=0.006,start='2016',end='2027',hold=1,ret_picks=False):
     eq=1.0;curve=[];rets=[];hold_set=set();k0=0

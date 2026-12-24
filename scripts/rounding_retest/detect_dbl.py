@@ -1,6 +1,7 @@
 import pandas as pd,numpy as np,sys
+from workdir import DATA
 px=pd.read_pickle('px.pkl')
-etf=set(pd.read_csv('/home/user/indian_stocks_analysis/data/etf.csv').iloc[:,0].astype(str))
+etf=set(pd.read_csv(DATA/'etf.csv').iloc[:,0].astype(str))
 LIVE=len(sys.argv)>1
 def fitr2(seg):
     x=np.arange(len(seg))/len(seg); A=np.polyfit(x,seg,2); f=np.polyval(A,x)

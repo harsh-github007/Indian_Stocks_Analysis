@@ -1,0 +1,879 @@
+ex_date,symbol,isin,share_factor,subject
+2015-01-05,GODREJIND,INE233A01035,1.0008,Bonus 1 : 1250
+2015-01-05,MINDACORP,INE842C01013,10.0,Bonus 1:1 / Face Value Split From Rs 10/- Per Share To Rs 2/- Per Share
+2015-01-06,HATHWAY,INE982F01028,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-01-08,BERGEPAINT,INE463A01020,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2015-01-21,RSSOFTWARE,INE165B01011,2.0,Interim Dividend - Rs 1.50/- Per Share / Face Value Split - From Rs 10/- Per Share To Rs 5/- Per Share (Purpose Revised)
+2015-01-22,BANKBARODA,INE028A01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-01-22,CORPBANK,INE112A01015,5.0,Face Valus Split (Sub-Division) - From Rs 10/- Per To Rs 2/- Per Share
+2015-01-23,TATACOFFEE,INE493A01019,10.0,Face Value Split (Sub-Division): From Rs 10/- Per Share To Re 1/- Per Share
+2015-02-02,POLYMED,INE205C01013,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-02-12,FCL,INE045J01018,2.0,Bonus 1:1
+2015-02-27,HIKAL,INE475B01014,5.0,Face Value Split (Sub-Division): From Rs 10/- Per Share To Rs 2/- Per Share
+2015-03-10,PERSISTENT,INE262H01013,2.0,Bonus 1 : 1
+2015-03-16,MOHOTAIND,INE313D01013,1.16666667,Bonus 1:6
+2015-03-19,HCLTECH,INE860A01027,2.0,Bonus 1 : 1
+2015-03-19,TECHM,INE669C01028,4.0,Bonus 1:1 / Face Value Split - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-03-20,AJANTPHARM,INE031B01015,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2015-03-23,GRANULES,INE101D01012,10.0,Face Value Split Rs 10 To Rs 1
+2015-03-24,AARTIDRUGS,INE767A01016,2.0,Bonus 1:1
+2015-03-26,KANSAINER,INE531A01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2015-03-26,WABAG,INE956G01020,2.0,Bonus 1 : 1
+2015-03-30,KSERASERA,INE216D01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2015-04-09,MENONBE,INE071D01025,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2015-04-16,INSECTICID,INE070I01018,1.5,Bonus 1:2
+2015-04-16,PITTIENG,INE450D01021,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-04-23,TITAGARH,INE615H01020,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-05-28,VIVIDHA,INE370E01029,11.0,Bonus 10:1
+2015-06-11,FCL,INE045J01018,5.0,Face Valus Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-06-15,INFY,INE009A01021,2.0,Annual General Meeting/ Dividend - Rs 29.50/- Per Share And Bonus 1:1
+2015-06-18,CMAHENDRA,INE378J01013,2.0,Bonus 1:1
+2015-06-25,JMTAUTOLTD,INE988E01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-06-25,SRSLTD,INE219H01039,2.0,Bonus 1:1
+2015-07-01,RELAXO,INE131B01021,2.0,Bonus 1:1
+2015-07-08,FEDERALBNK,INE171A01011,2.0,Bonus 1:1
+2015-07-08,KOTAKBANK,INE237A01010,2.0,Bonus 1: 1
+2015-07-15,MAITHANALL,INE683C01011,2.0,Bonus 1:1
+2015-07-20,AUROPHARMA,INE406A01029,2.0,Bonus 1:1
+2015-07-23,MOTHERSON,INE775A01035,1.5,Annual General Meeting / Dividend - Rs 3/- Per Share / Bonus - 1:2
+2015-07-28,MBLINFRA,INE912H01013,2.0,Bonus 1:1
+2015-08-17,SIGNET,INE529F01019,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 1/- Per Share
+2015-08-21,CEMPRO,INE686A01026,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2015-09-09,DHFL,INE202B01012,2.0, Bonus 1:1
+2015-09-14,BEL,INE263A01016,3.0, Bonus 2:1
+2015-09-16,AEGISLOG,INE208C01025,10.0, Face Value Split From Rs 10 To Rs 1
+2015-09-23,ALANKIT,INE914E01024,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-09-23,APCOTEXIND,INE116A01016,2.0, Bonus 1:1
+2015-09-23,COLPAL,INE259A01022,2.0, Bonus 1:1
+2015-09-23,DIVISLAB,INE361B01024,2.0, Bonus 1:1
+2015-10-06,ZYDUSLIFE,INE010B01027,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2015-10-07,BATAINDIA,INE176A01010,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-10-08,SHIVAMAUTO,INE637H01016,2.0, Bonus 1: 1
+2015-10-15,LAMBODHARA,INE112F01014,2.0, Face Value Split From Rs 10 To Rs 5
+2015-10-21,RUBYMILLS,INE301D01018,2.0, Bonus 1:1
+2015-10-29,SARLAPOLY,INE453D01017,10.0, Face Value Split From Rs 10 To Re 1 (Record Date Revised)
+2015-11-06,SHILPAMED,INE790G01023,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2015-11-26,AVANTIFEED,INE871C01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-11-26,NATCOPHARM,INE987B01018,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-12-03,JAMNAAUTO,INE039C01016,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-12-10,JKIL,INE576I01014,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2015-12-17,ECLERX,INE738I01010,1.33333333, Bonus 1:3
+2015-12-17,SMSPHARMA,INE812G01017,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2015-12-21,INDTERRAIN,INE611L01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2015-12-21,VENKEYS,INE398A01010,1.5, Bonus 1:2
+2015-12-22,MARICO,INE196A01026,2.0, Bonus 1:1
+2015-12-30,ALLCARGO,INE418H01029,2.0, Bonus 1:1
+2016-01-05,KOTHARIPRO,INE823A01017,1.5, Bonus 1:2
+2016-01-06,GREENPLY,INE461C01020,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2016-02-17,MOLDTKPAC,INE893J01011,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2016-03-03,PRAKASHSTL,INE696K01016,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2016-03-09,MINDTREE,INE018I01017,2.0, Bonus 1:1
+2016-03-14,RAMASTEEL,INE230R01019,10.0, Bonus 4:1/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2016-03-16,VEEDOL,INE484C01030,4.0, Bonus 1:1/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share 
+2016-03-21,PRECWIRE,INE372C01011,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2016-03-21,WELSPUNLIV,INE192B01031,10.0, Interim Div - Rs 6/- Per Share + Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share 
+2016-03-30,VIVIDHA,INE370E01029,1.33333333, Bonus 1:3
+2016-04-06,VIVIMEDLAB,INE526G01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2016-05-02,DISHMAN,INE353G01020,2.0, Bonus 1:1
+2016-05-30,GMBREW,INE075D01018,1.25, Bonus 1:4
+2016-06-02,NBCC,INE095N01015,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2016-06-06,LUXIND,INE150G01012,5.0, Face Value Split From Rs 10 To Rs 2
+2016-06-23,PINCON,INE675G01018,2.0, Bonus 1:1
+2016-07-01,ITC,INE154A01025,1.5, Bonus 1:2
+2016-07-13,BPCL,INE029A01011,2.0, Bonus 1:1
+2016-07-13,HATSUN,INE473B01035,1.4, Bonus 2:5
+2016-07-13,SOLARINDS,INE343H01011,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-07-14,GANESHHOU,INE460C01014,1.5, Bonus 1:2
+2016-07-14,GRINDWELL,INE536A01023,2.0, Bonus 1:1
+2016-07-15,BERGEPAINT,INE463A01020,1.4, Bonus 2:5
+2016-08-11,KTIL,INE096L01017,2.08, Bonus 1:25/ Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2016-08-12,PNCINFRA,INE195J01011,5.0, Face Value Split From Rs 10 To Rs 2
+2016-08-24,PILITA,INE600A01027,4.0, Face Value Split (Sub-Division) - From Rs 4/- Per Share To Re 1/- Per Share
+2016-08-26,PFC,INE134E01011,2.0, Bonus 1:1
+2016-08-30,MENONBE,INE071D01025,1.2, Bonus 1:5
+2016-08-30,VGUARD,INE951I01019,10.0, Face Value Split From Rs 10 To Re 1
+2016-09-01,NAVA,INE725A01022,2.0, Bonus 1:1
+2016-09-06,TECHNO,INE286K01024,2.0, Bonus 1:1
+2016-09-08,BAJFINANCE,INE296A01016,10.0, Bonus 1:1/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2016-09-12,TRENT,INE849A01012,10.0, Face Value Split From Rs 10 To Re 1
+2016-09-12,UNOMINDA,INE405E01023,5.0, Face Value Split From Rs 10 To Rs 2
+2016-09-14,HINDPETRO,INE094A01015,3.0, Bonus 2:1
+2016-09-14,SYMPHONY,INE225D01019,2.0, Bonus 1:1
+2016-09-21,JMTAUTOLTD,INE988E01010,2.0, Face Value Split From Rs 2 To Re 1
+2016-09-28,RECLTD,INE020B01018,2.0, Bonus 1:1
+2016-10-04,KAJARIACER,INE217B01028,2.0, Face Value Split From Rs 2 To Re 1
+2016-10-06,GRASIM,INE047A01013,5.0, Face Value Split From Rs 10 To Re 2
+2016-10-10,SECURKLOUD,INE650K01021,2.66666667, Bonus 1:3/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2016-10-13,SHAH,INE482J01021,10.0, Face Value Split From Rs 10 To Re 1
+2016-10-18,IOC,INE242A01010,2.0, Bonus 1:1
+2016-10-19,ALANKIT,INE914E01024,2.0, Bonus 1:1
+2016-10-19,CAPLIPOINT,INE475E01018,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-10-25,VIJIFIN,INE159N01019,10.0, Fv Splt Frm Rs 10 To Re 1
+2016-10-26,BHAGERIA,INE354C01019,2.0, Fv Splt Frm Rs 10 To Rs 5
+2016-11-11,ICIL,INE483B01018,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-11-17,KARURVYSYA,INE036D01010,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-11-23,CGCL,INE180C01018,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-11-29,KPRMILL,INE930H01015,2.0, Fv Splt Frm Rs 10 To Rs 5
+2016-12-01,SUNILHITEC,INE305H01010,20.0, Bonus 1:1/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2016-12-09,INDIANHUME,INE323C01022,2.0, Bonus 1:1
+2016-12-13,KNRCON,INE634I01011,5.0, Fv Splt Frm Rs 10 To Rs 2
+2016-12-15,ALANKIT,INE914E01024,2.0, Fv Splt Frm Rs 2 To Re 1
+2016-12-15,ONGC,INE213A01011,1.5, Bonus 1: 2
+2016-12-26,BALMLAWRIE,INE164A01016,4.0, Bonus 3:1
+2016-12-27,GULPOLY,INE255D01016,5.0, Fv Splt Frm Rs 5 To Re 1
+2016-12-30,ENGINERSIN,INE510A01010,2.0, Bonus 1:1
+2017-01-04,JSWSTEEL,INE019A01020,10.0, Fv Splt Frm Rs 10 To Re 1
+2017-01-09,STERTOOLS,INE334A01015,5.0, Fv Splt Frm Rs 10 To Rs 2
+2017-01-10,GATECH,INE224E01028,1.25, Bonus 1:4
+2017-01-12,OIL,INE274J01014,1.33333333, Bonus 1:3
+2017-02-07,LTFOODS,INE818H01020,10.0, Fv Splt Frm Rs 10 To Re 1
+2017-02-10,GAYAPROJ,INE336H01015,5.0, Face Value Split From Rs 10/- Per Share To Rs 2/- Per Share
+2017-02-14,ORBTEXP,INE231G01010,2.0, Bonus 1:1/Interim Dividend Rs 2/- Per Share (Purpose Revised)
+2017-02-16,COMPINFO,INE070C01029,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-02-17,NBCC,INE095N01015,1.5, Bonus 1:2
+2017-03-09,GAIL,INE129A01019,1.33333333, Bonus 1:3
+2017-03-15,ABMINTLTD,INE251C01017,6.0, Bonus 5:1
+2017-03-15,VGUARD,INE951I01019,1.4, Bonus 2:5
+2017-03-16,BEL,INE263A01016,10.0, Face Value Split From Rs 10/- Per Share To Re 1/- Per Share
+2017-03-24,POLYMED,INE205C01013,2.0, Bonus 1:1
+2017-04-05,CONCOR,INE111A01017,1.25, Bonus 1:4
+2017-04-26,BLS,INE153T01019,10.0, Face Value Split From Rs 10/- Per Share To Re 1/- Per Share
+2017-05-04,BEARDSELL,INE520H01014,6.0, Bonus 1:5/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-05-25,ADVENZYMES,INE837H01012,5.0, Face Value Split From Rs 10/- Per Share To Rs 2/- Per Share
+2017-05-25,HINDCOMPOS,INE310C01011,3.0, Bonus 1:2/Face Value Split (Sub-Division) From Rs 10 Per Share To Rs 5 Per Share
+2017-06-12,MUTHOOTCAP,INE296G01013,1.1, Bonus 1:10
+2017-06-13,WIPRO,INE075A01022,2.0, Bonus 1:1
+2017-06-15,BIOCON,INE376G01013,3.0, Bonus 2:1
+2017-06-20,ICICIBANK,INE090A01013,1.1, Annual General Meeting/Dividend - Rs 2.50 Per Share/Bonus 1:10 (Revised)
+2017-06-22,ARCOTECH,INE574I01027,5.0, Face Value Split From Rs 10/- Per Share To Rs 2/- Per Share
+2017-06-22,GODREJCP,INE102D01028,2.0, Bonus 1:1
+2017-06-22,KITEX,INE602G01020,1.4, Bonus 2:5
+2017-07-03,PETRONET,INE347G01014,2.0, Bonus 1:1
+2017-07-03,PLASTIBLEN,INE083C01014,2.0, Bonus 1:1
+2017-07-03,SANWARIA,INE890C01046,2.0, Bonus 1:1
+2017-07-05,MOTHERSON,INE775A01035,1.5, Bonus 1:2
+2017-07-06,PCJEWELLER,INE785M01013,2.0, Bonus 1:1
+2017-07-10,MAANALU,INE215I01019,2.0, Bonus 1:1
+2017-07-10,MHRIL,INE998I01010,1.5, Bonus 1:2
+2017-07-11,HINDPETRO,INE094A01015,1.5, Bonus 1:2/ Dividend - Rs 1.10 Per Share
+2017-07-11,MUNJALAU,INE672B01024,2.0, Bonus 1:1
+2017-07-12,AURUS,INE142K01011,1.4, Bonus 2:5
+2017-07-13,BPCL,INE029A01011,1.5, Bonus 1:2
+2017-07-13,CUB,INE491A01021,1.1, Bonus 1:10
+2017-07-13,GPTINFRA,INE390G01014,2.0, Bonus 1:1
+2017-07-13,LT,INE018A01030,1.5, Bonus 1:2
+2017-07-19,NAVINFLUOR,INE048G01018,5.0, Face Value Split From Rs 10/- Per Share To Rs 2/- Per Share
+2017-07-25,SUNTECK,INE805D01026,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Rs 1/- Per Share
+2017-08-01,JAYAGROGN,INE785A01026,2.0, Bonus 1:1  
+2017-08-03,CORALFINAC,INE558D01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-08-04,VIJIFIN,INE159N01019,1.1, Bonus 1:10
+2017-08-10,DWARKESH,INE366A01033,10.0, Annual General Meeting/Dividend - Rs 10 Per Share/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share (Purpose Revised)
+2017-08-31,CCAVENUE,INE483S01020,10.0, Annual General Meeting/Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2017-08-31,DOLLAR,INE325C01027,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-09-07,RELIANCE,INE002A01018,2.0, Bonus 1:1
+2017-09-11,DECCANCE,INE583C01013,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share 
+2017-09-15,NESCO,INE317F01027,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-09-18,TATAELXSI,INE670A01012,2.0, Bonus 1:1
+2017-09-21,YESBANK,INE528G01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share 
+2017-09-26,SUTLEJTEX,INE645H01019,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share 
+2017-09-27,MANPASAND,INE122R01018,2.0, Bonus 1:1
+2017-09-27,MOIL,INE490G01020,2.0, Bonus 1:1
+2017-09-28,BEL,INE263A01016,1.1, Bonus 1:10
+2017-09-28,BHARATFORG,INE465A01025,2.0, Bonus 1:1
+2017-09-28,BHEL,INE257A01018,1.5, Bonus 1:2  
+2017-09-28,TARIL,INE763I01026,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2017-10-03,PANAMAPET,INE305C01011,1.5, Bonus 1:2
+2017-10-05,JAMNAAUTO,INE039C01016,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2017-10-10,HERITGFOOD,INE978A01019,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2017-10-12,CANFINHOME,INE477A01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-10-18,POKARNA,INE637C01017,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-10-25,SIYSIL,INE076B01010,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-10-30,ATLASCYCLE,INE446A01017,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2017-11-01,INFINITE,INE486J01014,1.03846154, Bonus 1:26
+2017-11-09,IGL,INE203G01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2017-12-07,NBIFIN,INE365I01012,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2017-12-21,BALKRISIND,INE787D01018,2.0, Bonus 1:1
+2017-12-21,CASTROLIND,INE172A01027,2.0, Bonus 1:1
+2017-12-21,M&M,INE101A01026,2.0, Bonus 1:1
+2017-12-21,VAKRANGEE,INE051B01021,2.0, Bonus 1:1
+2017-12-26,JINDWORLD,INE247D01013,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-01-11,BILENERGY,INE607L01011,2.0, Bonus 1:1
+2018-01-23,LANDSMILL,INE688J01023,3.0, Bonus 2:1
+2018-03-15,IOC,INE242A01010,2.0, Bonus 1:1
+2018-03-21,INDNIPPON,INE092B01017,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-03-22,LAOPALA,INE059D01012,2.0, Bonus 1:1
+2018-03-27,GAIL,INE129A01019,1.33333333, Bonus 1:3
+2018-03-27,KELLTONTEC,INE164B01022,2.0, Bonus 1:1
+2018-03-27,OIL,INE274J01014,1.5, Bonus 1:2
+2018-04-05,MARATHON,INE182D01012,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-04-13,AMRUTANJAN,INE098F01015,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2018-04-19,PCBL,INE602A01023,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-04-25,NBCC,INE095N01015,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2018-05-03,MMTC,INE123F01011,1.5, Bonus 1:2
+2018-05-21,GMBREW,INE075D01018,1.25, Bonus 1:4
+2018-05-31,TCS,INE467B01029,2.0, Bonus 1:1 /Dividend- Rs 29 Per Share
+2018-06-06,GRUH,INE580B01011,2.0, Bonus 1:1
+2018-06-07,LUMAXTECH,INE872H01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-06-14,LGBBROSLTD,INE337A01034,2.0, Bonus 1:1
+2018-06-15,UNITDSPR,INE854D01024,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-06-20,EPL,INE255A01020,2.0, Bonus 1:1
+2018-06-21,EMAMILTD,INE548C01024,2.0, Bonus 1:1/Dividend- Rs 7 Per Share
+2018-06-21,JUBLFOOD,INE797F01012,2.0, Bonus 1:1
+2018-06-22,HIKAL,INE475B01014,1.5, Bonus 1:2
+2018-06-25,UNIPLY,INE950G01015,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-06-26,AVANTIFEED,INE871C01012,3.0, Bonus 1:2/Face Value Split (Sub-Division) From Rs 2/- Per Share To Re 1/- Per Share
+2018-06-26,CONCOR,INE111A01017,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-06-27,FILATEX,INE816B01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-06-27,NIACL,INE470Y01017,2.0, Bonus 1:1/ Dividend- Rs 5 Per Share
+2018-06-28,JYOTHYLAB,INE668F01031,2.0, Bonus 1:1
+2018-07-10,CUB,INE491A01021,1.1, Bonus 1:10
+2018-07-11,UNOMINDA,INE405E01023,3.0, Bonus 2:1/Dividend- Rs 1.60 Per Share
+2018-07-12,ASHOKA,INE442H01011,1.5, Bonus 1:2
+2018-07-12,GICRE,INE481Y01014,2.0, Bonus 1:1/Dividend- Rs 13.5 Per Share
+2018-07-18,MMFL,INE227C01017,2.0, Bonus 1:1
+2018-08-02,BORORENEW,INE666D01022,4.0, Bonus 3:1
+2018-08-02,SUMEETINDS,INE235C01010,1.25, Bonus 1:4
+2018-08-07,GALLISPAT,INE528K01011,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2018-08-08,WHEELS,INE715A01015,2.0, Bonus 1:1
+2018-08-14,KARURVYSYA,INE036D01010,1.1, Bonus 1:10
+2018-08-14,TIRUMALCHM,INE338A01016,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2018-09-04,INFY,INE009A01021,2.0, Bonus 1:1
+2018-09-07,ZENSARTECH,INE520A01019,5.0, Face Value Split (Sub-Division) - From Rs 10 /- Per Share To Rs 2/- Per Share
+2018-09-11,GLAXO,INE159A01016,2.0, Bonus 1:1
+2018-09-12,GODREJCP,INE102D01028,1.5, Bonus 1:2
+2018-09-27,IGARASHI,INE188B01013,1.12376238, Bonus 25:202
+2018-10-04,JMCPROJECT,INE890A01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-10-11,CUPID,INE509F01011,1.2, Bonus 1:5
+2018-10-12,APOLSINHOT,INE451F01016,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-10-19,IEX,INE022Q01012,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2018-10-25,DAMODARIND,INE497D01014,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2018-10-30,MOTHERSON,INE775A01035,1.5, Bonus 1:2
+2018-10-31,JINDWORLD,INE247D01013,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2018-11-01,DFMFOODS,INE456C01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2018-11-12,SAKUMA,INE190H01016,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2018-11-29,BRITANNIA,INE216A01014,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2019-01-15,GUJENERGY,INE844O01030,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2019-02-04,CONCOR,INE111A01017,1.25, Bonus 1:4
+2019-02-20,RADIOCITY,INE919I01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2019-03-06,WIPRO,INE075A01022,1.33333333, Bonus 1:3
+2019-03-19,NTPC,INE733E01010,1.2, Bonus 1:5
+2019-05-14,JMA,INE412C01015,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2019-05-15,TTKPRESTIG,INE690A01010,1.2, Bonus 1:5
+2019-06-11,SYNGENE,INE398R01022,2.0, Bonus 1:1
+2019-06-12,BIOCON,INE376G01013,2.0, Bonus 1:1
+2019-06-14,CHOLAFIN,INE121A01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2019-06-26,RELAXO,INE131B01021,2.0, Bonus 1:1
+2019-06-27,AVADHSUGAR,INE349W01017,2.0, Bonus 1:1
+2019-06-27,MAGADSUGAR,INE347W01011,1.4, Bonus 4:10
+2019-07-02,UPL,INE628A01036,1.5, Bonus 1:2
+2019-07-04,APCOTEXIND,INE116A01016,2.5, Face Value Split (Sub-Division) - From Rs 5 Per Share To Rs 2 Per Share
+2019-07-09,GAIL,INE129A01019,2.0, Bonus 1:1
+2019-07-17,BHAGERIA,INE354C01019,2.0, Bonus 1:1
+2019-07-25,VBL,INE200M01013,1.5, Bonus 1:2
+2019-08-08,RITES,INE320J01015,1.25, Bonus  1:4
+2019-08-19,SESHAPAPER,INE630A01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2019-08-22,SWELECTES,INE409B01013,1.5, Bonus 1:2
+2019-08-28,BRIGADE,INE791I01019,1.5, Bonus 1:2
+2019-09-16,ASTRAL,INE006I01012,1.25, Bonus 1:4
+2019-09-19,HDFCBANK,INE040A01018,2.0, Face Value Split (Sub-Division) - From Rs 2 Per Share To Rs 1 Per Share
+2019-09-27,AARTIIND,INE769A01020,2.0, Bonus 1:1
+2019-10-15,SATIA,INE170E01015,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2019-10-25,IMPAL,INE547E01014,1.5, Bonus 1:2
+2019-12-05,HCLTECH,INE860A01027,2.0, Bonus 1:1
+2019-12-13,TRIDENT,INE064C01014,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 1/- Per Share
+2019-12-26,BALMLAWRIE,INE164A01016,1.5, Bonus 1:2
+2020-01-15,SIS,INE285J01010,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2020-02-05,VINATIORGA,INE410B01029,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Rs 1/- Per Share
+2020-03-12,RADIOCITY,INE919I01016,1.25, Bonus 1:4
+2020-03-17,KTKBANK,INE614B01018,1.1, Bonus 1:10
+2020-04-03,IRCON,INE962Y01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2020-06-19,MOTOGENFIN,INE861B01015,2.0, Face Value Split (Sub-Division) - From Rs 10 Per Share To Rs 5  Per Share
+2020-07-02,DHARAN,INE278R01034,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2020-07-14,KUANTUM,INE529I01013,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2020-08-24,EICHERMOT,INE066A01013,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2020-09-24,ELGIEQUIP,INE285A01027,2.0, Bonus 1:1
+2020-09-25,COHANCE,INE03QK01018,2.0, Bonus 1:1
+2020-09-29,LAURUSLABS,INE947Q01010,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2020-09-30,AARTIDRUGS,INE767A01016,4.0, Bonus 3:1
+2020-10-01,GAEL,INE036B01022,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2020-10-05,SAGARDEEP,INE976T01013,1.5, Bonus 1:2
+2020-10-08,SHRENIK,INE632X01014,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2020-10-08,SHRENIK,INE632X01014,3.0, Bonus 2:1
+2020-10-13,MAHESHWARI,INE263W01010,2.0, Bonus 1:1
+2020-10-15,SDBL,INE480C01012,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2020-12-09,HATSUN,INE473B01035,1.33333333, Bonus 1:3
+2020-12-15,APLAPOLLO,INE702C01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2020-12-16,VISHAL,INE755Q01025,1.5, Bonus 1:2
+2020-12-24,VALIANTORG,INE565V01010,2.0, Bonus 1:1
+2020-12-31,PILANIINVS,INE417C01014,1.4, Bonus 2:5
+2021-02-03,KNRCON,INE634I01011,2.0, Bonus 1:1
+2021-02-12,BASML,INE186H01014,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2021-02-18,MARINE,INE01JE01010,5.0, Face Value Split (Sub-Division) - From Rs 10 Per Share To Rs 2 Per Share
+2021-03-18,ASTRAL,INE006I01012,1.33333333, Bonus 1:3
+2021-03-18,CCAVENUE,INE483S01020,2.0, Bonus 1:1
+2021-03-18,DIXON,INE935N01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-04-06,LIBAS,INE908V01012,1.2, Bonus 1:5
+2021-04-15,FINPIPE,INE183A01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-04-16,SHARDAMOTR,INE597I01010,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-05-07,VAIBHAVGBL,INE884A01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-05-11,ALKYLAMINE,INE150B01013,2.5, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2021-05-20,IRCON,INE962Y01013,2.0, Bonus 1:1
+2021-06-07,JAYBARMARU,INE571B01028,2.0, Bonus 1:1
+2021-06-10,VBL,INE200M01013,1.5, Bonus 1:2
+2021-06-22,AARTIIND,INE769A01020,2.0, Bonus 1:1
+2021-06-24,INVENTURE,INE878H01016,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2021-07-13,SALASAR,INE170V01019,2.0, Bonus 1:1
+2021-07-14,MOKSH,INE514Y01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-07-26,VEEDOL,INE484C01030,2.5, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 2/- Per Share
+2021-07-26,VEEDOL,INE484C01030,2.0, Bonus 1:1
+2021-07-29,POWERGRID,INE752E01010,1.33333333, Bonus 1:3
+2021-08-02,MAANALU,INE215I01019,2.0, Bonus 1: 1
+2021-08-03,GLOBE,INE581X01013,3.0, Bonus 2:1
+2021-08-03,GLOBE,INE581X01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-08-05,DVL,INE477B01010,1.5, Bonus 1:2
+2021-08-12,DHARAN,INE278R01034,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2021-08-12,DHARAN,INE278R01034,5.0, Bonus 4:1
+2021-08-17,SAGCEM,INE229C01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-08-18,BCG,INE425B01027,1.25, Bonus 1:4
+2021-08-18,REDINGTON,INE891D01018,2.0, Bonus 1:1
+2021-08-31,MITTAL,INE997Y01019,1.1, Bonus 1:10
+2021-09-02,RAJMET,INE00KV01014,1.5, Bonus 1:2
+2021-09-08,MHRIL,INE998I01010,1.5, Bonus 1:2
+2021-09-13,GANGAFORGE,INE691Z01015,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2021-09-14,MAHLIFE,INE813A01018,3.0, Bonus 2:1
+2021-09-15,KANPRPLA,INE694E01014,1.5, Bonus 1:2
+2021-09-16,APLAPOLLO,INE702C01019,2.0, Bonus 1:1
+2021-09-16,TPLPLASTEH,INE413G01014,2.0, Bonus 1:1
+2021-09-17,CESC,INE486A01013,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2021-09-21,LIBAS,INE908V01012,1.2, Bonus 1:5
+2021-09-23,ARTEMISMED,INE025R01013,10.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2021-09-24,KPRMILL,INE930H01015,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2021-09-30,CLEDUCATE,INE201M01011,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2021-10-07,AFFLE,INE00WC01019,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-10-07,TIRUPATIFL,INE319Y01016,1.75, Bonus 3:4
+2021-10-07,TIRUPATIFL,INE319Y01016,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-10-13,SRF,INE647A01010,5.0, Bonus 4:1
+2021-10-21,VISHWARAJ,INE430N01014,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-10-26,GPIL,INE177H01013,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2021-10-26,GPIL,INE177H01013,2.0, Bonus 1:1
+2021-10-28,IRCTC,INE335Y01012,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-10-28,NIPPOBATRY,INE567A01010,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2021-11-15,BIGBLOC,INE412U01017,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2021-11-17,MANINFRA,INE949H01015,1.5, Bonus 1:2
+2021-11-18,SSWL,INE802C01017,2.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2021-12-02,APOLLOPIPE,INE126J01016,3.0, Bonus 2:1
+2021-12-03,IEX,INE022Q01012,3.0, Bonus 2:1
+2021-12-14,TTKPRESTIG,INE690A01010,10.0, Face Value Split (Sub-Division) - From Rs 10 Per Share To Re 1 Per Share
+2021-12-16,KKCL,INE401H01017,5.0, Bonus 4:1
+2021-12-22,PRECWIRE,INE372C01011,5.0, Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2021-12-23,PTL,INE034D01031,2.0, Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2021-12-30,ANDHRSUGAR,INE715B01013,5.0, Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-01-07,IMFA,INE919H01018,2.0,Bonus 1:1
+2022-01-10,IPCALAB,INE571A01020,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2022-01-18,ONEPOINT,INE840Y01011,1.5,Bonus 1:2
+2022-01-18,ONEPOINT,INE840Y01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-01-20,AURIGROW,INE925Y01036,2.0,Bonus 1:1
+2022-02-03,AAKASH,INE087Z01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-02-03,ESSENTIA,INE418N01035,3.0,Face Value Split (Sub-Division) - From Rs 3/- Per Share To Re 1/- Per Share
+2022-02-08,SCHAEFFLER,INE513A01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-02-10,GREENLAM,INE544R01013,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2022-02-21,JBMA,INE927D01010,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2022-02-22,HGS,INE170I01016,2.0,Bonus 1:1
+2022-02-22,SBC,INE04AK01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-02-22,SBC,INE04AK01010,2.0,Bonus 1:1
+2022-02-28,EASEMYTRIP,INE07O001018,2.0,Bonus 1:1
+2022-03-03,SUPREMEENG,INE319Z01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-03-10,VISHAL,INE755Q01025,3.0,Bonus 2:1
+2022-03-14,CCAVENUE,INE483S01020,2.0,Bonus 1:1
+2022-03-14,RKFORGE,INE399G01015,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-03-15,BCG,INE425B01027,1.66666667,Bonus 2:3
+2022-03-15,RAJRATAN,INE451D01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-03-16,DRCSYSTEMS,INE03RS01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-03-21,BSE,INE118H01025,3.0,Bonus 2:1
+2022-03-24,AURIGROW,INE925Y01036,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-03-24,NDL,INE875G01030,3.0,Bonus 2:1
+2022-03-24,VTL,INE825A01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-03-28,GOLDIAM,INE025B01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-03-30,SUULD,INE591Q01016,2.0,Bonus 1:1
+2022-04-11,PCBL,INE602A01023,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2022-04-12,ARIHANTCAP,INE420B01028,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2022-04-18,DUCON,INE741L01018,1.1,Bonus 1:10
+2022-04-19,JUBLFOOD,INE797F01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-04-26,SAREGAMA,INE979A01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-05-13,BBOX,INE676A01019,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-05-13,BLS,INE153T01019,2.0,Bonus 1:1
+2022-05-19,JETFREIGHT,INE982V01017,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-06-06,VBL,INE200M01013,1.5,Bonus 1:2
+2022-06-09,AUBANK,INE949L01017,2.0,Bonus 1:1
+2022-06-16,COSMOFIRST,INE757A01017,1.5,Bonus 1:2
+2022-06-22,AJANTPHARM,INE031B01015,1.5,Bonus- 1:2
+2022-06-24,NAZARA,INE418L01021,2.0,Bonus 1:1
+2022-06-27,SALASAR,INE170V01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 1/- Per Share
+2022-06-30,IOC,INE242A01010,1.5,Bonus 1:2
+2022-06-30,PAISALO,INE420C01042,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-06-30,RATNAMANI,INE703B01027,1.5,Bonus 1:2
+2022-07-01,XPROINDIA,INE445C01015,1.5,Bonus 1:2
+2022-07-07,UNOMINDA,INE405E01023,2.0,Bonus 1:1
+2022-07-08,TORNTPHARM,INE685A01028,2.0,Bonus 1:1
+2022-07-11,GMMPFAUDLR,INE541A01023,3.0,Bonus 2:1
+2022-07-12,STEELXIND,INE503B01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-07-14,SONAMLTD,INE00LM01011,2.0,Bonus 1:1
+2022-07-19,RGL,INE722H01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-07-21,HNDFDS,INE254N01018,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-07-25,HARDWYN,INE626Z01011,1.5,Bonus 1:2
+2022-07-28,TATASTEEL,INE081A01012,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-08-17,RECLTD,INE020B01018,1.33333333,Bonus 1:3
+2022-08-18,MGEL,INE0APB01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-08-25,RAMASTEEL,INE230R01019,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2022-08-26,PDSL,INE111Q01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-08-30,KRITIKA,INE00Z501011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-09-01,SOTL,INE035D01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-09-06,DANGEE,INE688Y01014,1.5,Bonus 1:2
+2022-09-06,DANGEE,INE688Y01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-09-06,GAIL,INE129A01019,1.5,Bonus 1:2
+2022-09-08,BANSWRAS,INE629D01012,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-09-08,SONATSOFTW,INE269A01021,1.33333333,Bonus 1:3
+2022-09-13,BAJAJFINSV,INE918I01018,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2022-09-13,BAJAJFINSV,INE918I01018,2.0,Bonus 1:1
+2022-09-15,BEL,INE263A01016,3.0,Bonus 2:1
+2022-09-15,RAJMET,INE00KV01014,1.5,Bonus 1:2
+2022-09-21,ECLERX,INE738I01010,1.5,Bonus 1:2
+2022-09-22,CHOICEIN,INE102B01014,2.0,Bonus 1:1
+2022-09-23,BSHSL,INE032Z01012,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-09-23,RUBYMILLS,INE301D01018,2.0,Bonus 1:1
+2022-09-23,SAKSOFT,INE667G01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-09-27,BHARATGEAR,INE561C01019,1.5,Bonus 1:2
+2022-09-28,LANDSMILL,INE688J01023,1.5,Bonus 1:2
+2022-09-28,LANDSMILL,INE688J01023,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-09-28,RAMRAT,INE207E01023,2.0,Bonus 1:1
+2022-09-30,INSECTICID,INE070I01018,1.5,Bonus 1:2
+2022-10-03,MOTHERSON,INE775A01035,1.5,Bonus 1:2
+2022-10-06,AHLEAST,INE926K01017,1.5,Bonus 1:2
+2022-10-07,AJOONI,INE820Y01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-10-10,RUCHIRA,INE803H01014,1.1,Bonus 1:10
+2022-10-12,SBCL,INE386D01027,1.5,Bonus 1:2
+2022-10-18,HLEGLAS,INE461D01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-10-18,MBAPL,INE900L01010,2.0,Bonus 1:1
+2022-10-19,GLOBAL,INE291W01011,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-10-19,TPLPLASTEH,INE413G01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-10-21,AXITA,INE02EZ01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-10-27,DIL,INE411Y01011,2.0,Bonus 1:1
+2022-10-27,KSHITIJPOL,IN0000000000,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-10-28,SIKKO,INE112X01017,1.5,Bonus 1:2
+2022-10-31,TDPOWERSYS,INE419M01019,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2022-11-10,NYKAA,INE388Y01029,6.0,Bonus 5:1
+2022-11-10,SSWL,INE802C01017,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2022-11-11,GPTINFRA,INE390G01014,2.0,Bonus 1:1
+2022-11-16,MSUMI,INE0FS801015,1.4,Bonus 2:5
+2022-11-21,EASEMYTRIP,INE07O001018,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2022-11-21,EASEMYTRIP,INE07O001018,4.0,Bonus 3:1
+2022-11-25,DEVIT,INE060X01018,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-11-25,MAHSEAMLES,INE271B01025,2.0,Bonus 1:1
+2022-11-30,RAJMET,INE00KV01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2022-12-02,LIKHITHA,INE060901019,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-12-08,BLS,INE153T01019,2.0,Bonus 1:1
+2022-12-16,CLEDUCATE,INE201M01011,2.0,Bonus 1:1
+2022-12-16,LANCER,INE359U01010,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2022-12-21,SFL,INE916U01025,2.0,Bonus 1:1
+2022-12-22,PRECWIRE,INE372C01011,1.5,Bonus 1:2
+2022-12-22,ZIMLAB,INE518E01015,3.0,Bonus 2:1
+2022-12-27,FILATEX,INE816B01019,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2023-01-04,SECURCRED,INE195Y01010,4.0,Bonus 3:1
+2023-01-06,RAMASTEEL,INE230R01019,5.0,Bonus 4:1
+2023-01-06,SPLPETRO,INE663A01025,2.0,Face Value Split (Sub-Division) - From Rs 4/- Per Share To Rs 2/- Per Share
+2023-01-13,VISHNU,INE270I01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-01-18,KPIGREEN,INE542W01017,2.0,Bonus 1:1
+2023-01-20,SHRADHA,INE715Y01015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-01-23,GVPTECH,INE382T01030,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-02-03,SERVOTECH,INE782X01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-02-15,ACCURACY,INE648Z01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-02-15,VCL,INE098201010,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2023-02-22,IRB,INE821I01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-02-24,VINNY,INE01KI01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-02-24,VINNY,INE01KI01019,2.3,Bonus 13:10
+2023-03-02,360ONE,INE466L01020,2.0,Bonus 1:1
+2023-03-02,360ONE,INE466L01020,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2023-03-13,OSIAHYPER,INE06IR01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-03-14,ASTRAL,INE006I01012,1.33333333,Bonus 1:3
+2023-03-16,MEDICO,INE630Y01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-03-17,HITECH,INE106T01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-04-10,DEEPINDS,INE0FHS01016,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-04-21,TIPSMUSIC,INE716B01029,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-04-25,GOYALALUM,INE705X01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-05-04,APOLLO,INE713T01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-05-11,SIRCA,INE792Z01011,2.0,Bonus 1:1
+2023-05-15,VISAKAIND,INE392A01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-05-19,SRPL,INE008Z01012,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-05-26,RADHIKAJWE,INE583V01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-05-26,VSSL,INE050M01012,2.0,Bonus 1:1
+2023-05-31,LODHA,INE670K01029,2.0,Bonus 1:1
+2023-06-05,HARDWYN,INE626Z01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-06-05,HARDWYN,INE626Z01011,1.33333333,Bonus 1:3
+2023-06-12,IONEXCHANG,INE570A01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-06-15,VBL,INE200M01013,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-06-20,BLUESTARCO,INE472A01039,2.0,Bonus 1:1
+2023-06-21,GULPOLY,INE255D01016,1.2,Bonus 1:5
+2023-06-21,INDIAMART,INE933S01016,2.0,Bonus 1:1
+2023-06-22,AKI,INE642Z01018,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-07-04,KANSAINER,INE531A01016,1.5,Bonus 1:2
+2023-07-05,BEPL,INE922A01025,1.5,Bonus 1:2
+2023-07-05,SADHNANIQ,INE888C01040,1.22222222,Bonus 2:9
+2023-07-07,ROTO,INE535D01029,2.0,Bonus 1:1
+2023-07-14,APTECHT,INE266F01018,1.4,Bonus 2:5
+2023-07-17,THANGAMAYL,INE085J01014,2.0,Bonus 1:1
+2023-07-18,ANMOL,INE02AR01019,5.0,Bonus 4:1
+2023-07-24,NDRAUTO,INE07OG01012,2.0,Bonus 1:1
+2023-07-24,SHRIPISTON,INE526E01018,2.0,Bonus 1:1
+2023-07-27,MAANALU,INE215I01019,2.0,Bonus 1:1
+2023-07-27,MAANALU,INE215I01019,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-07-28,SERVOTECH,INE782X01017,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2023-07-31,AKSHAR,INE256Z01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-08-01,KAMOPAINTS,INE0BTI01029,2.0,Bonus 1:1
+2023-08-03,NINSYS,INE395U01014,1.8,Bonus 4:5
+2023-08-04,SARDAEN,INE385C01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-08-11,IRISDOREME,INE01GN01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-08-18,OSWALSEEDS,INE00IK01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-09-01,GNA,INE934S01014,2.0,Bonus 1:1
+2023-09-07,JTLIND,INE391J01024,2.0,Bonus 1:1
+2023-09-11,ADFFOODS,INE982B01019,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-09-12,POWERGRID,INE752E01010,1.33333333,Bonus 1:3
+2023-09-15,SARVESHWAR,INE324X01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-09-15,SARVESHWAR,INE324X01018,3.0,Bonus 2:1
+2023-09-18,JBCHEPHARM,INE572A01028,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2023-09-21,PFC,INE134E01011,1.25,Bonus 1:4
+2023-09-22,BERGEPAINT,INE463A01020,1.2,Bonus 1:5
+2023-09-28,HAL,INE066F01012,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-10-06,FOCUS,INE593W01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-10-06,SURYAROSNI,INE335A01012,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2023-10-09,SIGACHI,INE0D0K01014,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-10-10,THEMISMED,INE083B01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-10-17,GENSOL,INE06H201014,3.0,Bonus 2:1
+2023-10-20,MBAPL,INE900L01010,2.0,Bonus 1:1
+2023-10-23,GEEKAYWIRE,INE669X01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-10-25,KRISHANA,INE506W01012,2.0,Bonus 1:1
+2023-10-26,JAYBARMARU,INE571B01028,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2023-10-27,BCLIND,INE412G01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-10-27,TALBROAUTO,INE187D01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-11-01,MITTAL,INE997Y01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-11-02,CANTABIL,INE068L01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-11-08,DPWIRES,INE864X01013,1.14285714,Bonus 1:7
+2023-11-09,HPAL,INE0GSL01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-11-10,HINDCON,INE642Y01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-11-10,MKPL,INE964W01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-11-16,ATALREAL,INE0ALR01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-11-23,SHAILY,INE151G01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2023-12-12,SAFARI,INE429E01023,2.0,Bonus 1:1
+2023-12-12,SONATSOFTW,INE269A01021,2.0,Bonus 1:1
+2023-12-14,TPHQ,INE065J01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2023-12-19,KRITIKA,INE00Z501011,3.0,Bonus 2:1
+2023-12-22,AXITA,INE02EZ01014,1.33333333,Bonus 1:3
+2023-12-29,HMAAGRO,INE0ECP01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-01-02,ALLCARGO,INE418H01029,4.0,Bonus 3:1
+2024-01-05,NESTLEIND,INE239A01016,10.0,Face Value Split (Sub-Division) - From Rs10/- Per Share To Re 1/- Per Share
+2024-01-05,PGIL,INE940H01014,2.0,Face Value Split (Sub-Division) - From Rs10/- Per Share To Rs 5/- Per Share
+2024-01-10,COCHINSHIP,INE704P01017,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-01-11,ESSENTIA,INE418N01035,2.0,Bonus 1:1
+2024-01-12,NEWGEN,INE619B01017,2.0,Bonus 1:1
+2024-01-19,SBC,INE04AK01010,1.5,Bonus 1:2
+2024-01-25,DOLPHIN,INE920A01029,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-01-30,KANANIIND,INE879E01029,2.0,Bonus 1:1
+2024-02-01,SALASAR,INE170V01019,5.0,Bonus 4:1
+2024-02-02,OSWALSEEDS,INE00IK01011,1.2,Bonus 1:5
+2024-02-02,SANDUMA,INE149K01016,6.0,Bonus 5:1
+2024-02-15,AKSHAR,INE256Z01017,1.2,Bonus 1:5
+2024-02-15,KPIGREEN,INE542W01017,1.5,Bonus 1:2
+2024-02-20,CHOICEIN,INE102B01014,2.0,Bonus 1:1
+2024-02-22,MASFIN,INE348L01012,3.0,Bonus 2:1
+2024-02-26,RPPL,INE760W01015,3.0,Bonus 2:1
+2024-02-27,DRCSYSTEMS,INE03RS01019,3.0,Bonus 2:1
+2024-02-28,FIEMIND,INE737H01014,2.0,Bonus 1:1
+2024-03-05,CGCL,INE180C01018,2.0,Bonus 1:1
+2024-03-05,CGCL,INE180C01018,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-03-07,MANORAMA,INE00VM01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-03-15,GAEL,INE036B01022,2.0,Bonus 1:1
+2024-03-15,MKPL,INE964W01013,3.0,Bonus 2:1
+2024-03-19,RAMASTEEL,INE230R01019,3.0,Bonus 2:1
+2024-03-20,ADVANIHOTR,INE199C01026,2.0,Bonus 1:1
+2024-03-20,NRL,INE0JM501013,1.5,Bonus 1:2
+2024-03-20,PAISALO,INE420C01042,2.0,Bonus 1:1
+2024-03-22,REFEX,INE056I01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-03-28,MONTEIL,INE740X01023,1.54545455,Bonus 6:11
+2024-03-28,MONTEIL,INE740X01023,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-03-28,PERSISTENT,INE262H01013,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-04-04,CUPID,INE509F01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-04-04,CUPID,INE509F01011,2.0,Bonus 1:1
+2024-04-05,BTML,INE0EEJ01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-04-18,SBGLP,INE05ST01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-04-23,ANUP,INE294Z01018,2.0,Bonus 1:1
+2024-04-24,BBL,INE464A01028,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-05-02,BHAGCHEM,INE414D01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 1/- Per Share
+2024-05-10,SONAMLTD,INE00LM01011,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-05-15,CANBK,INE476A01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-05-17,VARDMNPOLY,INE835A01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-05-24,BDL,INE171Z01018,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-05-24,GMBREW,INE075D01018,1.25,Bonus 1:4
+2024-05-24,INOXWIND,INE066P01011,4.0,Bonus 3:1
+2024-05-24,SDBL,INE480C01012,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2024-05-30,BALAXI,INE618N01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-05-31,DAVANGERE,INE179G01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-06-10,MOTILALOFS,INE338I01027,4.0,Bonus 3:1
+2024-06-14,KAMOPAINTS,INE0BTI01029,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2024-06-21,BPCL,INE029A01011,2.0,Bonus 1:1
+2024-06-21,HINDPETRO,INE094A01015,1.5,Bonus 1:2
+2024-06-21,PREMEXPLN,INE863B01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-06-27,AURIONPRO,INE132H01018,2.0,Bonus 1:1
+2024-06-27,SHAREINDIA,INE932X01018,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-06-28,AVONMORE,INE323B01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 1/- Per Share
+2024-07-02,OIL,INE274J01014,1.5,Bonus 1:2
+2024-07-03,GPTINFRA,INE390G01014,2.0,Bonus 1:1
+2024-07-05,REMSONSIND,INE474C01015,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-07-05,VERTOZ,INE188Y01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-07-05,VERTOZ,INE188Y01015,2.0,Bonus 1:1
+2024-07-10,PGEL,INE457L01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-07-16,MMFL,INE227C01017,2.0,Bonus 1:1
+2024-07-18,KPIGREEN,INE542W01017,2.0,Face Value Split (Sub-Division) - From Rs10/- Per Share To Rs 5/- Per Share
+2024-07-19,ELECON,INE205B01023,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-07-23,ALMONDZ,INE326B01027,6.0,Face Value Split (Sub-Division) - From Rs 6/- Per Share To Re 1/- Per Share
+2024-07-25,KSB,INE999A01015,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-08-09,AARTECH,INE01C001018,1.5,Bonus 1:2
+2024-08-09,AARTECH,INE01C001018,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-08-09,DJML,INE0B1K01014,3.0,Bonus 2:1
+2024-08-09,FILATFASH,INE185E01013,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2024-08-09,KAPSTON,INE542Z01010,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-08-09,RUSHIL,INE573K01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-08-09,SAKUMA,INE190H01016,5.0,Bonus 4:1
+2024-08-12,GRPLTD,INE137I01015,4.0,Bonus 3:1
+2024-08-13,EIHAHOTELS,INE276C01014,2.0,Bonus 1:1
+2024-08-23,CDSL,INE736A01011,2.0,Bonus 1:1
+2024-09-05,SAPPHIRE,INE806T01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-09-06,VSTIND,INE710A01016,11.0,Bonus 10:1
+2024-09-11,ANDHRAPAP,INE435A01028,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-09-12,BIGBLOC,INE412U01017,2.0,Bonus 1:1
+2024-09-12,VBL,INE200M01013,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2024-09-13,KIMS,INE967H01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-09-13,MONARCH,INE903D01011,2.0,Bonus 1:1
+2024-09-13,SPORTKING,INE885H01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-09-17,RPPL,INE760W01015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-09-19,NDL,INE875G01030,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-09-19,SAKSOFT,INE667G01015,1.25,Bonus 1:4
+2024-09-20,AXITA,INE02EZ01014,1.33333333,Bonus 1:3
+2024-09-20,MINDTECK,INE110B01017,1.25,Bonus 1:4
+2024-09-20,PHOENIXLTD,INE211B01039,2.0,Bonus 1:1
+2024-09-20,RITES,INE320J01015,2.0,Bonus 1:1
+2024-09-20,UEL,INE899L01030,1.25,Bonus 1:4
+2024-09-25,NDRAUTO,INE07OG01012,2.0,Bonus 1:1
+2024-09-27,SANGHVIMOV,INE989A01024,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-10-04,GPIL,INE177H01013,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2024-10-07,NBCC,INE095N01015,1.5,Bonus 1:2
+2024-10-08,POWERMECH,INE211R01019,2.0,Bonus 1:1
+2024-10-09,JINDALSAW,INE324A01024,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-10-15,VAISHALI,INE972X01014,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-10-15,VAISHALI,INE972X01014,2.0,Bonus 1:1
+2024-10-16,POCL,INE063E01046,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-10-18,HEGAM,INE545A01024,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-10-25,SUKHJITS,INE450E01011,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-10-28,DRREDDY,INE089A01023,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2024-10-28,RELIANCE,INE002A01018,2.0,Bonus 1:1
+2024-10-30,JASH,INE039O01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-11-05,PREMIERPOL,INE247401016,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2024-11-08,MOTISONS,INE0FRK01012,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-11-08,ROTO,INE535D01029,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-11-12,WEL,INE02WG01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-11-14,JTLIND,INE391J01024,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2024-11-25,SHAKTIPUMP,INE908D01010,6.0,Bonus 5:1
+2024-11-29,EASEMYTRIP,INE07O001018,2.0,Bonus 1:1
+2024-11-29,RPEL,INE912T01018,2.0,Bonus 1:1
+2024-12-03,DIACABS,INE989C01020,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-12-03,WIPRO,INE075A01022,2.0,Bonus 1:1
+2024-12-05,TARACHAND,INE555Z01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2024-12-10,GLOBAL,INE291W01011,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2024-12-10,SHRADHA,INE715Y01015,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2024-12-13,EXXARO,INE0GFE01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-12-16,PCJEWELLER,INE785M01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2024-12-16,SKYGOLD,INE01IU01018,10.0,Bonus 9:1
+2024-12-20,LINC,INE802B01019,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-12-20,LINC,INE802B01019,2.0,Bonus 1:1
+2024-12-27,HARDWYN,INE626Z01011,1.4,Bonus 2:5
+2024-12-27,MAZDOCK,INE249Z01012,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2024-12-27,NMDC,INE584A01023,3.0,Bonus 2:1
+2024-12-30,BANCOINDIA,INE213C01025,2.0,Bonus 1:1
+2025-01-01,SURYAROSNI,INE335A01012,2.0,Bonus 1:1
+2025-01-03,GARFIBRES,INE276A01018,5.0,Bonus 4:1
+2025-01-03,KPIGREEN,INE542W01017,1.5,Bonus 1:2
+2025-01-08,JAGSNPHARM,INE048B01027,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2025-01-08,KAMDHENU,INE390H01012,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-01-10,SHRIRAMFIN,INE721A01013,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-01-17,JAIBALAJI,INE091G01018,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-01-17,KITEX,INE602G01020,3.0,Bonus 2:1
+2025-01-20,NAVA,INE725A01022,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-01-28,MAZDA,INE885E01034,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-01-31,IGL,INE203G01019,2.0,Bonus 1:1
+2025-01-31,JBMA,INE927D01010,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-01-31,SENCO,INE602W01019,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-02-04,REDTAPE,INE0LXT01019,4.0,Bonus 3:1
+2025-02-06,KSOLVES,INE0D6I01015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-02-07,AGIIL,INE976R01017,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-02-07,RAMAPHO,INE809A01024,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-02-12,TTL,INE592B01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-02-14,TARIL,INE763I01026,2.0,Bonus 1:1
+2025-02-18,KOTHARIPRO,INE823A01017,2.0,Bonus 1:1
+2025-02-28,JINDWORLD,INE247D01013,5.0,Bonus 4:1
+2025-03-04,COASTCORP,INE377E01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-03-04,MGEL,INE0APB01016,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-03-05,ANANDRATHI,INE463V01026,2.0,Bonus 1:1
+2025-03-10,SBC,INE04AK01010,1.5,Bonus 1:2
+2025-03-11,IOLCP,INE485C01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-03-21,GREENLAM,INE544R01013,2.0,Bonus 1:1
+2025-04-04,DHARAN,INE278R01034,2.0,Bonus 1:1
+2025-04-17,AFIL,INE916Y01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-04-24,NAVKARURB,INE268H01036,2.5,Bonus 3:2
+2025-04-25,ACUTAAS,INE00FF01025,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-05-02,UNITEDPOLY,INE368U01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-05-07,NAUKRI,INE663F01024,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-05-09,NAVKARURB,INE268H01036,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-05-23,BSE,INE118H01025,3.0,Bonus 2:1
+2025-05-30,UEL,INE899L01030,1.68,Bonus 17:25
+2025-06-04,COFORGE,INE591G01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-06-10,VESUVIUS,INE386A01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-06-13,VIMTALABS,INE579C01029,2.0,Bonus 1:1
+2025-06-16,BAJFINANCE,INE296A01016,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-06-16,BAJFINANCE,INE296A01016,5.0,Bonus 4:1
+2025-06-23,VMART,INE665J01013,4.0,Bonus 3:1
+2025-06-25,VERTOZ,INE188Y01015,0.1,Consolidation Of Equity Shares From Re 1 Per Share To Rs 10 Per Share
+2025-07-04,CONCOR,INE111A01017,1.25,Bonus 1:4
+2025-07-04,IRISDOREME,INE01GN01017,2.0,Bonus 1:1
+2025-07-04,PARAS,INE045601015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-07-04,SHARDAMOTR,INE597I01010,2.0,Bonus 1:1
+2025-07-11,DYCL,INE600Y01019,2.0,Bonus 1:1
+2025-07-11,ROTO,INE535D01029,3.0,Bonus 2:1
+2025-07-15,ANUHPHR,INE489G01022,2.0,Bonus 1:1
+2025-07-16,ASHOKLEY,INE208A01029,2.0,Bonus 1:1
+2025-07-18,IFGLEXPOR,INE133Y01011,2.0,Bonus 1:1
+2025-07-18,INDOTHAI,INE337M01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-07-18,MOTHERSON,INE775A01035,1.5,Bonus 1:2
+2025-07-18,MSUMI,INE0FS801015,1.5,Bonus 1:2
+2025-07-25,KELLTONTEC,INE164B01022,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2025-08-08,NESTLEIND,INE239A01016,2.0,Bonus 1:1
+2025-08-12,INDIAGLYCO,INE560A01015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-08-14,VRLLOG,INE366I01010,2.0,Bonus 1:1
+2025-08-21,DEVIT,INE060X01018,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2025-08-25,AARON,INE721Z01010,2.0,Bonus 1:1
+2025-08-26,HDFCBANK,INE040A01018,2.0,Bonus 1:1
+2025-08-26,KARURVYSYA,INE036D01010,1.2,Bonus 1:5
+2025-08-29,STEELCAS,INE124E01020,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2025-09-01,PAVNAIND,INE07S101020,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-09-11,PATANJALI,INE619A01035,3.0,Bonus 2:1
+2025-09-12,FISCHER,INE771F01025,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-09-16,GODFRYPHLP,INE260B01010,3.0,Bonus 2:1
+2025-09-18,ZYDUSWELL,INE768C01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-09-19,TFCILTD,INE305A01015,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-09-22,ADANIPOWER,INE814H01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-09-22,SANDUMA,INE149K01016,3.0,Bonus 2:1
+2025-09-23,PIDILITIND,INE318A01026,2.0,Bonus 1:1
+2025-09-23,TIMETECHNO,INE508G01029,2.0,Bonus 1:1
+2025-09-26,NAZARA,INE418L01021,2.0,Bonus 1:1
+2025-09-26,NAZARA,INE418L01021,2.0,Face Value Split (Sub-Division) - From Rs 4/- Per Share To Rs 2/- Per Share
+2025-09-26,RMDRIP,INE219Y01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-10-03,SHILPAMED,INE790G01023,2.0,Bonus 1:1
+2025-10-03,SUMEETINDS,INE235C01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-10-06,SIGMA,INE0A0S01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-10-10,AGIIL,INE976R01017,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2025-10-10,LGHL,INE258Y01016,2.4,Bonus 7:5
+2025-10-10,UEL,INE899L01030,3.0,Bonus 2:1
+2025-10-13,UNIVASTU,INE562X01013,3.0,Bonus 2:1
+2025-10-14,GOKULAGRO,INE314T01025,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-10-14,TATAINVEST,INE672A01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-10-17,ABINFRA,INE00YB01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-10-17,ROLEXRINGS,INE645S01016,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-10-30,GEEKAYWIRE,INE669X01016,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-10-31,FCL,INE045J01018,5.0,Bonus 4:1
+2025-10-31,FCL,INE045J01018,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2025-11-03,BEML,INE258A01016,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-11-14,SMCGLOBAL,INE103C01036,2.0,Bonus 1:1
+2025-11-14,WEBELSOLAR,INE855C01015,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-11-26,HDFCAMC,INE127D01025,2.0,Bonus 1:1
+2025-11-27,SIKKO,INE112X01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2025-11-28,THYROCARE,INE594H01019,3.0,Bonus 2:1
+2025-12-05,CAMS,INE596I01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-12-08,SIKKO,INE112X01017,2.0,Bonus 1:1
+2025-12-12,BECTORFOOD,INE495P01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-12-12,BHARATRAS,INE838B01013,2.0,Bonus 1:1
+2025-12-12,BHARATRAS,INE838B01013,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-12-15,MONEYBOXX,INE296Q01012,2.0,Bonus 1:1
+2025-12-19,LALPATHLAB,INE600L01024,2.0,Bonus 1:1
+2025-12-22,KMEW,INE0CJD01011,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2025-12-24,GRMOVER,INE192H01020,3.0,Bonus 2:1
+2025-12-26,NUVAMA,INE531F01015,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2025-12-26,RAMRAT,INE207E01023,2.0,Bonus 1:1
+2026-01-02,MCX,INE745G01035,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-01-05,ORIENTTECH,INE0PPK01015,1.1,Bonus 1:10
+2026-01-12,SKMEGGPROD,INE411D01015,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2026-01-13,AIIL,INE206F01022,5.0,Bonus 4:1
+2026-01-14,AJMERA,INE298G01027,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-01-14,KOTAKBANK,INE237A01010,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2026-01-16,BESTAGRO,INE052T01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-01-16,BESTAGRO,INE052T01013,1.5,Bonus 1:2
+2026-02-13,AXITA,INE02EZ01014,1.1,Bonus 1:10
+2026-02-13,DELPHIFX,INE726L01019,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-02-13,DELPHIFX,INE726L01019,3.0,Bonus 2:1
+2026-02-26,ANGELONE,INE732I01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-02-27,INFOBEAN,INE344S01016,4.0,Bonus 3:1
+2026-03-02,VGL,INE273D01019,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2026-03-05,AQYLON,INE416A01044,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-03-06,KAPSTON,INE542Z01010,1.5,Bonus 1:2
+2026-03-06,SILVERTUC,INE625X01018,2.0,Bonus 1:1
+2026-03-06,SILVERTUC,INE625X01018,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-03-09,CUPID,INE509F01011,5.0,Bonus 4:1
+2026-03-13,ECLERX,INE738I01010,2.0,Bonus 1:1
+2026-03-20,METROPOLIS,INE112L01020,4.0,Bonus 3:1
+2026-03-24,KILITCH,INE729D01010,2.0,Bonus 1:1
+2026-03-25,V2RETAIL,INE945H01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-03-27,HIRECT,INE835D01023,2.0,Bonus 1:1
+2026-03-30,IRB,INE821I01014,2.0,Bonus 1:1
+2026-04-02,RNBDENIMS,INE012Q01021,1.5,Bonus 1:2
+2026-04-02,RNBDENIMS,INE012Q01021,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2026-04-10,RMDRIP,INE219Y01018,1.71428571,Bonus 5:7
+2026-04-17,PASHUPATI,INE124Y01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-04-24,AHCL,INE0Y8W01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-04-24,AHCL,INE0Y8W01017,2.0,Bonus 1:1
+2026-05-05,AVROIND,INE652Z01017,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-05-29,LEMERITE,INE0G1L01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-05-29,LICI,INE0J1Y01017,2.0,Bonus 1:1
+2026-06-03,ANANDRATHI,INE463V01026,2.0,Bonus 1:1
+2026-06-04,TRENT,INE849A01012,1.5,Bonus 1:2
+2026-06-05,E2E,INE255Z01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-06-12,CUB,INE491A01021,1.33333333,Bonus 1:3
+2026-06-17,BRIGADE,INE791I01019,1.33333333,Bonus 1:3
+2026-06-19,DBEIL,INE0OPA01019,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-06-24,KOTYARK,INE0J0B01017,11.0,Bonus 10:1
+2026-06-24,ZFCVINDIA,INE342J01019,6.0,Bonus 5:1
+2026-07-03,KRISHANA,INE506W01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-07-03,MBAPL,INE900L01010,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-07-10,GOLDIAM,INE025B01017,1.33333333,Bonus 1:3
+2026-07-10,MWL,INE0JYY01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-07-21,POCL,INE063E01046,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
+2026-07-24,JLHL,INE682M01012,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-07-28,HARDWYN,INE626Z01011,1.4,Bonus 2:5
+2026-07-31,NARMADA,INE117Z01011,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2026-08-05,TEMBO,INE869Y01010,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-08-18,KIRLPNU,INE811A01020,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2026-08-21,GOODLUCK,INE127I01024,3.0,Bonus 2:1
+2026-08-24,TDPOWERSYS,INE419M01019,2.0,Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share
+2026-08-25,CORDELIA,INE0LZF01013,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-09-04,TCC,INE887D01016,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-09-11,PGIL,INE940H01014,2.0,Bonus 1:1
+2026-09-22,TAALTECH,INE524T01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-09-28,AASTHA,INE2FMX01012,2.0,Bonus 1:1
+2026-10-06,BLSE,INE0NLT01010,2.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share
+2026-10-08,BUILDPRO,INE24OJ01011,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-10-09,MOLDTECH,INE835B01035,2.0,Bonus 1:1
+2026-10-09,MOLDTKPAC,INE893J01011,2.0,Bonus 1:1
+2026-10-16,BANSALWIRE,INE0B9K01025,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2026-10-22,JSWDULUX,INE133A01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-10-23,AZADIND,INE566M01017,5.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share
+2026-11-04,CONCORDBIO,INE338H01029,2.0,Bonus 1:1
+2026-11-05,GNRL,INE207H01018,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-11-06,KMEW,INE0CJD01011,5.0,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share
+2026-11-13,PASHUPATI,INE124Y01010,2.5,Bonus 3:2
+2026-11-16,BNAGROCHEM,INE00HZ01011,10.0,Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share
+2026-11-27,VGL,INE273D01019,2.5,Face Value Split (Sub-Division) - From Rs 5/- Per Share To Rs 2/- Per Share
