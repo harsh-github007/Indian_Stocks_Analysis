@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import {replay,yearly} from './dashboard/model.mjs'
 const data=JSON.parse(readFileSync('results/curves.json'))
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.00001,a+' vs '+b)
@@ -110,4 +110,15 @@ test('future observations cannot affect training weights',()=>{
  assert.deepEqual(first.models.map(m=>m.w),second.models.map(m=>m.w))
  near(first.models[2].observed,.31765885)
  assert.ok(Math.max(...first.models[2].w)<=.35000001)
+})
+test('scripts contain no machine-specific paths',()=>{
+ const files=readdirSync('scripts',{recursive:true}).filter(f=>/\.(py|sh)$/.test(f))
+ assert.ok(files.length>60)
+ for(const f of files)assert.doesNotMatch(readFileSync('scripts/'+f,'utf8'),/['"= (](\/tmp|\/mnt|\/home|\/Users|\/root)\//,f)
+})
+test('corrected curves cover the published months and share the benchmark',()=>{
+ const c=JSON.parse(readFileSync('results/corrected/curves.json'))
+ assert.deepEqual(c.labels,data.labels)
+ assert.deepEqual(c.NIFTY,data.NIFTY)
+ assert.equal((replay(c,'A','','z').annual*100).toFixed(2),'26.31')
 })
