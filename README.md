@@ -2,6 +2,8 @@
 
 The dashboard compares three portfolios with the Nifty 50 index. The study contains 129 monthly returns from February 2016 through October 2026. The stock rankings use a separate snapshot from 27 November 2026.
 
+[Website](https://www.harsh-raj.com/) · [Case study](https://www.harsh-raj.com/#projects) · [Run the dashboard](#quick-start) · [Script guide](scripts/README.md)
+
 ![Performance chart for the momentum portfolio and the Nifty 50 index](docs/performance.png)
 
 ## Quick start
