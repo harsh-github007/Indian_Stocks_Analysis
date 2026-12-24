@@ -16,15 +16,15 @@ for(const key of ['A','B','EW','NIFTY'])test(key+' reconciles with the saved cur
 })
 test('calendar split preserves wealth',()=>{
  const first=replay(data,'A','','2021'),last=replay(data,'A','2021','z')
- near(first.annual,.141323)
- near(last.annual,.236336)
+ near(first.annual,.161619)
+ near(last.annual,.355509)
  near(first.wealth*last.wealth,data.A.at(-1))
 })
 test('stress retains elapsed time',()=>{
  const r=replay(data,'A','','z',10)
  assert.equal(r.removed.length,10)
  assert.equal(r.rows.length,129)
- assert.equal((r.annual*100).toFixed(2),"5.55")
+ assert.equal((r.annual*100).toFixed(2),"11.48")
 })
 test('first month can set the worst loss',()=>{
  const r=replay({labels:['a','b'],A:[.7,.8]},'A','','z')
@@ -37,17 +37,17 @@ const selected=Object.keys(research.records).slice(0,5)
 const [a,b]=['A','NIFTY'].map(k=>replay(data,k,'','z'))
 const [x,y]=[a,b].map(s=>s.rows.map(r=>r.ret))
 test('Newey–West estimates match independent matrix calculation',()=>{
- for(const [lag,se] of [[0,.00541505161],[3,.00639635802],[6,.00672586728],[12,.00648774430]]){
+ for(const [lag,se] of [[0,.00526661131],[3,.00628912786],[6,.00676965457],[12,.00702738914]]){
   const r=marketModel(x,y,0,lag)
-  near(r.beta,.4095807);near(r.alpha,.01257027)
+  near(r.beta,.3605423);near(r.alpha,.01784931)
   assert.ok(Math.abs(r.se-se)<1e-10)
  }
- assert.ok(marketModel(x,y,0,3).low>0 && marketModel(x,y,0,6).low<0)
+ for(const lag of [0,3,6,12])assert.ok(marketModel(x,y,0,lag).low>0)
  assert.equal(marketModel(x,y.map(()=>0)),null)
 })
 test('historical tail and sample volatility',()=>{
  const r=diagnostics(x,y,0)
- near(r.risk,.21302243);near(r.es,.11593892)
+ near(r.risk,.20630541);near(r.es,.11275500)
  assert.equal(r.n,7)
  assert.deepEqual(tail([-.2,-.1,0,.1],.5),{n:2,var:.1,es:.15000000000000002})
 })
@@ -108,7 +108,7 @@ test('future observations cannot affect training weights',()=>{
  o.observations.at(-1).row[0]=.9
  const second=holdout(o.observations)
  assert.deepEqual(first.models.map(m=>m.w),second.models.map(m=>m.w))
- near(first.models[2].observed,.31765885)
+ near(first.models[2].observed,.25560188)
  assert.ok(Math.max(...first.models[2].w)<=.35000001)
 })
 test('scripts contain no machine-specific paths',()=>{
@@ -116,9 +116,14 @@ test('scripts contain no machine-specific paths',()=>{
  assert.ok(files.length>60)
  for(const f of files)assert.doesNotMatch(readFileSync('scripts/'+f,'utf8'),/['"= (](\/tmp|\/mnt|\/home|\/Users|\/root)\//,f)
 })
-test('corrected curves cover the published months and share the benchmark',()=>{
- const c=JSON.parse(readFileSync('results/corrected/curves.json'))
- assert.deepEqual(c.labels,data.labels)
- assert.deepEqual(c.NIFTY,data.NIFTY)
- assert.equal((replay(c,'A','','z').annual*100).toFixed(2),'26.31')
+test('corrected results keep the months and benchmark of the original study',()=>{
+ const original=JSON.parse(readFileSync('results/original/curves.json'))
+ assert.deepEqual(data.labels,original.labels)
+ assert.deepEqual(data.NIFTY,original.NIFTY)
+ assert.equal((replay(data,'A','','z').annual*100).toFixed(2),'26.31')
+ assert.equal((replay(original,'A','','z').annual*100).toFixed(2),'19.19')
+})
+test('ranking prices contain no unadjusted splits',()=>{
+ for(const [symbol,{closes}] of Object.entries(research.records))
+  closes.forEach((close,i)=>{if(i&&close&&closes[i-1])assert.ok(close/closes[i-1]>.6,symbol)})
 })

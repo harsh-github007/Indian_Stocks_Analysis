@@ -2,29 +2,40 @@
 import csv
 import gzip
 import json
+import sys
 from pathlib import Path
 from shutil import copyfile
 
 root = Path(__file__).resolve().parent
+sys.path.append(str(root / 'scripts'))
+import splits  # noqa: E402
 for name in ('curves.json', 'shortlist.json'):
     copyfile(root / 'results' / name, root / 'dashboard' / name)
 
 # Use observed prices only. An absent close must never become a zero return.
 
 snapshot = json.loads((root / 'results/shortlist.json').read_text())
+dates, series = set(), {}
+
+
+def daily():
+    for year in (2025, 2026):
+        with gzip.open(root / f'dataset/nse_daily/{year}.csv.gz', 'rt') as source:
+            for row in csv.DictReader(source):
+                if row['date'] <= snapshot['date']:
+                    dates.add(row['date'])
+                    yield row
+
+
+# Correct splits and bonus issues, then join each share to its earlier symbols.
+for row, close in splits.correct(daily(), splits.load(), []):
+    if close > 0:
+        series.setdefault(row['symbol'], {})[row['date']] = close
+name, scale = splits.join({s: list(v.values())[-1] for s, v in series.items()})
 prices = {r['sym']: {} for r in snapshot['list']}
-dates = set()
-for year in (2025, 2026):
-    with gzip.open(root / f'dataset/nse_daily/{year}.csv.gz', 'rt') as source:
-        rows = csv.reader(source)
-        next(rows)
-        for row in rows:
-            date, symbol = row[:2]
-            if date > snapshot['date']:
-                continue
-            dates.add(date)
-            if symbol in prices and row[-1] and float(row[-1]) > 0:
-                prices[symbol][date] = float(row[-1])
+for symbol, values in series.items():
+    if name[symbol] in prices:
+        prices[name[symbol]].update({d: round(v * scale[symbol], 4) for d, v in values.items()})
 
 dates = sorted(dates)[-253:]
 assert len(dates) == 253 and dates[-1] == snapshot['date']

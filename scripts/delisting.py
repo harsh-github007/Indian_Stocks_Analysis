@@ -1,6 +1,6 @@
 """How much do vanished shares matter to the momentum result?
 
-The published backtest values a share that stops trading at its last price. This
+The backtest values a share that stops trading at its last price. This
 script lists those holdings, then applies a loss to every one of them.
 Run it once on the default arrays and once on the --join-renames arrays.
 Run: python3 scripts/delisting.py   (writes work/delisting.json)

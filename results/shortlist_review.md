@@ -1,5 +1,7 @@
 # Shortlist review, 28 Nov 2026
 
+**This review uses the [original ranking](original/shortlist.json).** The [corrected ranking](shortlist.json) adds CUPID, SIGMAADV, ANANDRATHI, KMEW, MBAPL and KRISHANA. This review does not cover them.
+
 These are hand checks on the shortlisted names that pass the numbers check (profit > 0, sales up at least 15% last year, debt/equity at most 1.5), taken in model-rank order. They cover three questions:
 
 - **Business:** does the company have something hard to copy (a niche, a technology, scale)?
