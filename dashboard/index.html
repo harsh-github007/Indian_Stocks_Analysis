@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NSE Momentum · Indian equities</title><link rel="stylesheet" href="style.css">
+<title>NSE Momentum · Indian equities</title>
+<meta name="description" content="A 129-month backtest of a momentum strategy on Indian shares. Compare it with the Nifty 50, remove its best months and measure the risk of a basket.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NSE Momentum: does buying India’s strongest shares beat the Nifty 50?">
+<meta property="og:description" content="A 129-month backtest on corrected exchange prices, with risk tests, rankings and a basket tool.">
+<meta property="og:url" content="https://nse-momentum-hr.vercel.app/">
+<meta property="og:image" content="https://nse-momentum-hr.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2535">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5 -4 45 42%27%3E%3Crect x=%27-5%27 y=%27-4%27 width=%2745%27 height=%2742%27 rx=%279%27 fill=%27%231b2535%27/%3E%3Cpath fill=%27%23ff995f%27 d=%27M0 28L11 6H18L7 28ZM10 28L21 6H28L17 28ZM20 28L30 8L34 16L28 28Z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 <header><strong><svg width="35" height="34" viewBox="0 0 35 34" fill="currentColor"><path d="M0 28L11 6H18L7 28ZM10 28L21 6H28L17 28ZM20 28L30 8L34 16L28 28Z"/></svg>NSE <em>Momentum</em></strong>
 <nav><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stress">Stress test</a><a href="#ranks">Rankings</a><a href="#basket">Basket</a><a href="#method">Method</a></nav><button id="export" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg> Export CSV</button></header>
 <div id="controls"><span>India · Monthly backtest · Feb 2016 – Oct 2026</span>
@@ -68,4 +79,5 @@
 <h2>What the curves measure</h2><p>The strategy uses next-session prices. Nifty uses month-end closes. The same monthly labels apply to both. Entry and exit dates can differ. Drawdown uses monthly observations and can miss deeper losses within the month.</p>
 <p>All charts use the stored historical curves. The first return starts from one unit. The dashboard resets wealth and its peak at the start of each period. Annualized growth uses 12 periods per year.</p>
 <p>The November rankings are a separate snapshot. Restated company results can introduce hindsight. There is no live data feed or order execution.</p></section></main>
+<footer><span>Research by <a href="https://www.harsh-raj.com/">Harsh Raj</a></span><span>Historical backtest. It is not investment advice.</span><a href="https://github.com/harsh-github007/Indian_Stocks_Analysis">Source code ↗</a></footer>
 <script type="module" src="app.mjs"></script></html>
