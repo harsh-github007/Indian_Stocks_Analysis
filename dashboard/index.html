@@ -1,83 +1,226 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NSE Momentum · Indian equities</title>
-<meta name="description" content="A 129-month backtest of a momentum strategy on Indian shares. Compare it with the Nifty 50, remove its best months and measure the risk of a basket.">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSE Momentum, a backtest by Harsh Raj</title>
+<meta name="description" content="A 129-month backtest of a momentum strategy on Indian shares. See the growth against the Nifty 50, then take out the best months and watch the lead go.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NSE Momentum: does buying India’s strongest shares beat the Nifty 50?">
-<meta property="og:description" content="A 129-month backtest on corrected exchange prices, with risk tests, rankings and a basket tool.">
+<meta property="og:title" content="NSE Momentum: it beat the Nifty 50, until you take out 11 months">
+<meta property="og:description" content="A 129-month backtest on corrected exchange prices, with the months that made the lead marked in yellow.">
 <meta property="og:url" content="https://nse-momentum-hr.vercel.app/">
 <meta property="og:image" content="https://nse-momentum-hr.vercel.app/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b2535">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5 -4 45 42%27%3E%3Crect x=%27-5%27 y=%27-4%27 width=%2745%27 height=%2742%27 rx=%279%27 fill=%27%231b2535%27/%3E%3Cpath fill=%27%23ff995f%27 d=%27M0 28L11 6H18L7 28ZM10 28L21 6H28L17 28ZM20 28L30 8L34 16L28 28Z%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<header><strong><svg width="35" height="34" viewBox="0 0 35 34" fill="currentColor"><path d="M0 28L11 6H18L7 28ZM10 28L21 6H28L17 28ZM20 28L30 8L34 16L28 28Z"/></svg>NSE <em>Momentum</em></strong>
-<nav><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stress">Stress test</a><a href="#ranks">Rankings</a><a href="#basket">Basket</a><a href="#method">Method</a></nav><button id="export" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg> Export CSV</button></header>
-<div id="controls"><span>India · Monthly backtest · Feb 2016 – Oct 2026</span>
-<select id="strategy" aria-label="Strategy"><option value="A">Momentum · top 20</option><option value="B">Momentum + fundamentals</option><option value="EW">Liquid shares · equal weight</option></select>
-<select id="period" aria-label="Period"><option>Full period</option><option>2016–2020</option><option>2021–2026</option><option>Last 36 months</option><option>Last 12 months</option></select></div>
-<p id="status" role="status">Loading historical results…</p>
-<main hidden>
-<section id="performance"><h1>Did momentum beat the Nifty 50?</h1><p id="story"></p><div class="statline" id="metrics"></div>
-<div class="spread"><article><div class="row"><h2 id="title">Growth of ₹1 lakh</h2><button id="mode">Show drawdown</button></div>
-<div class="legend"><span id="label"></span><span>Nifty 50</span></div>
-<div id="plot"></div>
-<label class="inspect">Inspect month <input type="range" id="month" min="0" value="0"></label></article>
-<aside><h2 id="date"></h2><div class="statline" id="detail"></div><p id="difference"></p></aside></div>
 
-<div class="row"><h2>Calendar returns</h2><a href="#risk">Risk</a><a href="#stress">Remove the best months ↗</a></div><small>Each row includes only the months in the selected period.</small>
-<div id="years" class="scroll"></div></section>
-<section id="risk" hidden><h1>Risk &amp; consistency</h1>
-<p id="riskStory"></p>
-<div class="spread"><article><div class="row"><h2>Rolling performance vs. Nifty</h2><select id="window" aria-label="Rolling period"><option value="6">6 months</option><option selected value="12">12 months</option><option value="36">36 months</option><option value="60">60 months</option></select></div>
-<div id="rolling"></div><small>Annualized difference in percentage points. Orange shows outperformance. Blue shows underperformance.</small>
-<label class="inspect">Inspect window <input id="windowEnd" type="range" min="0"></label><p id="readout"></p></article>
-<aside><h2>Window results</h2><div id="ranges" class="statline"></div></aside></div>
-<div class="row"><h2>Risk-adjusted returns</h2><label>Annual cash rate (%) <input id="rf" type="number" min="0" max="25" step=".25" value="0"></label></div>
-<div class="scroll" id="ratios"></div><p id="tailNote"></p>
-<div class="row"><h2>Market-adjusted return</h2><select id="lags" aria-label="Newey-West lags"><option value="0">0 lags</option><option value="3" selected>3 lags</option><option value="6">6 lags</option><option value="12">12 lags</option></select></div>
-<div id="factor" class="statline"></div><p id="inference"></p><details id="robust"><summary>Compare all lag assumptions</summary><div class="scroll" id="robustTable"></div></details>
-<div class="row"><h2>Sampling uncertainty</h2><select id="block" aria-label="Bootstrap block"><option value="1">Single months</option><option value="3">3-month blocks</option><option selected value="6">6-month blocks</option><option value="12">12-month blocks</option></select></div>
-<div id="interval" class="statline"></div><p id="confidence"></p>
-<h2>Deepest declines</h2><div class="scroll" id="declines"></div></section>
-<section id="basket" hidden><h1>Basket analytics</h1>
-<p>27 Nov 2026 · Historical risk for up to ten shares.</p>
-<div class="desk"><div class="row"><select id="add" aria-label="Add share"></select><select id="weight" aria-label="Weighting"><option value="equal">Equal weight</option><option value="inverse">Inverse volatility</option></select>
-<select id="horizon" aria-label="Risk horizon"><option value="252">252 sessions</option><option value="126">126 sessions</option><option value="63">63 sessions</option></select> <button id="restore">Reset basket</button></div>
-<div id="holdings"></div></div><div class="statline" id="portfolio"></div><div class="allocationBox">
-<div class="row"><h2>Risk contribution</h2><select id="lens" aria-label="Chart measure"><option value="weight">Capital weight</option><option selected value="contribution">Variance share</option></select></div>
-<div class="allocationBody"><div id="allocation"></div><div class="scroll" id="drivers"></div></div>
-<small id="signed" hidden>The chart shows capital weights because a variance share is negative or unavailable.</small>
-<p id="sample"></p></div>
-<div class="row"><h2>Do the weights hold up?</h2><label>Covariance shrinkage <select id="shrink"><option value="0">0%</option><option value=".25" selected>25%</option><option value=".5">50%</option><option value="1">100%</option></select></label></div>
-<p id="training"></p><div class="scroll" id="validation"></div><details><summary>Inspect weights and export the comparison</summary><div id="weights" class="scroll"></div><button id="weightCSV">Export weights ↓</button></details>
-<p id="validationNote"></p>
-<h2>Daily return correlations</h2><div class="scroll" id="matrix"></div>
-<h2>Worst observed sessions</h2><div class="scroll" id="losses"></div>
-<p>Weights use the same sample as the risk estimates. This is a retrospective comparison of the selected names. It does not model past investable performance.</p></section>
-<section id="stress" hidden><h1>Return sensitivity</h1><p id="stressText"></p>
-<div class="spread"><article><h2>Annualized return</h2><div id="bars"></div></article>
-<aside><label>Best months set to zero <output id="count"></output><input id="skip" type="range" min="0" max="10" value="5"></label>
-<div id="impact" class="statline"></div></aside></div>
-<h2>Months removed from the strategy</h2><p>The benchmark stays unchanged. All months count toward elapsed time. The test uses hindsight and does not simulate a trading rule.</p><div id="excluded" class="scroll"></div></section>
-<section id="ranks" hidden><h1>Momentum rankings</h1><p>27 November 2026 · Historical screen of 40 NSE shares. These ranks do not identify actual portfolio holdings.</p>
-<div class="row"><input type="search" id="search" placeholder="Search symbol" aria-label="Search symbol"><select id="sort" aria-label="Rank order"><option value="rank">Momentum rank</option><option value="vol">Lowest volatility</option><option value="turnover_cr">Highest turnover</option><option value="off_high">Closest to high</option></select><span id="found"></span></div>
-<div id="company"></div><div class="scroll" id="list"></div><small>Momentum excludes the latest 21 sessions. Turnover is the 60-session median in ₹ crore. Volatility is annualized.</small></section>
-<section id="method" hidden><h1>Research method</h1>
-<h2>Selection and exits</h2><p>The main screen excludes ETFs. It requires a price of at least ₹20 and median daily turnover of at least ₹5 crore over 60 sessions. The model divides the return from 252 to 21 sessions ago by annualized volatility.</p>
-<p>The model retains positions in the top 40 and fills vacancies from the highest ranks. It targets 20 equal positions. When Nifty closes below its 200-session average, the model holds cash.</p>
-<h2>Comparisons</h2><p>The fundamentals variant uses a ₹1 crore threshold, sales growth of at least 15%, positive profit and debt to equity at or below 1.5. The equal-weight series has no trend filter or trading cost. Both momentum series deduct 0.6% of portfolio turnover.</p>
-<h2>Risk calculations</h2><p>Rolling windows overlap. A six-month window annualizes six observed returns. Volatility and tracking error use sample standard deviation times √12. Sharpe and Sortino subtract the monthly equivalent of the selected cash rate. Sortino uses the root mean square of negative excess returns across all months.</p>
-<p>Beta divides covariance with Nifty by Nifty variance. The information ratio divides mean monthly active return by its standard deviation and multiplies by √12. The bootstrap draws paired circular blocks with replacement, using a fixed seed and 2,000 samples. It cannot correct for strategy selection or timing bias.</p>
-<p>Historical 95% value at risk (VaR) is the last loss in the worst 5% of observations, rounded up to a whole observation count. Expected shortfall (ES) averages those losses. Positive values indicate losses. A dash indicates that the ratio cannot be calculated.</p>
-<h2>Market regression</h2><p>Monthly strategy excess return = α + β × Nifty excess return + residual. The intercept α is arithmetic and monthly. The approximate 95% interval uses ±1.96 Newey–West standard errors with Bartlett weights and an n/(n−2) correction. This model accounts for one market factor only. It cannot isolate skill or remove selection bias.</p>
-<h2>Weight validation</h2><p>The first two thirds of aligned sessions set the weights. The last third measures risk with constant weights. Minimum variance minimizes wᵀΣw with nonnegative weights that sum to one. The cap is the greater of 35% and 1/N. Shrinkage multiplies off-diagonal covariances by one minus the selected fraction. Effective holdings equal 1/Σw². Only minimum variance uses the cap and shrinkage.</p>
-<p>The stock list was known at the end of the sample. Testing on later days separates weight estimation from evaluation, but cannot remove hindsight in stock selection. The calculation excludes costs and taxes.</p>
-<h2>Basket construction</h2><p>Only adjacent sessions with adjusted closes for every selected share enter the estimate. Daily volatility uses √252. Weights are constant within the sample. Inverse volatility weights are proportional to the reciprocal of each daily standard deviation. Each variance share equals weight times covariance with the basket divided by basket variance. A negative share offsets risk.</p>
-<h2>Price correction</h2><p>The exchange files leave the previous close unadjusted when a share splits or issues a bonus. The study applies the ratio from each NSE notice and joins the price history of renamed shares. It restores the closes of twelve weekend sessions that the download skipped. For 89 demergers, rights issues and special dividends, the return on the ex-date starts from the opening price. The original curves are in the repository under results/original.</p>
-<h2>What the curves measure</h2><p>The strategy uses next-session prices. Nifty uses month-end closes. The same monthly labels apply to both. Entry and exit dates can differ. Drawdown uses monthly observations and can miss deeper losses within the month.</p>
-<p>All charts use the stored historical curves. The first return starts from one unit. The dashboard resets wealth and its peak at the start of each period. Annualized growth uses 12 periods per year.</p>
-<p>The November rankings are a separate snapshot. Restated company results can introduce hindsight. There is no live data feed or order execution.</p></section></main>
-<footer><span>Research by <a href="https://www.harsh-raj.com/">Harsh Raj</a></span><span>Historical backtest. It is not investment advice.</span><a href="https://github.com/harsh-github007/Indian_Stocks_Analysis">Source code ↗</a></footer>
-<script type="module" src="app.mjs"></script></html>
+<header>
+  <p class="name"><a href="#performance">NSE Momentum</a> <span>by <a href="https://www.harsh-raj.com/">Harsh Raj</a></span></p>
+  <nav aria-label="Pages">
+    <a href="#performance">Result</a>
+    <a href="#risk">Risk</a>
+    <a href="#ranks">Rankings</a>
+    <a href="#basket">Basket</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<p id="status" role="status">Loading the results…</p>
+<noscript>These pages need JavaScript to draw the results. The main figures are also in the <a href="https://github.com/harsh-github007/Indian_Stocks_Analysis#results">README on GitHub</a>.</noscript>
+
+<main hidden>
+<p id="choose">Show
+  <select id="strategy" aria-label="Strategy">
+    <option value="A">momentum, 20 shares</option>
+    <option value="B">momentum with fundamentals</option>
+    <option value="EW">every liquid share equally</option>
+  </select>
+  over
+  <select id="period" aria-label="Period">
+    <option value="full">all 129 months</option>
+    <option value="early">2016 to 2020</option>
+    <option value="late">2021 to 2026</option>
+    <option value="three">the last 36 months</option>
+    <option value="one">the last 12 months</option>
+  </select>
+</p>
+
+<section data-page="performance">
+  <h1 id="headline"></h1>
+  <p class="lead" id="story"></p>
+  <div class="slot"></div>
+
+  <div class="exhibit" id="exhibit">
+    <figure>
+      <figcaption><h2>What ₹1 lakh became</h2><p id="key"></p></figcaption>
+      <dl id="ends"></dl>
+      <div id="plot"></div>
+      <input type="range" id="month" min="0" value="0" aria-label="Month to read">
+      <p class="reading" id="reading"></p>
+    </figure>
+
+    <div id="taking">
+      <h2>Take out the best months</h2>
+      <p id="left" aria-live="polite"></p>
+      <div class="ladder">
+        <p id="indexMark"></p>
+        <div id="best" role="radiogroup" aria-label="Best months taken out"></div>
+      </div>
+      <button class="solid" id="takeAll"></button>
+      <p class="note">The bars show growth a year. A month taken out counts as zero, and the index keeps all of its months. This is a stress test in hindsight, not a trading rule.</p>
+    </div>
+  </div>
+
+  <h2>Every month of
+    <select id="view" aria-label="Series in the table">
+      <option value="own">the strategy</option>
+      <option value="index">the Nifty 50</option>
+      <option value="gap">the gap between them</option>
+    </select>, in %
+  </h2>
+  <div class="scroll" id="months"></div>
+  <p class="note">Losses are in red. “Cash” marks a month spent wholly out of the market. The gap is in percentage points.
+    <button class="link csv">Download the monthly figures (CSV)</button></p>
+</section>
+
+<section data-page="risk" hidden>
+  <h1 id="riskHead"></h1>
+  <p class="lead" id="riskStory"></p>
+  <div class="slot"></div>
+
+  <figure>
+    <figcaption><h2>Gap to the Nifty 50 over every
+      <select id="window" aria-label="Length of each stretch">
+        <option value="6">6 months</option>
+        <option value="12" selected>12 months</option>
+        <option value="36">3 years</option>
+        <option value="60">5 years</option>
+      </select></h2>
+      <p>Points a year. Red is behind the index.</p></figcaption>
+    <div id="rolling"></div>
+    <input type="range" id="windowEnd" min="0" value="0" aria-label="Stretch to read">
+    <p class="reading" id="gapReading"></p>
+  </figure>
+
+  <h2>Return for the risk taken</h2>
+  <p>Assume that cash earns <input id="rf" type="number" min="0" max="25" step=".25" value="0" aria-label="Cash rate, % a year">% a year. This changes the Sharpe and Sortino ratios.</p>
+  <div class="scroll wide" id="ratios"></div>
+
+  <h2>Could the lead be luck?</h2>
+  <p id="tooShort" hidden>These two checks need at least 36 months. Pick a longer period above.</p>
+  <div class="pair-up" id="luckTables">
+    <div>
+      <h3>Redraw the months 2,000 times</h3>
+      <p>Each draw picks the same number of months at random, in blocks, and measures the lead again in points a year. The bars span the middle 95% of the draws.</p>
+      <div id="draws"></div>
+      <p class="note" id="drawsNote"></p>
+    </div>
+    <div>
+      <h3>Take away the market’s part</h3>
+      <p id="alphaStory"></p>
+      <div id="alpha"></div>
+      <p class="note" id="alphaNote"></p>
+    </div>
+  </div>
+
+  <h2>The deepest falls</h2>
+  <div class="scroll" id="declines"></div>
+  <p class="note">Measured at month-ends, so a fall inside a month can be deeper.
+    <button class="link csv">Download the gaps (CSV)</button></p>
+</section>
+
+<section data-page="ranks" hidden>
+  <h1>The 40 strongest shares on 27 November 2026</h1>
+  <p class="lead">The score is the return from 252 to 21 sessions ago, divided by volatility. The model buys only from the first 20, and keeps a share until it drops below 40th. This is one day’s ranking, not a list of what the model held.</p>
+  <p class="tools"><input type="search" id="search" placeholder="Find a share" aria-label="Find a share"> <span id="found" role="status"></span></p>
+  <div class="scroll" id="list"></div>
+  <p class="note">Select a share for its accounts and owners, or a heading to sort. “Traded a day” is the median of 60 sessions, and 1 crore is 10 million.
+    <button class="link csv">Download the ranking (CSV)</button></p>
+</section>
+
+<section data-page="basket" hidden>
+  <h1 id="basketHead"></h1>
+  <p class="lead" id="basketStory"></p>
+  <p class="tools">Weight the shares
+    <select id="weight" aria-label="Weights"><option value="equal">equally</option><option value="inverse">by inverse volatility</option></select>
+    and measure them over
+    <select id="horizon" aria-label="Sessions measured"><option value="252">252 sessions</option><option value="126">126 sessions</option><option value="63">63 sessions</option></select>.
+  </p>
+  <div class="scroll" id="holdings"></div>
+  <p class="tools"><select id="add" aria-label="Add a share"></select> <button class="link" id="restore">Start again with the top five</button></p>
+
+  <h2>Which weights held up later?</h2>
+  <p id="training"></p>
+  <div class="scroll" id="validation"></div>
+  <p class="note" id="validationNote"></p>
+  <details><summary>See the weights</summary>
+    <p>Shrink the covariances for minimum variance by <select id="shrink" aria-label="Covariance shrinkage"><option value="0">0%</option><option value=".25" selected>25%</option><option value=".5">50%</option><option value="1">100%</option></select></p>
+    <div class="scroll" id="weights"></div>
+    <button class="link" id="weightCSV">Download the weights (CSV)</button>
+  </details>
+
+  <div class="pair-up">
+    <div id="together"><h2>How the shares move together</h2>
+      <p>Correlation of daily returns. At 1, two shares always move together.</p>
+      <div class="scroll" id="matrix"></div></div>
+    <div><h2>Its worst days</h2>
+      <p>These use the weights above on every past day.</p>
+      <div id="losses"></div></div>
+  </div>
+  <p class="note">The shares come from the ranking of 27 November 2026, so this looks back at known winners. It is not a past investable return.
+    <button class="link csv">Download the daily returns (CSV)</button></p>
+</section>
+
+<section class="method" data-page="method" hidden>
+  <h1>How the backtest works</h1>
+  <p class="lead">The rules, the price corrections and the formula behind each figure on this site.</p>
+
+  <h2>What it buys</h2>
+  <div><p>The screen leaves out ETFs. A share needs a price of at least ₹20 and a median turnover of at least ₹5 crore a day over 60 sessions. Its score is the return from 252 to 21 sessions ago, divided by annualized volatility.</p></div>
+
+  <h2>When it sells</h2>
+  <div><p>The model checks its list once a month and trades at the next session’s close. It keeps a share while the share ranks in the top 40, fills empty places from the top of the list and aims for 20 equal positions. When the Nifty 50 ends the month below its 200-session average, the model sells everything and holds cash.</p></div>
+
+  <h2>The other versions</h2>
+  <div><p>The version with fundamentals accepts turnover from ₹1 crore. It needs sales growth of at least 15%, a profit, and debt to equity of 1.5 or less. The equal-weight version holds every share that passes the main screen, with no cash rule and no trading cost. Both momentum versions pay 0.6% of the amount they turn over.</p></div>
+
+  <h2>Price corrections</h2>
+  <div><p>The exchange files leave the previous close unadjusted when a share splits or issues a bonus. The study applies the ratio from each NSE notice and joins the price history of renamed shares. It restores the closes of twelve weekend sessions that the download skipped. For 89 demergers, rights issues and special dividends, the return on the ex-date starts from the opening price. The uncorrected curves are in the repository under results/original.</p></div>
+
+  <h2>What the curves measure</h2>
+  <div><p>The strategy uses next-session prices and the Nifty 50 uses month-end closes, so entry and exit dates can differ inside the same month. Falls are measured at month-ends and can miss deeper ones inside a month. Growth a year is the final value to the power of 12 ÷ months, minus 1. Each period starts again from ₹1 lakh.</p>
+  <p>Restated company results can add hindsight. The site has no live prices and places no orders.</p></div>
+
+  <h2>Taking out months</h2>
+  <div><p>The best months are the largest positive monthly returns in the chosen period. Each one becomes zero and still counts as a month, and the index stays as it was. The yellow months are the fewest that bring the strategy’s growth down to the index. The test picks them in hindsight.</p></div>
+
+  <h2>Risk figures</h2>
+  <div><p>Volatility and tracking error are the sample standard deviation times <span class="math">√12</span>. Sharpe and Sortino subtract the monthly equivalent of the cash rate. Sortino divides by the root mean square of the negative excess returns over all months. Beta is the covariance with the Nifty 50 divided by the variance of the Nifty 50. The information ratio is the mean monthly gap divided by its standard deviation, times <span class="math">√12</span>.</p>
+  <p>Value at risk is the last loss among the worst 5% of months, rounded up to a whole month. Expected shortfall is the average of those losses. A dash means that a ratio cannot be calculated. Stretches of six months are annualized from six returns.</p></div>
+
+  <h2>Is it luck?</h2>
+  <div><p>The redraws take paired months in circular blocks with replacement, 2,000 times, from a fixed seed. They cannot correct for having chosen this strategy or its timing.</p>
+  <p>The market check fits this line to the monthly returns above cash:</p>
+  <p class="formula">strategy = <i>α</i> + <i>β</i> × Nifty 50 + residual</p>
+  <p><i>α</i> is arithmetic and monthly. Its range is ±1.96 Newey–West standard errors with Bartlett weights and an <i>n</i>/(<i>n</i> − 2) correction. The fit has one factor, so it cannot separate skill from other causes.</p></div>
+
+  <h2>The basket</h2>
+  <div><p>A session counts only if every chosen share has an adjusted close on that day and the day before. Daily volatility is annualized by <span class="math">√252</span> and the weights stay constant. Inverse-volatility weights are proportional to one divided by each share’s daily standard deviation.</p>
+  <p>A share’s part of the risk is its weight times its covariance with the basket, divided by the basket’s variance. A negative part offsets risk.</p></div>
+
+  <h2>Testing the weights</h2>
+  <div><p>The first two thirds of the sessions set the weights and the last third measures them. Minimum variance solves this, with <i>λ</i> as the chosen shrinkage:</p>
+  <p class="formula">minimize <i>w</i>ᵀ Σ* <i>w</i><br>subject to Σ <i>w</i>ᵢ = 1 and 0 ≤ <i>w</i>ᵢ ≤ max(0.35, 1/<i>N</i>)<br>Σ* = (1 − <i>λ</i>) Σ + <i>λ</i> diag(Σ)</p>
+  <p>Effective holdings are <span class="math">1 / Σ <i>w</i>ᵢ²</span>, the number of equal positions that would be spread as widely. The shares were known at the end of the sample. Later days separate the weights from the test, but they cannot remove that hindsight.</p></div>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://www.harsh-raj.com/">Harsh Raj</a>. The <a href="https://github.com/harsh-github007/Indian_Stocks_Analysis">code and data</a> are on GitHub.</p>
+  <p>A backtest on past prices. It is not investment advice.</p>
+</footer>
+<script type="module" src="app.mjs"></script>
+</html>

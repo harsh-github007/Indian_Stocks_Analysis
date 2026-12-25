@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
-import {replay,yearly} from './dashboard/model.mjs'
+import {replay,yearly,leadMonths} from './dashboard/model.mjs'
 const data=JSON.parse(readFileSync('results/curves.json'))
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.00001,a+' vs '+b)
 test('dashboard snapshots match the research files',()=>{
@@ -25,6 +25,15 @@ test('stress retains elapsed time',()=>{
  assert.equal(r.removed.length,10)
  assert.equal(r.rows.length,129)
  assert.equal((r.annual*100).toFixed(2),"11.87")
+})
+test('eleven best months carry the lead over the index',()=>{
+ const index=replay(data,'NIFTY','','z').annual
+ assert.equal(leadMonths(data,'A','','z'),11)
+ assert.ok(replay(data,'A','','z',10).annual>index)
+ assert.ok(replay(data,'A','','z',11).annual<=index)
+ assert.equal(leadMonths(data,'B','','2021'),0,'already behind')
+ const steady={labels:data.labels,NIFTY:data.NIFTY.map((_,i)=>.99**(i+1)),UP:data.labels.map((_,i)=>1.01**(i+1))}
+ assert.equal(leadMonths(steady,'UP','','z'),null,'ahead without any gain')
 })
 test('first month can set the worst loss',()=>{
  const r=replay({labels:['a','b'],A:[.7,.8]},'A','','z')

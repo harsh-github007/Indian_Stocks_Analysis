@@ -8,7 +8,7 @@
 
 Each month, the model ranks the actively traded shares on the National Stock Exchange of India (NSE). It holds the 20 with the strongest past return for their volatility. It moves to cash when the Nifty 50 index is below its 200-session average. The backtest runs from February 2016 to October 2026 and deducts trading costs.
 
-[![Growth of ₹1 lakh in the momentum portfolio and the Nifty 50](docs/performance.png)](https://nse-momentum-hr.vercel.app/)
+[![Growth of ₹1 lakh in the momentum portfolio and the Nifty 50, with the 11 best months marked in yellow](docs/performance.png)](https://nse-momentum-hr.vercel.app/)
 
 ## Results
 
@@ -26,11 +26,12 @@ The model held shares in 95 months and cash in 34. Returns exclude ordinary divi
 
 ## How much of the lead comes from a few months?
 
-**Most of it.** Without the ten best months, the lead over the index falls from 15.47 to 0.95 percentage points a year.
+**Without the 11 best of the 129 months, the lead is gone.** Growth falls from 26.39% to 10.73% a year, and the index grew 10.92%. The [dashboard](https://nse-momentum-hr.vercel.app/#stress) takes the months out one at a time.
 
 | Check | Result |
 | --- | --- |
 | Growth with the ten best months set to zero | 11.87% a year |
+| Growth with the 11 best months set to zero | 10.73% a year |
 | Overlapping 12-month windows ahead of the index | 82 of 118 |
 | Calendar years behind the index | 2016, 2018, 2019 and 2022 |
 | Monthly alpha after index exposure | 1.78%, with a 95% interval of 0.56% to 3.00% |
@@ -41,7 +42,7 @@ The last range includes zero, so the backtest does not prove a lasting lead.
 <details>
 <summary>How these checks work</summary>
 
-- **Stress test.** The ten largest monthly returns become zero. The index and the number of months stay the same. The test selects the months in hindsight.
+- **Stress test.** The largest monthly returns become zero. The index and the number of months stay the same. The test selects the months in hindsight.
 - **Windows.** Adjacent 12-month windows share 11 months, so the observations are dependent.
 - **Regression.** The model regresses monthly strategy returns on index returns at a zero cash rate. Beta is 0.368 and R² is 8.64%. The interval uses Newey–West standard errors with three lags. It also excludes zero with zero, six and twelve lags. The regression does not adjust for size or value.
 - **Bootstrap.** Each sample draws paired monthly returns in six-month blocks. With three-month blocks, the range is +0.08 to +33.43 and excludes zero. The method cannot remove the effect of choosing this strategy among several.
@@ -136,14 +137,14 @@ The [live dashboard](https://nse-momentum-hr.vercel.app/) runs in the browser on
 
 | View | Question |
 | --- | --- |
-| [Performance](https://nse-momentum-hr.vercel.app/#performance) | How did the portfolio grow, and how far did it fall? |
+| [Result](https://nse-momentum-hr.vercel.app/#performance) | How did ₹1 lakh grow, and what did each month return? |
+| [Result without the best months](https://nse-momentum-hr.vercel.app/#stress) | How much of the lead rests on a few months? |
 | [Risk](https://nse-momentum-hr.vercel.app/#risk) | When did it trail the index, and how certain is the lead? |
-| [Stress test](https://nse-momentum-hr.vercel.app/#stress) | What remains without the best months? |
 | [Rankings](https://nse-momentum-hr.vercel.app/#ranks) | Which 40 shares ranked highest on 27 November 2026? |
 | [Basket](https://nse-momentum-hr.vercel.app/#basket) | Which share adds the most risk to a basket? |
 | [Method](https://nse-momentum-hr.vercel.app/#method) | How is each figure calculated? |
 
-Each view except **Method** exports a CSV file. The files use decimal returns, so `0.05` means 5%.
+Yellow marks what each result leans on most, and red marks losses. Each view except **Method** exports a CSV file. The files use decimal returns, so `0.05` means 5%.
 
 ![Basket of five equal weights with different contributions to portfolio variance](docs/basket.png)
 
@@ -204,7 +205,7 @@ The [script guide](scripts/README.md) gives the file format, the remaining steps
 
 | Path | Contents |
 | --- | --- |
-| [`dashboard/`](dashboard/) | The live site in HTML, CSS and JavaScript. It needs no build step. |
+| [`dashboard/`](dashboard/) | The live site in HTML, CSS and JavaScript. It needs no build step. The typeface is [Anek Latin](https://github.com/EkType/Anek) by Ek Type, under the [SIL Open Font License](dashboard/fonts/OFL.txt). |
 | [`scripts/`](scripts/README.md) | Downloads, price corrections, backtest and statistics in Python. |
 | [`results/`](results/) | Saved output. [`results/original/`](results/original/) holds the uncorrected version. |
 | [`data/`](data/) | Corporate notices, symbol changes and company results. |
